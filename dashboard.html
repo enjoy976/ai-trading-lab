@@ -2085,13 +2085,14 @@ document.querySelectorAll("button, a").forEach(el => {
     }
   });
 
-    const mount = document.getElementById("stryx-neural-mount");
+      const mount = document.getElementById("stryx-neural-mount");
   if (mount) {
-    mount.replaceWith(neuralWrapper);
-    kzContainer = null;
-  } else if (!kzContainer) {
-    return;
+    mount.innerHTML = "";
+    mount.appendChild(neuralWrapper);
+  } else if (kzContainer) {
+    kzContainer.replaceWith(neuralWrapper);
   }
+
 
   const neuralWrapper = document.createElement("div");
   neuralWrapper.className = "stryx-neural-box";
