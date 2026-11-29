@@ -1,69 +1,106 @@
-export default async function handler(req, res) {
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+// Vercel serverless function: /api/analyze
+// Environment variables (Vercel -> Settings -> Environment Variables):
+//   GEMINI_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY, VIP_EMAILS (таслалаар: a@x.com,b@y.com)
 
-  const apiKey = process.env.CLAUDE_API_KEY;
-  if (!apiKey) {
-    return res.status(200).json({ fallback: true, reason: "NO_KEY_IN_VERCEL" });
-  }
+export const config = { api: { bodyParser: { sizeLimit: "4mb" } } };
+
+const ASSETS = ["XAUUSD", "BTCUSDT", "EURUSD"];
+const TFS = ["M5", "M15", "H1", "H4"];
+const SESSIONS = ["asian", "london", "ny"];
+
+const SYSTEM = `You are a strict SMC (Smart Money Concepts) chart analyst.
+Rules:
+- Read price levels ONLY from the chart's price axis in the image. Never invent levels.
+- If the image is not a readable price chart, or no clear setup exists, return {"valid":false,"reason":"<short Mongolian reason>"}.
+- direction must be BUY, SELL or NO_TRADE. Use NO_TRADE when structure is unclear.
+- For BUY: sl < entry < tp1 < tp2. For SELL: tp2 < tp1 < entry < sl.
+- confidence is an integer 0-100 reflecting how clean the setup is (be conservative).
+- tags: 2-4 short labels (e.g. "Bullish BOS", "Sell-Side Sweep", "Demand OB").
+- check1/check2: Mongolian explanation of liquidity sweep and OB/FVG actually visible on THIS chart.
+Return ONLY JSON, no markdown:
+{"valid":true,"direction":"BUY|SELL|NO_TRADE","confidence":0,"entry":0,"sl":0,"tp1":0,"tp2":0,"tags":[],"check1_title":"","check1_desc":"","check2_title":"","check2_desc":""}`;
+
+async function verifyVip(req) {
+  const token = (req.headers.authorization || "").replace("Bearer ", "");
+  if (!token) return false;
+  const r = await fetch(process.env.SUPABASE_URL + "/auth/v1/user", {
+    headers: { Authorization: "Bearer " + token, apikey: process.env.SUPABASE_ANON_KEY },
+  });
+  if (!r.ok) return false;
+  const u = await r.json();
+  const email = String(u.email || "").toLowerCase().trim();
+  const vip = (process.env.VIP_EMAILS || "").toLowerCase().split(",").map(s => s.trim());
+  return !!email && vip.includes(email);
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
   try {
-    const { imageBase64, mediaType, timeframe, session, livePrice } = req.body;
-    const endpoint = ["https:", "", "://anthropic.com", "v1", "messages"].join("/");
+    if (!(await verifyVip(req))) return res.status(403).json({ error: "VIP эрхгүй" });
 
-    const promptText = `You are an elite SMC Gold & Forex trader. Analyze this chart screenshot (Timeframe: ${timeframe}, Session: ${session}, Current Live XAUUSD: ${livePrice}).
-Respond ONLY with raw valid JSON (no markdown, no backticks) in this exact format:
-{
-  "direction": "BUY",
-  "confidence": "92.4",
-  "tags": ["Bullish BOS", "Liquidity Sweep", "Fresh Order Block", "${timeframe} Structure"],
-  "entry": "3678.50",
-  "sl": "3670.00",
-  "tp1": "3694.00",
-  "tp2": "3706.00",
-  "rr": "1 : 3.2 R",
-  "check1_title": "Liquidity Sweep Баталгаажсан",
-  "check1_desc": "Зураг дээрх лааны хөдөлгөөний бодит тайлбар монголоор",
-  "check2_title": "Order Block & FVG Бүс",
-  "check2_desc": "Яагаад энэ цэгээс орох болсон шалтгааныг монголоор"
-}`;
+    const { imageBase64, mediaType, timeframe, session, asset, livePrice } = req.body || {};
+    if (!imageBase64 || !["image/png", "image/jpeg", "image/webp"].includes(mediaType))
+      return res.status(400).json({ error: "Зураг буруу" });
+    if (!ASSETS.includes(asset) || !TFS.includes(timeframe) || !SESSIONS.includes(session))
+      return res.status(400).json({ error: "Параметр буруу" });
 
-    const aiRes = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01"
+    const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const api = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM }] },
+          contents: [{
+            role: "user",
+            parts: [
+              { inlineData: { mimeType: mediaType, data: imageBase64 } },
+              { text: `Asset: ${asset}. Timeframe: ${timeframe}. Session: ${session}. Reference live price: ${livePrice} (use only to sanity-check the chart's axis).` },
+            ],
+          }],
+          generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
+        }),
+      }
+    );
+
+    if (api.status === 429) return res.status(429).json({ error: "Үнэгүй лимит дууссан, 1 минутын дараа дахин оролдоно уу" });
+    if (!api.ok) return res.status(502).json({ error: "AI алдаа: " + api.status });
+    const data = await api.json();
+    const text = ((data.candidates || [])[0]?.content?.parts || []).map(p => p.text || "").join("");
+    let r;
+    try { r = JSON.parse(text.replace(/```json|```/g, "").trim()); }
+    catch { return res.status(502).json({ error: "AI хариу уншигдсангүй" }); }
+
+    if (!r.valid) return res.status(200).json({ ok: false, reason: r.reason || "Тодорхой setup олдсонгүй" });
+
+    // Серверийн талын баталгаажуулалт
+    const n = k => Number(r[k]);
+    const dir = String(r.direction).toUpperCase();
+    if (dir === "NO_TRADE") return res.status(200).json({ ok: true, result: { direction: "NO_TRADE", confidence: Math.round(n("confidence")) || 0, tags: r.tags || [], check1_title: r.check1_title, check1_desc: r.check1_desc, check2_title: r.check2_title, check2_desc: r.check2_desc } });
+
+    const [entry, sl, tp1, tp2] = ["entry", "sl", "tp1", "tp2"].map(n);
+    if ([entry, sl, tp1, tp2].some(v => !isFinite(v) || v <= 0))
+      return res.status(200).json({ ok: false, reason: "Түвшин уншигдсангүй" });
+    const okBuy = dir === "BUY" && sl < entry && entry < tp1 && tp1 < tp2;
+    const okSell = dir === "SELL" && tp2 < tp1 && tp1 < entry && entry < sl;
+    if (!okBuy && !okSell) return res.status(200).json({ ok: false, reason: "AI-ийн түвшин логикгүй байна, дахин оролдоно уу" });
+
+    const rr = (Math.abs(tp1 - entry) / Math.abs(entry - sl)).toFixed(2);
+    return res.status(200).json({
+      ok: true,
+      result: {
+        direction: dir,
+        confidence: Math.max(0, Math.min(100, Math.round(n("confidence")))),
+        entry, sl, tp1, tp2,
+        rr: "1 : " + rr,
+        tags: (r.tags || []).slice(0, 4),
+        check1_title: r.check1_title, check1_desc: r.check1_desc,
+        check2_title: r.check2_title, check2_desc: r.check2_desc,
       },
-      body: JSON.stringify({
-        model: "claude-haiku-4-5-20251001",
-        max_tokens: 600,
-        messages: [{
-          role: "user",
-          content: [
-            {
-              type: "image",
-              source: {
-                type: "base64",
-                media_type: mediaType || "image/png",
-                data: imageBase64
-              }
-            },
-            { type: "text", text: promptText }
-          ]
-        }]
-      })
     });
-
-    const data = await aiRes.json();
-    if (!aiRes.ok || !data.content) {
-      return res.status(200).json({ fallback: true, reason: JSON.stringify(data.error || data) });
-    }
-
-    let rawText = data.content.map(c => c.text || "").join("").trim();
-    rawText = rawText.replace(/```json/gi, "").replace(/```/g, "").trim();
-    const parsed = JSON.parse(rawText);
-    return res.status(200).json({ fallback: false, result: parsed });
-  } catch (err) {
-    return res.status(200).json({ fallback: true, reason: err.message });
+  } catch (e) {
+    return res.status(500).json({ error: "Серверийн алдаа" });
   }
 }
