@@ -277,12 +277,13 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
       try { token = JSON.parse(localStorage.getItem(SB_KEY) || "{}").access_token || ""; } catch {}
       const r = await fetch("/api/analyze", {
         method: "POST",
+        signal: AbortSignal.timeout(65000),
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
         body: JSON.stringify({ imageBase64: imgBase64, mediaType: imgType, timeframe: tf, session, asset, livePrice: isFinite(price) ? price.toFixed(decimals()) : "unknown" })
       });
       const j = await r.json();
       out = r.ok ? j : { error: j.error || "Алдаа " + r.status };
-    } catch (e) {}
+    } catch (e) { out = { error: "Хариу удаан ирлээ эсвэл холболт тасарлаа, дахин оролдоно уу" }; }
 
     clearInterval(timer); pctEl.textContent = "100%";
     setTimeout(() => {
