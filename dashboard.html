@@ -1995,6 +1995,146 @@ document.querySelectorAll("button, a").forEach(el => {
 })();
 </script>
   
+<style>
+#stryxAudioToggle {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 9999;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: rgba(11, 14, 20, 0.92);
+  border: 1px solid rgba(0, 255, 170, 0.55);
+  color: #00FFAA;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 255, 170, 0.2);
+  transition: all 0.25s ease;
+}
+#stryxAudioToggle:hover {
+  background: rgba(0, 255, 170, 0.15);
+  box-shadow: 0 0 24px rgba(0, 255, 170, 0.45);
+}
+</style>
+
+<button id="stryxAudioToggle">🔊 CYBER AUDIO: ON</button>
+
+<script>
+(function initSciFiAudioSystem() {
+  let audioCtx = null;
+  let isMuted = false;
+  let bootPlayed = false;
+  const toggleBtn = document.getElementById("stryxAudioToggle");
+
+  function getCtx() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  // 1. Систем ачаалах Power-Up + Робот дуу хоолой
+  function playSystemBootAudio() {
+    if (isMuted || bootPlayed) return;
+    bootPlayed = true;
+    try {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+
+      // Доороос дээш өсөх сансрын хөлөг асах дуу
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(65, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.55);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.65);
+
+      // Робот AI дуу хоолой
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance("Stryx Quantum System Online. Welcome Commander.");
+        utter.rate = 1.02;
+        utter.pitch = 0.82;
+        utter.volume = 0.85;
+        window.speechSynthesis.speak(utter);
+      }
+    } catch (e) {}
+  }
+
+  // 2. Хулгана хүрэх бүрд тоглоомын дижитал чимээ (Hover SFX)
+  function playSciFiHover() {
+    if (isMuted) return;
+    try {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(1100, now);
+      osc.frequency.exponentialRampToValueAtTime(1850, now + 0.04);
+      gain.gain.setValueAtTime(0.03, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.045);
+    } catch (e) {}
+  }
+
+  // 3. Дарах бүрд түгжигдэх механик дуу (Click Lock-In SFX)
+  function playSciFiClick() {
+    if (isMuted) return;
+    try {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } catch (e) {}
+  }
+
+  // Дуу асаах / унтраах товч
+  toggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    isMuted = !isMuted;
+    toggleBtn.textContent = isMuted ? "🔇 CYBER AUDIO: OFF" : "🔊 CYBER AUDIO: ON";
+    toggleBtn.style.borderColor = isMuted ? "rgba(239,68,68,0.6)" : "rgba(0,255,170,0.55)";
+    toggleBtn.style.color = isMuted ? "#EF4444" : "#00FFAA";
+    if (!isMuted) playSciFiClick();
+  });
+
+  // Дэлгэц дээр анх хүрмэгц систем асах дуу + робот мэндчилгээ дуугарна
+  document.addEventListener("pointerdown", () => {
+    playSystemBootAudio();
+  }, { once: true });
+
+  // Бүх карт болон товчнууд дээр хулгана очиход ба дарахад дуу оруулна
+  document.querySelectorAll(".card, button, a").forEach(el => {
+    if (el.id === "stryxAudioToggle") return;
+    el.addEventListener("mouseenter", playSciFiHover);
+    el.addEventListener("click", playSciFiClick);
+  });
+})();
+</script>
+
   
 </body>
 </html>
