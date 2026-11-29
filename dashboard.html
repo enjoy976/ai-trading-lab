@@ -433,126 +433,7 @@ data-i18n="live_gold_price">
   updateGlobalClocks();
 </script>
 
-  
-<!-- ========================= -->
-<!-- GOLD KILLZONE COUNTDOWN -->
-<!-- ========================= -->
-
-<div class="killzone-section">
-
-<div class="killzone-header">
-
-<h2 data-i18n="killzone_title">⏰ GOLD KILLZONE COUNTDOWN</h2>
-
-<span class="killzone-live-badge">
-<span class="killzone-live-dot"></span>
-<span data-i18n="killzone_live">LIVE</span>
-</span>
-
-</div>
-
-<div class="killzone-grid">
-
-<!-- LONDON KILLZONE -->
-
-<div class="killzone-card" id="killzone-london">
-
-<div class="killzone-card__top">
-
-<div class="killzone-card__name">🇬🇧 <span data-i18n="killzone_london">LONDON KILLZONE</span></div>
-
-<div class="killzone-card__time">08:00 UTC</div>
-
-</div>
-
-<div class="killzone-timer">
-
-<div class="killzone-timer__unit">
-
-<span class="killzone-timer__value" id="ldn-hours">00</span>
-
-<span class="killzone-timer__label" data-i18n="killzone_hours">ЦАГ</span>
-
-</div>
-
-<div class="killzone-timer__sep">:</div>
-
-<div class="killzone-timer__unit">
-
-<span class="killzone-timer__value" id="ldn-mins">00</span>
-
-<span class="killzone-timer__label" data-i18n="killzone_mins">МИН</span>
-
-</div>
-
-<div class="killzone-timer__sep">:</div>
-
-<div class="killzone-timer__unit">
-
-<span class="killzone-timer__value" id="ldn-secs">00</span>
-
-<span class="killzone-timer__label" data-i18n="killzone_secs">СЕК</span>
-
-</div>
-
-</div>
-
-<div class="killzone-card__status" id="ldn-status" data-i18n="killzone_closed">ХААГДСАН</div>
-
-</div>
-
-<!-- NEW YORK KILLZONE -->
-
-<div class="killzone-card" id="killzone-ny">
-
-<div class="killzone-card__top">
-
-<div class="killzone-card__name">🇺🇸 <span data-i18n="killzone_ny">NEW YORK KILLZONE</span></div>
-
-<div class="killzone-card__time">13:00 UTC</div>
-
-</div>
-
-<div class="killzone-timer">
-
-<div class="killzone-timer__unit">
-
-<span class="killzone-timer__value" id="ny-hours">00</span>
-
-<span class="killzone-timer__label" data-i18n="killzone_hours">ЦАГ</span>
-
-</div>
-
-<div class="killzone-timer__sep">:</div>
-
-<div class="killzone-timer__unit">
-
-<span class="killzone-timer__value" id="ny-mins">00</span>
-
-<span class="killzone-timer__label" data-i18n="killzone_mins">МИН</span>
-
-</div>
-
-<div class="killzone-timer__sep">:</div>
-
-<div class="killzone-timer__unit">
-
-<span class="killzone-timer__value" id="ny-secs">00</span>
-
-<span class="killzone-timer__label" data-i18n="killzone_secs">СЕК</span>
-
-</div>
-
-</div>
-
-<div class="killzone-card__status" id="ny-status" data-i18n="killzone_closed">ХААГДСАН</div>
-
-</div>
-
-</div>
-
-</div>
-
+<div id="stryx-neural-mount"></div>  
 
 <!-- ========================= -->
 <!-- VIP SIGNAL & VERIFIED TP HISTORY -->
@@ -2204,7 +2085,13 @@ document.querySelectorAll("button, a").forEach(el => {
     }
   });
 
-  if (!kzContainer) return;
+    const mount = document.getElementById("stryx-neural-mount");
+  if (mount) {
+    mount.replaceWith(neuralWrapper);
+    kzContainer = null;
+  } else if (!kzContainer) {
+    return;
+  }
 
   const neuralWrapper = document.createElement("div");
   neuralWrapper.className = "stryx-neural-box";
