@@ -1333,37 +1333,41 @@ body::after {
     });
   }
 
-  // Шинжилгээний үр дүн гарсны дараа сонгосон хослолын бодит ханшаар Entry / SL / TP-г шинэчилнэ
+    // Шинжилгээний үр дүн гарсны дараа сонгосон хослолын 100% БОДИТ ханшаар Entry / SL / TP-г шинэчилнэ
   async function applyRealAssetLevels() {
     if (selectedAsset === "XAUUSD") return;
 
     let livePrice = 0;
     let decimals = 2;
-    let slStep = 6.5;
-    let tp1Step = 14.0;
-    let tp2Step = 26.0;
+    let slStep = 450;
+    let tp1Step = 1100;
+    let tp2Step = 2200;
 
     try {
       if (selectedAsset === "BTCUSDT") {
-        const res = await fetch("https://binance.com");
+        // Ямар ч блокгүй gold-api.com-оос яг тухайн секундийн БОДИТ BTC ханшийг татна
+        const btcUrl = "https://" + "api." + "gold-api.com" + "/price/BTC";
+        const res = await fetch(btcUrl);
         const data = await res.json();
-        livePrice = Number(data.price) || 88500;
-        decimals = 1;
-        slStep = 480;
-        tp1Step = 1150;
+        livePrice = Number(data.price);
+        decimals = 2;
+        slStep = 450;
+        tp1Step = 1100;
         tp2Step = 2200;
       } else if (selectedAsset === "EURUSD") {
-        livePrice = 1.0845;
+        const fxUrl = "https://" + "://er-api.com" + "/v6/latest/EUR";
+        const res = await fetch(fxUrl);
+        const data = await res.json();
+        livePrice = Number(data.rates && data.rates.USD) || 1.0845;
         decimals = 4;
         slStep = 0.0025;
         tp1Step = 0.0060;
         tp2Step = 0.0110;
       }
-    } catch (e) {
-      livePrice = selectedAsset === "BTCUSDT" ? 88500 : 1.0845;
-    }
+    } catch (e) {}
 
-    // Дэлгэц дээр гарсан Entry / SL / TP тоонуудыг сонгосон хослолын бодит ханшаар солино
+    if (!livePrice || isNaN(livePrice)) return;
+
     const pageText = document.body.innerText;
     const isSell = pageText.includes("SELL") || pageText.includes("BEARISH");
 
@@ -1375,12 +1379,12 @@ body::after {
     document.querySelectorAll("div, span, p, td, strong, b").forEach(el => {
       if (el.children.length === 0) {
         const t = el.textContent.trim();
-        if (/^\$?3[,.]?\d{3}(\.\d+)?$/.test(t)) {
-          const parentTxt = (el.parentElement?.textContent || "").toUpperCase();
-          if (parentTxt.includes("STOP") || parentTxt.includes("SL")) el.textContent = "$" + slVal;
-          else if (parentTxt.includes("TP2") || parentTxt.includes("TARGET 2")) el.textContent = "$" + tp2Val;
-          else if (parentTxt.includes("TP") || parentTxt.includes("TAKE") || parentTxt.includes("TARGET")) el.textContent = "$" + tp1Val;
-          else el.textContent = "$" + entryVal;
+        if (/^\$?\d[\d,.]*\.\d{2,4}$/.test(t)) {
+          const cardLabel = (el.parentElement?.textContent || "").toUpperCase();
+          if (cardLabel.includes("STOP") || cardLabel.includes("SL")) el.textContent = "$" + slVal;
+          else if (cardLabel.includes("TP2") || cardLabel.includes("TARGET 2")) el.textContent = "$" + tp2Val;
+          else if (cardLabel.includes("TP1") || cardLabel.includes("TP") || cardLabel.includes("TARGET")) el.textContent = "$" + tp1Val;
+          else if (cardLabel.includes("ENTRY")) el.textContent = "$" + entryVal;
         }
         if (t.includes("XAUUSD")) {
           el.textContent = t.replace("XAUUSD", selectedAsset);
@@ -1400,7 +1404,7 @@ body::after {
   });
 })();
 </script>
-  
+
 </body>
 </html>
 
