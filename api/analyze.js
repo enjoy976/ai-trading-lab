@@ -30,7 +30,7 @@ function envCheck() {
 async function verifyVip(req) {
   const token = (req.headers.authorization || "").replace("Bearer ", "").trim();
   if (!token) return "Нэвтрэлтийн token олдсонгүй. Сайтаас гараад дахин нэвтэрнэ үү";
-  const r = await fetch(process.env.SUPABASE_URL.replace(/\/+$/, "") + "/auth/v1/user", {
+  const r = await fetch(new URL(process.env.SUPABASE_URL.trim()).origin + "/auth/v1/user", {
     headers: { Authorization: "Bearer " + token, apikey: process.env.SUPABASE_ANON_KEY },
   });
   if (!r.ok) return "Token хүчингүй (Supabase " + r.status + "). Дахин нэвтэрнэ үү";
