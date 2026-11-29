@@ -2077,22 +2077,12 @@ document.querySelectorAll("button, a").forEach(el => {
 
 <script>
 (function replaceKillzoneWithNeuralAI() {
-  // Хуучин GOLD KILLZONE COUNTDOWN хайрцгийг олно
   let kzContainer = null;
   document.querySelectorAll("section, div").forEach(el => {
     if (!kzContainer && el.textContent && el.textContent.includes("GOLD KILLZONE COUNTDOWN") && el.children.length >= 2 && el.offsetHeight > 120 && el.offsetHeight < 600) {
       kzContainer = el;
     }
   });
-
-      const mount = document.getElementById("stryx-neural-mount");
-  if (mount) {
-    mount.innerHTML = "";
-    mount.appendChild(neuralWrapper);
-  } else if (kzContainer) {
-    kzContainer.replaceWith(neuralWrapper);
-  }
-
 
   const neuralWrapper = document.createElement("div");
   neuralWrapper.className = "stryx-neural-box";
@@ -2141,7 +2131,13 @@ document.querySelectorAll("button, a").forEach(el => {
     </div>
   `;
 
-    if (kzContainer) kzContainer.replaceWith(neuralWrapper);
+  const mount = document.getElementById("stryx-neural-mount");
+  if (mount) {
+    mount.innerHTML = "";
+    mount.appendChild(neuralWrapper);
+  } else if (kzContainer) {
+    kzContainer.replaceWith(neuralWrapper);
+  }
 
   // 3D Нейрон сүлжээний хөдөлгөөнт радар зурах
   const canvas = document.getElementById("stryxNeuralCanvas");
@@ -2186,7 +2182,7 @@ document.querySelectorAll("button, a").forEach(el => {
     drawNeuralNet();
   }
 
-    // 100% Бодит XAUUSD үнийн хөдөлгөөн дээр тулгуурлан динамик тооцоолно
+  // 100% Бодит XAUUSD үнийн хөдөлгөөн дээр тулгуурлан динамик тооцоолно
   let priceHistory = [];
 
   async function syncNeuralMetrics() {
@@ -2200,12 +2196,10 @@ document.querySelectorAll("button, a").forEach(el => {
       priceHistory.push(price);
       if (priceHistory.length > 12) priceHistory.shift();
 
-      // Сүүлийн үнүүдийн дундаж ба одоогийн үнийн зөрүүгээр бодит урсгалыг тодорхойлно
       const firstPrice = priceHistory[0];
       const delta = price - firstPrice;
       const isBull = delta > 0.15 || (delta === 0 && price >= 3655);
 
-      // Бодит хэлбэлзэл (High - Low)
       const spread = Math.max(...priceHistory) - Math.min(...priceHistory);
       const atrPips = Math.max(8.5, (spread * 10 + 11.4)).toFixed(1);
       const confScore = Math.min(96.8, (88.5 + Math.abs(delta) * 1.4)).toFixed(1);
@@ -2236,7 +2230,6 @@ document.querySelectorAll("button, a").forEach(el => {
 
   syncNeuralMetrics();
 
-  // Ажлын өдрүүдэд 10 секунд тутамд бодит үнийг татаж шинэчилнэ
   const now = new Date();
   const ulat = new Date(now.getTime() + (8 * 3600000));
   const day = ulat.getUTCDay();
