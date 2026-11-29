@@ -2327,6 +2327,80 @@ document.querySelectorAll("button, a").forEach(el => {
       const gridBg = document.createElement("div");
       gridBg.className = "stryx-scanner-grid-bg";
       box.prepend(gridBg);
+            // Улаан хүрээтэй хоосон зайд өргөн XAUUSD QUANTUM VISION CORE v4.8 хөдөлгөөнт дэлгэц нэмнэ
+      const actionBtn = box.querySelector("button, a");
+      if (actionBtn && !box.querySelector("#stryxScannerVisionBox")) {
+        const visionWrap = document.createElement("div");
+        visionWrap.id = "stryxScannerVisionBox";
+        visionWrap.style.cssText = "width:100%; margin:12px 0; padding:10px 12px; border-radius:12px; background:rgba(0,0,0,0.45); border:1px solid rgba(0,255,170,0.28); position:relative; z-index:1; box-sizing:border-box;";
+        visionWrap.innerHTML = `
+          <canvas id="stryxScannerVisionCanvas" style="width:100%; height:92px; display:block;"></canvas>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Courier New',monospace; font-size:10.5px; color:#00FFAA; margin-top:4px; letter-spacing:0.5px;">
+            <span>◈ XAUUSD QUANTUM VISION CORE v4.8</span>
+            <span style="color:#F0CE6E;">SMC / FVG / OB NEURAL SCAN</span>
+          </div>
+        `;
+        actionBtn.parentElement.insertBefore(visionWrap, actionBtn);
+
+        const vCanvas = document.getElementById("stryxScannerVisionCanvas");
+        if (vCanvas) {
+          vCanvas.width = vCanvas.offsetWidth || 440;
+          vCanvas.height = 92;
+          const vCtx = vCanvas.getContext("2d");
+          const vNodes = Array.from({ length: 24 }, () => ({
+            x: Math.random() * vCanvas.width,
+            y: Math.random() * vCanvas.height,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: (Math.random() - 0.5) * 0.7
+          }));
+          let wavePhase = 0;
+
+          function animateVisionCore() {
+            vCtx.clearRect(0, 0, vCanvas.width, vCanvas.height);
+
+            // Нейрон сүлжээний холбоосууд
+            vNodes.forEach((n, i) => {
+              n.x += n.vx;
+              n.y += n.vy;
+              if (n.x < 4 || n.x > vCanvas.width - 4) n.vx *= -1;
+              if (n.y < 4 || n.y > vCanvas.height - 4) n.vy *= -1;
+
+              for (let j = i + 1; j < vNodes.length; j++) {
+                const dx = n.x - vNodes[j].x;
+                const dy = n.y - vNodes[j].y;
+                const d = Math.sqrt(dx * dx + dy * dy);
+                if (d < 78) {
+                  vCtx.beginPath();
+                  vCtx.moveTo(n.x, n.y);
+                  vCtx.lineTo(vNodes[j].x, vNodes[j].y);
+                  vCtx.strokeStyle = `rgba(0, 255, 170, ${(1 - d / 78) * 0.65})`;
+                  vCtx.lineWidth = 0.85;
+                  vCtx.stroke();
+                }
+              }
+              vCtx.beginPath();
+              vCtx.arc(n.x, n.y, 2.3, 0, Math.PI * 2);
+              vCtx.fillStyle = i % 3 === 0 ? "#F0CE6E" : "#00FFAA";
+              vCtx.fill();
+            });
+
+            // Дундуур нь гүйх алтлаг XAUUSD импульс долгион
+            vCtx.beginPath();
+            for (let x = 0; x <= vCanvas.width; x += 6) {
+              const y = 46 + Math.sin(x * 0.025 + wavePhase) * 14 + Math.cos(x * 0.06 - wavePhase * 1.4) * 6;
+              if (x === 0) vCtx.moveTo(x, y);
+              else vCtx.lineTo(x, y);
+            }
+            vCtx.strokeStyle = "rgba(240, 206, 110, 0.85)";
+            vCtx.lineWidth = 1.6;
+            vCtx.stroke();
+            wavePhase += 0.05;
+
+            requestAnimationFrame(animateVisionCore);
+          }
+          animateVisionCore();
+        }
+      }
 
       box.querySelectorAll("h2, h3, div, span, button, a").forEach(el => {
         if (el.children.length === 0 && el.textContent.includes("🤖")) {
