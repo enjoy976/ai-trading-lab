@@ -1805,6 +1805,195 @@ document.querySelectorAll("button, a").forEach(el => {
   setInterval(renderNewsStream, 5000);
 })();
 </script>
+
+<style>
+/* 2070 CYBER-HACKER HUD & MORPH SYSTEM */
+@keyframes cyberScanline {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes hudBorderGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 0 15px rgba(0, 255, 170, 0.05); }
+  50% { box-shadow: 0 0 28px rgba(0, 255, 170, 0.3), inset 0 0 22px rgba(212, 175, 55, 0.12); }
+}
+@keyframes cardLaserSweep {
+  0% { top: -10%; opacity: 0; }
+  30% { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+.stryx-cyber-scanner {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 170, 0.45), rgba(240, 206, 110, 0.7), rgba(0, 255, 170, 0.45), transparent);
+  box-shadow: 0 0 18px rgba(0, 255, 170, 0.6);
+  z-index: 9990; pointer-events: none;
+  animation: cyberScanline 7s linear infinite;
+}
+.stryx-hud-corner {
+  position: fixed; width: 34px; height: 34px;
+  border-color: rgba(240, 206, 110, 0.75); border-style: solid;
+  z-index: 9991; pointer-events: none;
+}
+.hud-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+.hud-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+.hud-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+.hud-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+.card {
+  clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%) !important;
+  animation: hudBorderGlow 4s infinite ease-in-out !important;
+  transform-style: preserve-3d !important;
+  will-change: transform !important;
+}
+.card .cyber-card-laser {
+  position: absolute; left: 0; top: -10%; width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, #00FFAA, #FFF3B0, #00FFAA, transparent);
+  box-shadow: 0 0 14px #00FFAA; pointer-events: none; opacity: 0;
+}
+.card:hover .cyber-card-laser { animation: cardLaserSweep 0.85s ease-out forwards; }
+.card:hover h2, .card:hover h3 {
+  color: #00FFAA !important;
+  text-shadow: 0 0 12px rgba(0, 255, 170, 0.75) !important;
+}
+
+#stryxBootOverlay {
+  position: fixed; inset: 0;
+  background: radial-gradient(circle at center, #0d131f 0%, #05070a 100%);
+  z-index: 99999; display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  font-family: "Courier New", monospace; color: #00FFAA;
+  transition: opacity 0.45s ease;
+}
+#stryxBootLog {
+  width: 90%; max-width: 540px;
+  background: rgba(0, 255, 170, 0.04);
+  border: 1px solid rgba(0, 255, 170, 0.35);
+  border-radius: 10px; padding: 20px; font-size: 13px; line-height: 1.75;
+  box-shadow: 0 0 40px rgba(0, 255, 170, 0.18);
+}
+.cyber-cursor-dot {
+  position: fixed; width: 6px; height: 6px; border-radius: 50%;
+  background: #F0CE6E; box-shadow: 0 0 10px #00FFAA;
+  pointer-events: none; z-index: 9998;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+</style>
+
+<div class="stryx-cyber-scanner"></div>
+<div class="stryx-hud-corner hud-tl"></div>
+<div class="stryx-hud-corner hud-tr"></div>
+<div class="stryx-hud-corner hud-bl"></div>
+<div class="stryx-hud-corner hud-br"></div>
+<div id="stryxBootOverlay"><div id="stryxBootLog"></div></div>
+
+<script>
+(function initAll2070Systems() {
+  // 1. 1.2 секундийн Хакер Boot дэлгэц
+  const overlay = document.getElementById("stryxBootOverlay");
+  const logBox = document.getElementById("stryxBootLog");
+  const lines = [
+    "> INITIALIZING STRYX_OS QUANTUM CORE [v2070.9]...",
+    "> BYPASSING INSTITUTIONAL LIQUIDITY FIREWALL... [OK]",
+    "> CONNECTING XAUUSD SATELLITE FEED... [ENCRYPTED]",
+    "> NEURAL SMC ENGINE & SNIPER RADAR... [100% READY]"
+  ];
+  let step = 0;
+  const bootTimer = setInterval(() => {
+    if (step < lines.length) {
+      const p = document.createElement("div");
+      p.textContent = lines[step];
+      if (step === 3) p.style.color = "#F0CE6E";
+      logBox.appendChild(p);
+      step++;
+    } else {
+      clearInterval(bootTimer);
+      setTimeout(() => {
+        overlay.style.opacity = "0";
+        setTimeout(() => overlay.remove(), 450);
+      }, 280);
+    }
+  }, 240);
+
+  // 2. Хулганы лазер цэгүүд
+  let lastDotTime = 0;
+  document.addEventListener("mousemove", (e) => {
+    const now = Date.now();
+    if (now - lastDotTime < 35) return;
+    lastDotTime = now;
+    const dot = document.createElement("div");
+    dot.className = "cyber-cursor-dot";
+    dot.style.left = e.clientX + "px";
+    dot.style.top = e.clientY + "px";
+    document.body.appendChild(dot);
+    requestAnimationFrame(() => { dot.style.transform = "scale(0.1)"; dot.style.opacity = "0"; });
+    setTimeout(() => dot.remove(), 360);
+  });
+
+  // 3. Картууд дээр хулгана очиход дуугарах + Хакер код тайлах + 3D хазайлт
+  let audioCtx = null;
+  function playCyberTick() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(920, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1450, audioCtx.currentTime + 0.045);
+      gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+    } catch (e) {}
+  }
+
+  const cipherChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*@";
+  document.querySelectorAll(".card").forEach(card => {
+    if (!card.querySelector(".cyber-card-laser")) {
+      const laser = document.createElement("div");
+      laser.className = "cyber-card-laser";
+      card.appendChild(laser);
+    }
+    const titleEl = card.querySelector("h2, h3");
+    if (titleEl && !titleEl.dataset.origText) titleEl.dataset.origText = titleEl.textContent.trim();
+
+    card.addEventListener("mouseenter", () => {
+      playCyberTick();
+      if (!titleEl) return;
+      const original = titleEl.dataset.origText;
+      let iteration = 0;
+      clearInterval(titleEl._scrambleTimer);
+      titleEl._scrambleTimer = setInterval(() => {
+        titleEl.textContent = original
+          .split("")
+          .map((char, idx) => {
+            if (char === " ") return " ";
+            if (idx < iteration) return original[idx];
+            return cipherChars[Math.floor(Math.random() * cipherChars.length)];
+          })
+          .join("");
+        if (iteration >= original.length) {
+          clearInterval(titleEl._scrambleTimer);
+          titleEl.textContent = original;
+        }
+        iteration += 0.6;
+      }, 24);
+    });
+
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${(-y * 10).toFixed(1)}deg) rotateY(${(x * 10).toFixed(1)}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  });
+})();
+</script>
   
   
 </body>
