@@ -602,6 +602,7 @@ setTimeout(checkUser, 200);
   const canvas = document.getElementById("gold-matrix-bg");
   if (!canvas) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { canvas.style.display = "none"; return; }
+  if (window.innerWidth < 768) { canvas.style.display = "none"; return; }
   const ctx = canvas.getContext("2d");
   const chars = "0101XAUUSD3677BUYSELL998877665544332211";
   const fontSize = 16;
@@ -1003,7 +1004,7 @@ document.querySelectorAll("button, a").forEach(el => {
   box-shadow: 0 0 14px #00FFAA; pointer-events: none; opacity: 0;
 }
 .card:hover .cyber-card-laser { animation: cardLaserSweep 0.85s ease-out forwards; }
-.card:hover h2, .card:hover h3 { color: #00FFAA !important; text-shadow: 0 0 12px rgba(0, 255, 170, 0.75) !important; }
+.card:hover h2, .card:hover h3 { color: #F0CE6E !important; text-shadow: 0 0 12px rgba(240, 206, 110, 0.6) !important; }
 
 #stryxBootOverlay {
   position: fixed; inset: 0; background: radial-gradient(circle at center, #0d131f 0%, #05070a 100%);
@@ -1692,6 +1693,218 @@ document.querySelectorAll("button, a").forEach(el => {
       } catch (err) {}
       window.location.href = href;
     });
+  });
+})();
+</script>
+
+
+<!-- ============================================================ -->
+<!-- VISUAL UPGRADE: HERO, TICK, SKELETON, MOBILE NAV -->
+<!-- ============================================================ -->
+<style>
+/* ---- Hero ---- */
+.stryx-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 4px 0 22px; position: relative; z-index: 2; }
+.hero-tile {
+  padding: 20px 22px; border-radius: 16px; position: relative; overflow: hidden;
+  background: linear-gradient(150deg, rgba(212,175,55,0.13), rgba(14,19,29,0.96) 55%, rgba(8,11,17,0.99));
+  border: 1px solid rgba(212,175,55,0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 0 30px rgba(212,175,55,0.06);
+}
+.hero-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #D4AF37, transparent); }
+.hero-label { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 1.5px; color: #94A3B8; margin-bottom: 10px; }
+.hero-big { font-family: "Courier New", monospace; font-size: 38px; font-weight: 800; color: #FFF3B0; line-height: 1.1; text-shadow: 0 0 22px rgba(212,175,55,0.35); }
+.hero-big.hero-mid { font-size: 26px; }
+.hero-sub { font-family: "Courier New", monospace; font-size: 12px; color: #94A3B8; margin-top: 8px; min-height: 16px; }
+.hero-sub.up { color: #22C55E; } .hero-sub.down { color: #EF4444; }
+#hero-kz-tile.kz-hot { border-color: #F0CE6E; animation: kzHot 1.4s infinite ease-in-out; }
+#hero-kz-tile.kz-hot .hero-big { color: #22C55E; text-shadow: 0 0 22px rgba(34,197,94,0.5); }
+@keyframes kzHot { 0%,100% { box-shadow: 0 0 14px rgba(212,175,55,0.3); } 50% { box-shadow: 0 0 36px rgba(240,206,110,0.75); } }
+
+/* ---- Үнийн tick flash ---- */
+@keyframes tickUp   { 0% { color: #22C55E; text-shadow: 0 0 22px #22C55E; } 100% { } }
+@keyframes tickDown { 0% { color: #EF4444; text-shadow: 0 0 22px #EF4444; } 100% { } }
+.tick-up   { animation: tickUp 1s ease-out; }
+.tick-down { animation: tickDown 1s ease-out; }
+
+/* ---- Skeleton loading ---- */
+@keyframes skelShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.stryx-skel {
+  display: inline-block; min-width: 3.4em; border-radius: 6px;
+  color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(212,175,55,0.22) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%; animation: skelShimmer 1.4s linear infinite;
+}
+#gold-price.stryx-skel, #hero-price.stryx-skel, #userEmail.stryx-skel { min-width: 150px; }
+
+/* ---- Доод цэс (мобайл) ---- */
+#stryxBottomNav {
+  display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 62px; z-index: 9990;
+  background: rgba(11,14,20,0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(212,175,55,0.45); justify-content: space-around; align-items: stretch;
+}
+#stryxBottomNav a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: #94A3B8; text-decoration: none; font-size: 10px; font-weight: 700; letter-spacing: 0.4px;
+}
+#stryxBottomNav a span:first-child { font-size: 20px; line-height: 1; }
+#stryxBottomNav a.active { color: #F0CE6E; text-shadow: 0 0 10px rgba(240,206,110,0.5); }
+
+@media (max-width: 768px) {
+  body { padding-bottom: 78px !important; }
+  #stryxBottomNav { display: flex; }
+  .stryx-hud-corner { display: none; }
+  .stryx-vip-admin-btn { bottom: 76px !important; right: 12px !important; padding: 9px 14px !important; font-size: 12px !important; }
+  #stryxAudioToggle { bottom: 76px; left: 12px; padding: 7px 10px; font-size: 11px; }
+  #stryxKzBtn { bottom: 114px; left: 12px; padding: 7px 10px; font-size: 11px; }
+  .card { min-height: 118px !important; padding: 14px 12px !important; }
+  .card h2 { font-size: 13px !important; }
+  .card p { font-size: 11px !important; }
+  .stryx-hero { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-tile { padding: 14px; }
+  .hero-tile:last-child { grid-column: 1 / -1; }
+  .hero-big { font-size: 24px; }
+  .hero-big.hero-mid { font-size: 18px; }
+}
+</style>
+
+<nav id="stryxBottomNav">
+  <a href="dashboard.html" data-nav="dashboard"><span>🏠</span><span>НҮҮР</span></a>
+  <a href="analyzer.html" data-nav="analyzer"><span>🤖</span><span>SCANNER</span></a>
+  <a href="mentor.html" data-nav="mentor"><span>🧠</span><span>MENTOR</span></a>
+  <a href="simulator.html" data-nav="simulator"><span>🎮</span><span>SIM</span></a>
+  <a href="https://t.me/Stryx_golzonetrader" target="_blank" data-nav="tg"><span>💬</span><span>АДМИН</span></a>
+</nav>
+
+<script>
+// ---------- Доод цэсийн идэвхтэй товч ----------
+(function () {
+  const p = location.pathname.toLowerCase();
+  const key = p.includes("analyzer") ? "analyzer" : p.includes("mentor") ? "mentor" : p.includes("simulator") ? "simulator" : "dashboard";
+  const a = document.querySelector('#stryxBottomNav a[data-nav="' + key + '"]');
+  if (a) a.classList.add("active");
+})();
+
+// ---------- Hero + Killzone countdown + үнийн tick ----------
+(function () {
+  const title = document.querySelector(".terminal-title");
+  if (!title) return;
+
+  const hero = document.createElement("div");
+  hero.className = "stryx-hero";
+  hero.innerHTML = `
+    <div class="hero-tile">
+      <div class="hero-label">🥇 XAUUSD LIVE</div>
+      <div class="hero-big" id="hero-price">—</div>
+      <div class="hero-sub" id="hero-delta">&nbsp;</div>
+    </div>
+    <div class="hero-tile">
+      <div class="hero-label">🌍 ЗАХ ЗЭЭЛ</div>
+      <div class="hero-big hero-mid" id="hero-market">—</div>
+      <div class="hero-sub" id="hero-market-sub">&nbsp;</div>
+    </div>
+    <div class="hero-tile" id="hero-kz-tile">
+      <div class="hero-label" id="hero-kz-label">⏰ ДАРААГИЙН KILLZONE</div>
+      <div class="hero-big" id="hero-kz">--:--:--</div>
+      <div class="hero-sub" id="hero-kz-sub">&nbsp;</div>
+    </div>`;
+  title.after(hero);
+
+  // Бага чухал (demo) карт, сессийн цагийг навигацийн картын доош буулгана
+  const cardsEl = document.querySelector(".cards");
+  const mg = document.querySelector(".market-grid");
+  const sessEl = document.getElementById("sess-syd");
+  const sessCard = sessEl ? sessEl.closest(".market-card") : null;
+  if (cardsEl && mg) cardsEl.after(mg);
+  if (mg && sessCard) mg.after(sessCard);
+
+  // --- Үнийн tick ---
+  const goldEl = document.getElementById("gold-price");
+  const heroPrice = document.getElementById("hero-price");
+  const heroDelta = document.getElementById("hero-delta");
+  let last = null;
+  function flash(el, cls) { el.classList.remove("tick-up", "tick-down"); void el.offsetWidth; el.classList.add(cls); }
+  function onPrice() {
+    if (!goldEl) return;
+    const txt = goldEl.textContent.trim();
+    const v = parseFloat(txt.replace(/[^0-9.\-]/g, ""));
+    if (isNaN(v)) return;
+    heroPrice.textContent = txt;
+    if (last !== null && v !== last) {
+      const d = v - last, cls = d > 0 ? "tick-up" : "tick-down";
+      flash(goldEl, cls); flash(heroPrice, cls);
+      heroDelta.textContent = (d > 0 ? "▲ +" : "▼ ") + d.toFixed(2);
+      heroDelta.className = "hero-sub " + (d > 0 ? "up" : "down");
+    }
+    last = v;
+  }
+  if (goldEl) {
+    new MutationObserver(onPrice).observe(goldEl, { childList: true, characterData: true, subtree: true });
+    onPrice();
+  }
+
+  // --- Зах зээлийн төлөв ---
+  function updMarket() {
+    const wk = window.stryxIsWeekend();
+    const h = new Date().getUTCHours();
+    const open = [];
+    if (h >= 22 || h < 7) open.push("SYDNEY");
+    if (h < 9) open.push("TOKYO");
+    if (h >= 8 && h < 17) open.push("LONDON");
+    if (h >= 13 && h < 22) open.push("NEW YORK");
+    document.getElementById("hero-market").textContent = wk ? "⏸ ХААЛТТАЙ" : (open.length ? "🟢 НЭЭЛТТЭЙ" : "⚪ ТОГТОЛТ");
+    document.getElementById("hero-market-sub").textContent = wk ? "Даваа 06:00 УБ цагт нээгдэнэ" : (open.join(" · ") || "Идэвхтэй бирж алга");
+  }
+  updMarket();
+  setInterval(updMarket, 30000);
+
+  // --- Дараагийн Killzone ---
+  const KZ = [{ n: "LONDON", h: 8, ub: "16:00–18:00" }, { n: "NEW YORK", h: 13, ub: "21:00–23:00" }];
+  const wkAt = t => { const u = new Date(t + 8 * 3600000), d = u.getUTCDay(), h = u.getUTCHours(); return (d === 6 && h >= 6) || d === 0 || (d === 1 && h < 6); };
+  function nextKz(nowMs) {
+    const t0 = Date.UTC(new Date(nowMs).getUTCFullYear(), new Date(nowMs).getUTCMonth(), new Date(nowMs).getUTCDate());
+    for (let off = 0; off <= 8; off++) {
+      for (const s of KZ) {
+        const st = t0 + off * 864e5 + s.h * 36e5, en = st + 2 * 36e5;
+        if (wkAt(st) || en <= nowMs) continue;
+        return { s, st, en, active: st <= nowMs };
+      }
+    }
+    return null;
+  }
+  const pad = n => String(n).padStart(2, "0");
+  function fmt(ms) {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const dd = Math.floor(t / 86400), hh = Math.floor((t % 86400) / 3600), mm = Math.floor((t % 3600) / 60), ss = t % 60;
+    return (dd > 0 ? dd + "ө " : "") + pad(hh) + ":" + pad(mm) + ":" + pad(ss);
+  }
+  function updKz() {
+    const now = Date.now(), k = nextKz(now);
+    const tile = document.getElementById("hero-kz-tile");
+    if (!k) return;
+    const label = document.getElementById("hero-kz-label"), big = document.getElementById("hero-kz"), sub = document.getElementById("hero-kz-sub");
+    if (k.active) {
+      label.textContent = "🔥 " + k.s.n + " KILLZONE ИДЭВХТЭЙ";
+      big.textContent = fmt(k.en - now);
+      sub.textContent = "Дуусахад үлдсэн • " + k.s.ub + " УБ";
+      tile.classList.add("kz-hot");
+    } else {
+      label.textContent = "⏰ " + k.s.n + " KILLZONE ХҮРТЭЛ";
+      big.textContent = fmt(k.st - now);
+      sub.textContent = k.s.ub + " УБ цаг";
+      tile.classList.toggle("kz-hot", k.st - now < 5 * 60000);
+    }
+  }
+  updKz();
+  setInterval(updKz, 1000);
+})();
+
+// ---------- Skeleton loading ----------
+(function () {
+  const sel = ["#gold-price", "#gold-status", "#userEmail", "#hero-price", "#hero-market", ".stat-users", ".stat-online", ".stat-analyses", "#nmFlow", "#nmMagnet", "#nmVol", "#nmConf"];
+  const empty = t => t === "" || t === "—" || t === "Loading..." || t === "Checking...";
+  function check(el) { el.classList.toggle("stryx-skel", empty(el.textContent.trim())); }
+  document.querySelectorAll(sel.join(",")).forEach(el => {
+    check(el);
+    new MutationObserver(() => check(el)).observe(el, { childList: true, characterData: true, subtree: true });
   });
 })();
 </script>
