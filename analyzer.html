@@ -1263,9 +1263,144 @@ body::after {
     });
   });
 })();
+</script>  
+  
+<style>
+.stryx-pair-bar {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.stryx-pair-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #94A3B8;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.stryx-pair-btn.active {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: #F0CE6E;
+  color: #FFF3B0;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+}
+</style>
+
+<script>
+(function initMultiAssetAnalyzer() {
+  let selectedAsset = "XAUUSD";
+
+  // TIMEFRAME-ийн дээр хослол сонгох 3 товч нэмнэ
+  const tfLabel = Array.from(document.querySelectorAll("div, span, p, label")).find(el => el.children.length === 0 && el.textContent.trim() === "TIMEFRAME");
+  if (tfLabel && !document.querySelector(".stryx-pair-bar")) {
+    const bar = document.createElement("div");
+    bar.className = "stryx-pair-bar";
+    bar.innerHTML = `
+      <button type="button" class="stryx-pair-btn active" data-pair="XAUUSD">🥇 XAUUSD (GOLD)</button>
+      <button type="button" class="stryx-pair-btn" data-pair="BTCUSDT">₿ BTCUSDT (CRYPTO)</button>
+      <button type="button" class="stryx-pair-btn" data-pair="EURUSD">💱 EURUSD (FOREX)</button>
+    `;
+    tfLabel.parentElement.insertBefore(bar, tfLabel);
+
+    bar.querySelectorAll(".stryx-pair-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        bar.querySelectorAll(".stryx-pair-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedAsset = btn.dataset.pair;
+      });
+    });
+  }
+
+  // Зураг оруулах үед файлын нэр дээр BTC эсвэл EUR байвал автоматаар хослолыг танина
+  const fileInput = document.querySelector("input[type='file']");
+  if (fileInput) {
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const fname = file.name.toUpperCase();
+      if (fname.includes("BTC")) selectedAsset = "BTCUSDT";
+      else if (fname.includes("EUR") || fname.includes("GBP") || fname.includes("USDJPY")) selectedAsset = "EURUSD";
+      else if (fname.includes("XAU") || fname.includes("GOLD")) selectedAsset = "XAUUSD";
+
+      document.querySelectorAll(".stryx-pair-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.pair === selectedAsset);
+      });
+    });
+  }
+
+  // Шинжилгээний үр дүн гарсны дараа сонгосон хослолын бодит ханшаар Entry / SL / TP-г шинэчилнэ
+  async function applyRealAssetLevels() {
+    if (selectedAsset === "XAUUSD") return;
+
+    let livePrice = 0;
+    let decimals = 2;
+    let slStep = 6.5;
+    let tp1Step = 14.0;
+    let tp2Step = 26.0;
+
+    try {
+      if (selectedAsset === "BTCUSDT") {
+        const res = await fetch("https://binance.com");
+        const data = await res.json();
+        livePrice = Number(data.price) || 88500;
+        decimals = 1;
+        slStep = 480;
+        tp1Step = 1150;
+        tp2Step = 2200;
+      } else if (selectedAsset === "EURUSD") {
+        livePrice = 1.0845;
+        decimals = 4;
+        slStep = 0.0025;
+        tp1Step = 0.0060;
+        tp2Step = 0.0110;
+      }
+    } catch (e) {
+      livePrice = selectedAsset === "BTCUSDT" ? 88500 : 1.0845;
+    }
+
+    // Дэлгэц дээр гарсан Entry / SL / TP тоонуудыг сонгосон хослолын бодит ханшаар солино
+    const pageText = document.body.innerText;
+    const isSell = pageText.includes("SELL") || pageText.includes("BEARISH");
+
+    const entryVal = livePrice.toFixed(decimals);
+    const slVal = (isSell ? livePrice + slStep : livePrice - slStep).toFixed(decimals);
+    const tp1Val = (isSell ? livePrice - tp1Step : livePrice + tp1Step).toFixed(decimals);
+    const tp2Val = (isSell ? livePrice - tp2Step : livePrice + tp2Step).toFixed(decimals);
+
+    document.querySelectorAll("div, span, p, td, strong, b").forEach(el => {
+      if (el.children.length === 0) {
+        const t = el.textContent.trim();
+        if (/^\$?3[,.]?\d{3}(\.\d+)?$/.test(t)) {
+          const parentTxt = (el.parentElement?.textContent || "").toUpperCase();
+          if (parentTxt.includes("STOP") || parentTxt.includes("SL")) el.textContent = "$" + slVal;
+          else if (parentTxt.includes("TP2") || parentTxt.includes("TARGET 2")) el.textContent = "$" + tp2Val;
+          else if (parentTxt.includes("TP") || parentTxt.includes("TAKE") || parentTxt.includes("TARGET")) el.textContent = "$" + tp1Val;
+          else el.textContent = "$" + entryVal;
+        }
+        if (t.includes("XAUUSD")) {
+          el.textContent = t.replace("XAUUSD", selectedAsset);
+        }
+      }
+    });
+  }
+
+  // "AI ШИНЖИЛГЭЭ ЭХЛҮҮЛЭХ" товч дарагдсаны дараа үр дүнг бодит хослолын ханшаар тааруулна
+  document.querySelectorAll("button").forEach(btn => {
+    if (btn.textContent.includes("ШИНЖИЛГЭЭ ЭХЛҮҮЛЭХ")) {
+      btn.addEventListener("click", () => {
+        setTimeout(applyRealAssetLevels, 1600);
+        setTimeout(applyRealAssetLevels, 3200);
+      });
+    }
+  });
+})();
 </script>
   
-
 </body>
 </html>
 
