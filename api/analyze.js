@@ -20,10 +20,17 @@ Rules:
 Return ONLY JSON, no markdown:
 {"valid":true,"direction":"BUY|SELL|NO_TRADE","confidence":0,"entry":0,"sl":0,"tp1":0,"tp2":0,"tags":[],"check1_title":"","check1_desc":"","check2_title":"","check2_desc":""}`;
 
+function envCheck() {
+  const miss = ["GEMINI_API_KEY", "SUPABASE_URL", "SUPABASE_ANON_KEY", "VIP_EMAILS"].filter(k => !process.env[k]);
+  if (miss.length) return "Vercel дээр дутуу env: " + miss.join(", ");
+  if (!/^https?:\/\//.test(process.env.SUPABASE_URL)) return "SUPABASE_URL нь https:// -ээр эхлэх ёстой";
+  return "";
+}
+
 async function verifyVip(req) {
   const token = (req.headers.authorization || "").replace("Bearer ", "");
   if (!token) return false;
-  const r = await fetch(process.env.SUPABASE_URL + "/auth/v1/user", {
+  const r = await fetch(process.env.SUPABASE_URL.replace(/\/+$/, "") + "/auth/v1/user", {
     headers: { Authorization: "Bearer " + token, apikey: process.env.SUPABASE_ANON_KEY },
   });
   if (!r.ok) return false;
@@ -37,6 +44,8 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
   try {
+    const envErr = envCheck();
+    if (envErr) return res.status(500).json({ error: envErr });
     if (!(await verifyVip(req))) return res.status(403).json({ error: "VIP эрхгүй" });
 
     const { imageBase64, mediaType, timeframe, session, asset, livePrice } = req.body || {};
@@ -101,6 +110,7 @@ export default async function handler(req, res) {
       },
     });
   } catch (e) {
-    return res.status(500).json({ error: "Серверийн алдаа" });
+    console.error(e);
+    return res.status(500).json({ error: "Серверийн алдаа: " + (e && e.message ? e.message : e) });
   }
 }
