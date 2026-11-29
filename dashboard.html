@@ -2038,7 +2038,7 @@ document.querySelectorAll("button, a").forEach(el => {
     return audioCtx;
   }
 
-  // 1. Систем ачаалах Power-Up + Робот дуу хоолой
+// 1. Хүний дуу хоолойгүй — зөвхөн хакер код уншиж систем ачаалах дижитал дуу
   function playSystemBootAudio() {
     if (isMuted || bootPlayed) return;
     bootPlayed = true;
@@ -2046,28 +2046,24 @@ document.querySelectorAll("button, a").forEach(el => {
       const ctx = getCtx();
       const now = ctx.currentTime;
 
-      // Доороос дээш өсөх сансрын хөлөг асах дуу
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(65, now);
-      osc.frequency.exponentialRampToValueAtTime(520, now + 0.55);
-      gain.gain.setValueAtTime(0.06, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.65);
+      // Хурдан хакер код унших 5 дижитал дохио (бип-бип-бип-динь)
+      const freqs =;
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = idx === 4 ? "sine" : "square";
+        const startTime = now + idx * 0.075;
+        const duration = idx === 4 ? 0.25 : 0.055;
 
-      // Робот AI дуу хоолой
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance("Stryx Quantum System Online. Welcome Commander.");
-        utter.rate = 1.02;
-        utter.pitch = 0.82;
-        utter.volume = 0.85;
-        window.speechSynthesis.speak(utter);
-      }
+        osc.frequency.setValueAtTime(f, startTime);
+        gain.gain.setValueAtTime(idx === 4 ? 0.07 : 0.03, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration);
+      });
     } catch (e) {}
   }
 
