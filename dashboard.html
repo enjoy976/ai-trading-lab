@@ -2311,12 +2311,15 @@ document.querySelectorAll("button, a").forEach(el => {
 (function upgradeAiChartScannerCard() {
   document.querySelectorAll("div, section").forEach(box => {
     const txt = box.textContent || "";
-    // Зөвхөн STRYX AI CHART SCANNER-ийг барьж, VIP SIGNAL хайрцгийг оруулахгүй
     if (
       txt.includes("STRYX AI CHART SCANNER") &&
+      txt.includes("AI CHART SCANNER НЭЭХ") &&
       !txt.includes("VIP SIGNAL") &&
-      box.offsetHeight > 180 &&
+      !txt.includes("STANDBY") &&
+      !txt.includes("VIP ГИШҮҮДЭД") &&
+      box.offsetHeight > 220 &&
       box.offsetHeight < 550 &&
+      box.offsetWidth > 320 &&
       !box.classList.contains("stryx-scanner-pro-card")
     ) {
       box.classList.add("stryx-scanner-pro-card");
