@@ -1859,6 +1859,103 @@ document.querySelectorAll("button, a").forEach(el => {
   document.head.appendChild(link);
 })();
 </script>
+
+<style>
+@keyframes stryxNewsMarquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.stryx-clean-news-ticker {
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  padding: 6px 0;
+  margin: 4px 0 10px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 20;
+}
+.stryx-clean-news-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: stryxNewsMarquee 34s linear infinite;
+  font-size: 13px;
+  font-weight: 700;
+  color: #F8FAFC;
+  letter-spacing: 0.4px;
+}
+.stryx-clean-news-ticker:hover .stryx-clean-news-track {
+  animation-play-state: paused;
+}
+</style>
+
+<script>
+(function() {
+  // Хуучин дөрвөлжин хайрцаг байвал устгаж цэвэрлэнэ
+  document.querySelectorAll(".stryx-news-banner").forEach(el => el.remove());
+
+  const ticker = document.createElement("div");
+  ticker.className = "stryx-clean-news-ticker";
+  ticker.innerHTML = `<div class="stryx-clean-news-track" id="stryxNewsStream"><span>⏳ Бодит мэдээний хуваарь уншиж байна...</span></div>`;
+
+  const targetBox = document.querySelector(".hero, .dashboard-header, main, .container");
+  if (targetBox) targetBox.prepend(ticker);
+  else document.body.prepend(ticker);
+
+  let eventText = "";
+
+  async function loadRealNewsForTicker() {
+    try {
+      const ffUrl = "https://" + "nfs.faireconomy.media/ff_calendar_thisweek.json";
+      const proxyUrl = "https://" + "corsproxy.io/?" + encodeURIComponent(ffUrl);
+      const res = await fetch(proxyUrl);
+      const events = await res.json();
+      const now = new Date();
+
+      const upcomingUsdRed = events
+        .filter(ev => ev.country === "USD" && ev.impact === "High" && new Date(ev.date) > now)
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      if (upcomingUsdRed.length > 0) {
+        const ev = upcomingUsdRed;
+        const evUlat = new Date(new Date(ev.date).getTime() + (8 * 3600000));
+        const hh = String(evUlat.getUTCHours()).padStart(2, "0");
+        const mm = String(evUlat.getUTCMinutes()).padStart(2, "0");
+        eventText = `🚨 RED NEWS RADAR: 🇺🇸 USD — ${ev.title} (${hh}:${mm} ULAT) | Таамаг: ${ev.forecast || "N/A"} | Өмнөх: ${ev.previous || "N/A"}   ✦   ⚠️ АЛТАН ДҮРЭМ: Мэдээ гарахаас 15 минутын өмнө арилжаа нээхийг хориглоно   ✦   🧠 AI IMPACT: USD суларвал XAUUSD +$15–$25 өснө, USD чангарвал -$15–$25 унана   ✦   `;
+      }
+    } catch (e) {}
+  }
+
+  function renderNewsStream() {
+    const stream = document.getElementById("stryxNewsStream");
+    if (!stream) return;
+
+    const now = new Date();
+    const ulat = new Date(now.getTime() + (8 * 3600000));
+    const day = ulat.getUTCDay();
+    const hour = ulat.getUTCHours();
+    const isWeekend = (day === 6 && hour >= 6) || (day === 0) || (day === 1 && hour < 6);
+
+    let msg = eventText;
+    if (!msg) {
+      msg = isWeekend
+        ? "🚨 RED NEWS RADAR: ⏸️ ЗАХ ЗЭЭЛ АМАРЧ БАЙНА — Дараагийн USD улаан мэдээ Даваа гарагт эхэлнэ   ✦   📅 WEEKEND MODE: Дэлхийн биржүүд Даваа гараг 06:00 УБ цагт нээгдэнэ   ✦   🧠 AI СЦЕНАРИ: Улаан мэдээний үеэр зөвхөн Liquidity Sweep + CHoCH батлагдсан үед орно   ✦   "
+        : "🚨 RED NEWS RADAR: 🇺🇸 USD — Өнөөдөр онцгой улаан мэдээгүй (Хэвийн арилжааны өдөр)   ✦   🧠 AI GOLD IMPACT: USD суларвал Алт өснө, USD чангарвал Алт унана   ✦   🛡️ ЭРСДЭЛИЙН ДҮРЭМ: Нэг арилжаанд дансны 1%–2%-иас илүү эрсдэл бүү гарга   ✦   ";
+    }
+
+    const htmlChunk = `<span style="color:#EF4444; margin-right:6px;">●</span><span style="color:#F0CE6E;">${msg}</span>`;
+    if (stream.dataset.msg !== msg) {
+      stream.dataset.msg = msg;
+      stream.innerHTML = htmlChunk + htmlChunk;
+    }
+  }
+
+  loadRealNewsForTicker();
+  renderNewsStream();
+  setInterval(renderNewsStream, 5000);
+})();
+</script>
   
   
 </body>
