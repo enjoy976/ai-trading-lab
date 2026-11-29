@@ -2,25 +2,27 @@
 <html lang="mn">
 
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Gold Sniper Dashboard</title>
-
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-
 <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
-<!-- ========================= -->
-<!-- TOP STATUS BAR (replaces marquee) -->
-<!-- ========================= -->
+<!-- Амралтын өдрийн нэг л тодорхойлолт (бүх script энийг ашиглана) -->
+<script>
+window.stryxIsWeekend = function () {
+  const u = new Date(Date.now() + 8 * 3600000); // УБ цаг (UTC+8)
+  const d = u.getUTCDay(), h = u.getUTCHours();
+  return (d === 6 && h >= 6) || d === 0 || (d === 1 && h < 6);
+};
+</script>
 
+<!-- ========================= -->
+<!-- TOP STATUS BAR -->
+<!-- ========================= -->
 <div class="status-bar">
   <div class="status-bar__brand">
     <span class="dot"></span>
@@ -54,52 +56,23 @@
 <!-- ========================= -->
 <!-- HEADER BAR — Language + Auth -->
 <!-- ========================= -->
-
 <div class="header-bar">
-
-<div class="language-switcher">
-
-<button
-    type="button"
-    data-language="mn"
-    onclick="setLanguage('mn')">
-    🇲🇳 MN
-</button>
-
-<button
-    type="button"
-    data-language="en"
-    onclick="setLanguage('en')">
-    🇺🇸 EN
-</button>
-
+  <div class="language-switcher">
+    <button type="button" data-language="mn" onclick="setLanguage('mn')">🇲🇳 MN</button>
+    <button type="button" data-language="en" onclick="setLanguage('en')">🇺🇸 EN</button>
+  </div>
+  <div class="auth-buttons">
+    <button class="signup-btn" onclick="logoutUser()" data-i18n="logout">ГАРАХ</button>
+  </div>
 </div>
-
-<div class="auth-buttons">
-
-<button
-class="signup-btn"
-onclick="logoutUser()"
-data-i18n="logout">
-
-ГАРАХ
-
-</button>
-
-</div>
-
-</div>
-
 
 <div class="container">
 
 <!-- ========================= -->
 <!-- TITLE -->
 <!-- ========================= -->
-
 <div class="terminal-title">
 
-<!-- ТОМ АЛТЛАГ SNIPER ДУРАН ЛОГО -->
 <div style="margin: 0 auto 14px; width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,0.22) 0%, rgba(11,14,20,0) 72%); box-shadow: 0 0 28px rgba(212,175,55,0.35);">
   <svg viewBox="0 0 100 100" width="76" height="76">
     <defs>
@@ -109,49 +82,29 @@ data-i18n="logout">
         <stop offset="100%" stop-color="#9A7818"/>
       </linearGradient>
     </defs>
-    <!-- Гадна талын дурангийн цагираг -->
     <circle cx="50" cy="50" r="42" fill="none" stroke="url(#sniperGold)" stroke-width="3.5"/>
     <circle cx="50" cy="50" r="30" fill="none" stroke="url(#sniperGold)" stroke-width="1.5" stroke-dasharray="6,4"/>
-    <!-- 4 талын онилох шугам -->
     <line x1="50" y1="2" x2="50" y2="26" stroke="url(#sniperGold)" stroke-width="3.5" stroke-linecap="round"/>
     <line x1="50" y1="74" x2="50" y2="98" stroke="url(#sniperGold)" stroke-width="3.5" stroke-linecap="round"/>
     <line x1="2" y1="50" x2="26" y2="50" stroke="url(#sniperGold)" stroke-width="3.5" stroke-linecap="round"/>
     <line x1="74" y1="50" x2="98" y2="50" stroke="url(#sniperGold)" stroke-width="3.5" stroke-linecap="round"/>
-    <!-- Голын гэрэлтдэг улаан/алтан цэг (Target Dot) -->
     <circle cx="50" cy="50" r="5.5" fill="#EF4444" stroke="#FFF0A8" stroke-width="1.5"/>
   </svg>
 </div>
 
-<h1 style="letter-spacing: 2px;">
-  STRYX ZONE GOLD SNIPER
-</h1>
+<h1 style="letter-spacing: 2px;">STRYX ZONE GOLD SNIPER</h1>
 
+<p class="subtitle" data-i18n="dashboard_subtitle">Smart Market Structure</p>
 
-<p
-class="subtitle"
-data-i18n="dashboard_subtitle">
-
-Smart Market Structure
-
-</p>
-
-<div
-class="status"
-data-i18n="system_active">
-
-🟢 СИСТЕМ ИДЭВХТЭЙ
+<div class="status" data-i18n="system_active">🟢 СИСТЕМ ИДЭВХТЭЙ</div>
 
 </div>
-
-</div>
-
 
 <!-- ========================= -->
-<!-- USER ACCOUNT & SNIPER PROFILE (CLEAN INTEGRATED) -->
+<!-- USER ACCOUNT & SNIPER PROFILE -->
 <!-- ========================= -->
 <div class="result" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: center; padding: 24px 28px;">
 
-  <!-- ЗҮҮН ТАЛ: ХЭРЭГЛЭГЧИЙН МЭДЭЭЛЭЛ -->
   <div>
     <div style="font-family: var(--mono); font-size: 12px; color: var(--gold); letter-spacing: 1px; margin-bottom: 8px; font-weight: 700;">
       👤 ХЭРЭГЛЭГЧИЙН БҮРТГЭЛ
@@ -167,7 +120,6 @@ data-i18n="system_active">
     </div>
   </div>
 
-  <!-- БАРУУН ТАЛ: АРЫН ДЭВСГЭРТЭЙ УУССАН ЦЭВЭРХЭН САМБАР -->
   <div style="border-left: 1px solid rgba(212,175,55,0.22); padding-left: 26px; font-family: var(--mono);">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
       <span style="font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px;">🇲🇳 УЛААНБААТАР ЦАГ</span>
@@ -196,80 +148,33 @@ data-i18n="system_active">
 <script>
   setInterval(() => {
     const ubEl = document.getElementById("ub-live-clock");
-    if (ubEl) {
-      ubEl.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Ulaanbaatar", hour12: false });
-    }
+    if (ubEl) ubEl.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Ulaanbaatar", hour12: false });
   }, 1000);
 </script>
-
-
-
 
 <!-- ========================= -->
 <!-- TOP MARKET GRID — 3 columns -->
 <!-- ========================= -->
-
 <div class="market-grid">
 
 <!-- XAUUSD LIVE PRICE -->
-
 <div class="market-card">
-
-<div class="market-card__label" data-i18n="xauusd_live_market">
-
-🥇 XAUUSD LIVE ЗАХ ЗЭЭЛ
-
+  <div class="market-card__label" data-i18n="xauusd_live_market">🥇 XAUUSD LIVE ЗАХ ЗЭЭЛ</div>
+  <div class="forex-grid">
+    <div class="forex-card">
+      <div class="pair" data-i18n="gold">GOLD</div>
+      <div class="price" id="gold-price">Loading...</div>
+      <div class="market-live" id="gold-status">Checking...</div>
+      <p class="update" data-i18n="live_gold_price">Алтны зах зээлийн бодит үнэ</p>
+    </div>
+  </div>
 </div>
 
-<div class="forex-grid">
-
-<div class="forex-card">
-
-<div
-class="pair"
-data-i18n="gold">
-
-GOLD
-
-</div>
-
-
-<div
-class="price"
-id="gold-price">
-
-Loading...
-
-</div>
-
-
-<div
-class="market-live"
-id="gold-status">
-
-Checking...
-
-</div>
-
-
-<p
-class="update"
-data-i18n="live_gold_price">
-
-Алтны зах зээлийн бодит үнэ
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- MARKET VOLUME & POWER METER (24/7 LIVE) -->
+<!-- MARKET VOLUME & POWER METER (DEMO) -->
 <div class="market-card">
-  <div class="market-card__label">
-    📊 XAUUSD VOLUME &amp; ХҮЧНИЙ ХЭМЖҮҮР
+  <div class="market-card__label" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>📊 XAUUSD VOLUME &amp; ХҮЧНИЙ ХЭМЖҮҮР</span>
+    <span style="font-size:10px; color:#FBBF24; background:rgba(251,191,36,0.12); padding:2px 8px; border-radius:6px;">DEMO</span>
   </div>
 
   <div style="margin-top: 14px; font-family: var(--mono);">
@@ -290,46 +195,26 @@ data-i18n="live_gold_price">
 
     <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border);">
       <span>Зах зээлийн идэвх:</span>
-      <span style="color: #22C55E; font-weight: 700;">🔥 ӨНДӨР (HIGH)</span>
+      <span id="xau-activity" style="color: #22C55E; font-weight: 700;">🔥 ӨНДӨР (HIGH)</span>
     </div>
   </div>
 </div>
 
-<script>
-  setInterval(() => {
-    const baseVol = 184500 + Math.floor(Math.random() * 1200);
-    const buyPct = 58 + Math.floor(Math.random() * 12);
-    const sellPct = 100 - buyPct;
-    const volEl = document.getElementById("live-xau-vol");
-    const buyText = document.getElementById("buy-vol-pct");
-    const sellText = document.getElementById("sell-vol-pct");
-    const buyBar = document.getElementById("buy-vol-bar");
-    if (volEl) volEl.textContent = baseVol.toLocaleString() + " LOTS";
-    if (buyText) buyText.textContent = buyPct + "%";
-    if (sellText) sellText.textContent = sellPct + "%";
-    if (buyBar) buyBar.style.width = buyPct + "%";
-  }, 3000);
-</script>
-
-
-
-<!-- STRYXZONE SNIPER RADAR & BIAS (СҮРТЭЙ АМЬД РАДАР) -->
+<!-- SNIPER RADAR (DEMO) -->
 <div class="market-card" style="border-color: rgba(212,175,55,0.5);">
   <div class="market-card__label" style="display:flex; justify-content:space-between; align-items:center;">
-    <span>🎯 STRYXZONE SNIPER RADAR</span>
-    <span style="font-size:10px; color:#22C55E; background:rgba(34,197,94,0.12); padding:2px 8px; border-radius:6px;">● ACTIVE</span>
+    <span>🎯 STRYXZONE SNIPER RADAR <span style="font-size:10px; color:#FBBF24; background:rgba(251,191,36,0.12); padding:2px 6px; border-radius:6px; margin-left:4px;">DEMO</span></span>
+    <span id="radar-pill" style="font-size:10px; color:#22C55E; background:rgba(34,197,94,0.12); padding:2px 8px; border-radius:6px;">● ACTIVE</span>
   </div>
 
   <div style="margin-top: 12px; font-family: var(--mono);">
-    <!-- ЧИГ ХАНДЛАГА -->
-    <div style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.4); border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 12px;">
+    <div id="radar-bias-box" style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.4); border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 12px;">
       <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 3px;">MARKET STRUCTURE BIAS</div>
-      <div style="font-size: 16px; font-weight: 800; color: #22C55E; letter-spacing: 1px;">🟢 BULLISH / BUY</div>
+      <div id="radar-bias-text" style="font-size: 16px; font-weight: 800; color: #22C55E; letter-spacing: 1px;">🟢 BULLISH / BUY</div>
     </div>
 
-    <!-- АМЬД ҮЗҮҮЛЭЛТҮҮД -->
     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:7px;">
-      <span style="color:var(--text-muted);">AI Нарийвчлал:</span>
+      <span style="color:var(--text-muted);">Модел итгэлцэл:</span>
       <b id="ai-conf-val" style="color:var(--gold-bright);">89.4%</b>
     </div>
 
@@ -340,26 +225,61 @@ data-i18n="live_gold_price">
 
     <div style="display:flex; justify-content:space-between; font-size:12px; padding-top:8px; border-top:1px solid var(--border);">
       <span style="color:var(--text-muted);">Алгоритм төлөв:</span>
-      <b style="color:#22C55E;">⚡ SCANNING M15</b>
+      <b id="radar-state" style="color:#22C55E;">⚡ SCANNING M15</b>
     </div>
   </div>
 </div>
 
+<!-- Volume + Radar widgets (нэг л timer, амралтын өдрийг шууд тооцно) -->
 <script>
-  setInterval(() => {
-    const conf = (87.2 + Math.random() * 4.5).toFixed(1);
-    const ping = 9 + Math.floor(Math.random() * 8);
-    const cEl = document.getElementById("ai-conf-val");
-    const pEl = document.getElementById("mt5-ping-val");
-    if (cEl) cEl.textContent = conf + "%";
-    if (pEl) pEl.textContent = ping + " ms";
-  }, 3000);
+(function () {
+  function updateLiveWidgets() {
+    const wk = window.stryxIsWeekend();
+    const $ = id => document.getElementById(id);
+
+    const vol = $("live-xau-vol"), bp = $("buy-vol-pct"), sp = $("sell-vol-pct"),
+          bar = $("buy-vol-bar"), act = $("xau-activity");
+    const pill = $("radar-pill"), box = $("radar-bias-box"), bias = $("radar-bias-text"),
+          conf = $("ai-conf-val"), ping = $("mt5-ping-val"), state = $("radar-state");
+
+    if (wk) {
+      if (vol) { vol.textContent = "0 LOTS (WEEKEND)"; vol.style.color = "#94A3B8"; }
+      if (bp) bp.textContent = "39%";
+      if (sp) sp.textContent = "61%";
+      if (bar) { bar.style.transition = "none"; bar.style.width = "39%"; }
+      if (act) { act.textContent = "⏸️ ЗАХ ЗЭЭЛ ХААЛТТАЙ"; act.style.color = "#FBBF24"; }
+      if (pill) { pill.textContent = "⏸️ STANDBY"; pill.style.color = "#FBBF24"; pill.style.background = "rgba(251,191,36,0.12)"; }
+      if (box) { box.style.background = "rgba(148,163,184,0.08)"; box.style.borderColor = "rgba(148,163,184,0.35)"; }
+      if (bias) { bias.textContent = "⏸️ MARKET CLOSED (WEEKEND)"; bias.style.color = "#94A3B8"; }
+      if (conf) conf.textContent = "—";
+      if (ping) { ping.textContent = "—"; ping.style.color = "#94A3B8"; }
+      if (state) { state.textContent = "⏸️ PAUSED (WEEKEND)"; state.style.color = "#94A3B8"; }
+      return;
+    }
+
+    const baseVol = 184500 + Math.floor(Math.random() * 1200);
+    const buyPct = 58 + Math.floor(Math.random() * 12);
+    if (vol) { vol.textContent = baseVol.toLocaleString() + " LOTS"; vol.style.color = "var(--gold-bright)"; }
+    if (bp) bp.textContent = buyPct + "%";
+    if (sp) sp.textContent = (100 - buyPct) + "%";
+    if (bar) { bar.style.transition = "width 1s ease"; bar.style.width = buyPct + "%"; }
+    if (act) { act.textContent = "🔥 ӨНДӨР (HIGH)"; act.style.color = "#22C55E"; }
+    if (pill) { pill.textContent = "● ACTIVE"; pill.style.color = "#22C55E"; pill.style.background = "rgba(34,197,94,0.12)"; }
+    if (box) { box.style.background = "rgba(34,197,94,0.1)"; box.style.borderColor = "rgba(34,197,94,0.4)"; }
+    if (bias) { bias.textContent = "🟢 BULLISH / BUY"; bias.style.color = "#22C55E"; }
+    if (conf) conf.textContent = (87.2 + Math.random() * 4.5).toFixed(1) + "%";
+    if (ping) { ping.textContent = (9 + Math.floor(Math.random() * 8)) + " ms"; ping.style.color = "#22C55E"; }
+    if (state) { state.textContent = "⚡ SCANNING M15"; state.style.color = "#22C55E"; }
+  }
+  updateLiveWidgets();
+  setInterval(updateLiveWidgets, 3000);
+})();
 </script>
 
 </div>
-  
+
 <!-- ============================================================ -->
-<!-- GLOBAL MARKET SESSIONS CLOCK (ДЭЛХИЙН ЗАХ ЗЭЭЛИЙН АМЬД ЦАГ) -->
+<!-- GLOBAL MARKET SESSIONS CLOCK -->
 <!-- ============================================================ -->
 <div class="market-card" style="margin-bottom: 24px;">
   <div class="market-card__label" style="margin-bottom: 14px;">
@@ -367,28 +287,21 @@ data-i18n="live_gold_price">
   </div>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; font-family: var(--mono);">
-    <!-- SYDNEY -->
     <div id="sess-syd" style="padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); text-align: center;">
       <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">🇦🇺 SYDNEY</div>
       <div id="time-syd" style="font-size: 20px; font-weight: 700; color: var(--text); margin: 6px 0;">00:00:00</div>
       <div id="stat-syd" style="font-size: 11px; font-weight: 700;">⚪ CLOSED</div>
     </div>
-
-    <!-- TOKYO -->
     <div id="sess-tyo" style="padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); text-align: center;">
       <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">🇯🇵 TOKYO</div>
       <div id="time-tyo" style="font-size: 20px; font-weight: 700; color: var(--text); margin: 6px 0;">00:00:00</div>
       <div id="stat-tyo" style="font-size: 11px; font-weight: 700;">⚪ CLOSED</div>
     </div>
-
-    <!-- LONDON -->
     <div id="sess-ldn" style="padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); text-align: center;">
       <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">🇬🇧 LONDON</div>
       <div id="time-ldn" style="font-size: 20px; font-weight: 700; color: var(--text); margin: 6px 0;">00:00:00</div>
       <div id="stat-ldn" style="font-size: 11px; font-weight: 700;">⚪ CLOSED</div>
     </div>
-
-    <!-- NEW YORK -->
     <div id="sess-nyc" style="padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); text-align: center;">
       <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">🇺🇸 NEW YORK</div>
       <div id="time-nyc" style="font-size: 20px; font-weight: 700; color: var(--text); margin: 6px 0;">00:00:00</div>
@@ -401,6 +314,7 @@ data-i18n="live_gold_price">
   function updateGlobalClocks() {
     const now = new Date();
     const utcH = now.getUTCHours();
+    const wk = window.stryxIsWeekend();
 
     const cities = [
       { id: "syd", tz: "Australia/Sydney", open: utcH >= 22 || utcH < 7 },
@@ -417,12 +331,14 @@ data-i18n="live_gold_price">
 
       if (timeEl) timeEl.textContent = timeStr;
       if (statEl && boxEl) {
-        if (c.open) {
+        if (c.open && !wk) {
           statEl.innerHTML = '<span style="color:#22C55E;">🟢 OPEN</span>';
           boxEl.style.borderColor = "rgba(34,197,94,0.45)";
           boxEl.style.background = "rgba(34,197,94,0.06)";
         } else {
-          statEl.innerHTML = '<span style="color:#8A93A6;">⚪ CLOSED</span>';
+          statEl.innerHTML = wk
+            ? '<span style="color:#EF4444;">🔴 CLOSED (WEEKEND)</span>'
+            : '<span style="color:#8A93A6;">⚪ CLOSED</span>';
           boxEl.style.borderColor = "var(--border)";
           boxEl.style.background = "rgba(255,255,255,0.03)";
         }
@@ -433,63 +349,40 @@ data-i18n="live_gold_price">
   updateGlobalClocks();
 </script>
 
-<div id="stryx-neural-mount"></div>  
+<div id="stryx-neural-mount"></div>
 
 <!-- ========================= -->
-<!-- VIP SIGNAL & VERIFIED TP HISTORY -->
+<!-- VIP SIGNAL & AI SCANNER -->
 <!-- ========================= -->
-
 <div class="vip-section">
 
 <div class="vip-header">
-
-<h2 data-i18n="vip_title">🔒 VIP SIGNAL & VERIFIED TP HISTORY</h2>
-
+  <h2 data-i18n="vip_title">🔒 VIP SIGNAL & VERIFIED TP HISTORY</h2>
 </div>
 
 <div class="vip-grid">
 
-<!-- LEFT: Locked VIP Signal Preview -->
-
 <div class="vip-signal-card">
-
-<div class="vip-signal-card__label" data-i18n="vip_active_signal">ACTIVE XAUUSD VIP SIGNAL</div>
-
-<div class="vip-signal-preview">
-
-<div class="vip-signal-preview__content">
-
-<div class="vip-signal-blur">
-
-<p class="vip-signal-line">🥇 XAUUSD <b>BUY</b></p>
-
-<p class="vip-signal-line">📌 Entry: 2,3XX.XX</p>
-
-<p class="vip-signal-line">🎯 TP: 2,4XX.XX</p>
-
-<p class="vip-signal-line">🛑 SL: 2,3XX.XX</p>
-
-<p class="vip-signal-line">📊 Confidence: 92%</p>
-
+  <div class="vip-signal-card__label" data-i18n="vip_active_signal">ACTIVE XAUUSD VIP SIGNAL</div>
+  <div class="vip-signal-preview">
+    <div class="vip-signal-preview__content">
+      <div class="vip-signal-blur">
+        <p class="vip-signal-line">🥇 XAUUSD <b>BUY</b></p>
+        <p class="vip-signal-line">📌 Entry: 2,3XX.XX</p>
+        <p class="vip-signal-line">🎯 TP: 2,4XX.XX</p>
+        <p class="vip-signal-line">🛑 SL: 2,3XX.XX</p>
+        <p class="vip-signal-line">📊 Confidence: 92%</p>
+      </div>
+      <div class="vip-signal-lock">
+        <span class="vip-signal-lock__icon">🔒</span>
+        <span data-i18n="vip_locked">VIP ГИШҮҮДЭД НЭЭЛТТЭЙ</span>
+      </div>
+    </div>
+  </div>
+  <a href="vip.html" class="vip-join-btn" data-i18n="vip_join">🔒 VIP ГИШҮҮДЭД НЭГДЭХ</a>
 </div>
 
-<div class="vip-signal-lock">
-
-<span class="vip-signal-lock__icon">🔒</span>
-
-<span data-i18n="vip_locked">VIP ГИШҮҮДЭД НЭЭЛТТЭЙ</span>
-
-</div>
-
-</div>
-
-</div>
-
-<a href="vip.html" class="vip-join-btn" data-i18n="vip_join">🔒 VIP ГИШҮҮДЭД НЭГДЭХ</a>
-
-</div>
-
-<!-- RIGHT: STRYX AI CHART SCANNER FEATURE CARD -->
+<!-- STRYX AI CHART SCANNER FEATURE CARD -->
 <div class="vip-history-card" style="display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(212,175,55,0.55); background: linear-gradient(145deg, rgba(212,175,55,0.12), rgba(16,20,29,0.95));">
   <div>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -498,17 +391,17 @@ data-i18n="live_gold_price">
     </div>
 
     <p style="font-size:13.5px; color:#D8DEE9; line-height:1.65; margin-bottom:14px;">
-      TradingView эсвэл MT5 графикийн зургаа оруулаад хиймэл оюун ухаанаар <b style="color:var(--gold-bright);">BOS, Liquidity Sweep, Order Block</b> болон бэлэн <b style="color:#22C55E;">Entry, SL, TP</b> цэгүүдийг 2 секундэд тооцоолоорой.
+      TradingView эсвэл MT5 графикийн зургаа оруулаад хиймэл оюун ухаанаар <b style="color:var(--gold-bright);">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:#22C55E;">Entry, SL, TP</b> цэгүүдийн шинжилгээг хэдхэн секундэд аваарай. AI-ийн шинжилгээ нь санхүүгийн зөвлөгөө биш.
     </p>
 
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; font-family:var(--mono); font-size:11px;">
       <div style="background:rgba(7,10,15,0.65); padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
         <span style="color:var(--text-muted); display:block; font-size:10px;">ШИНЖИЛГЭЭНИЙ ХУРД</span>
-        <b style="color:var(--gold-bright);">⚡ 2.0 СЕКУНД</b>
+        <b style="color:var(--gold-bright);">⚡ ~10–30 СЕКУНД</b>
       </div>
       <div style="background:rgba(7,10,15,0.65); padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
-        <span style="color:var(--text-muted); display:block; font-size:10px;">SMC НАРИЙВЧЛАЛ</span>
-        <b style="color:#22C55E;">🎯 91.4% ACCURACY</b>
+        <span style="color:var(--text-muted); display:block; font-size:10px;">ШИНЖИЛГЭЭНИЙ ТӨРӨЛ</span>
+        <b style="color:#22C55E;">🎯 SMC VISION AI</b>
       </div>
     </div>
   </div>
@@ -518,258 +411,102 @@ data-i18n="live_gold_price">
   </a>
 </div>
 
-
 </div>
 </div>
 
 <!-- ========================= -->
 <!-- NAVIGATION CARDS GRID -->
 <!-- ========================= -->
-
 <div class="cards">
 
- <!-- AI TRADING MENTOR -->
 <a href="mentor.html" class="card" style="border-color: rgba(212,175,55,0.65); background: linear-gradient(145deg, rgba(212,175,55,0.12), rgba(16,20,29,0.92));">
   <div class="icon">🧠</div>
   <h2 style="color: var(--gold-bright);">AI TRADING MENTOR</h2>
   <p>SMC зөвлөх, сэтгэл зүй ба амьд XAUUSD багш чат</p>
 </a>
 
- <!-- SNIPER LIVE SIMULATOR -->
 <a href="simulator.html" class="card" style="border-color: rgba(212,175,55,0.65); background: linear-gradient(145deg, rgba(212,175,55,0.12), rgba(16,20,29,0.92));">
   <div class="icon">🎮</div>
   <h2 style="color: var(--gold-bright);">SNIPER SIMULATOR</h2>
   <p>$1,000 дансаар амьд лаан дээр BUY/SELL бэлтгэл хийх</p>
 </a>
- 
-<!-- AI WHALE & LIQUIDITY HEATMAP -->
+
 <a href="heatmap.html" class="card" style="border-color: rgba(212,175,55,0.65); background: linear-gradient(145deg, rgba(212,175,55,0.12), rgba(16,20,29,0.92));">
   <div class="icon">🔥</div>
   <h2 style="color: var(--gold-bright);">LIQUIDITY HEATMAP</h2>
   <p>Том банкуудын стоп бөөгнөрөл ба AI Magnet бүс илрүүлэгч</p>
 </a>
- 
-  
-<!-- FOREX -->
 
 <a href="xauusd.html" class="card">
-
-<div class="icon">
-📊
-</div>
-
-<h2 data-i18n="forex_pairs">
-FOREX ХОСЛОЛ
-</h2>
-
-<p data-i18n="live_market_movement">
-ЗАХ ЗЭЭЛИЙН ҮНИЙН БОДИТ ХӨДӨЛГӨӨН
-</p>
-
+  <div class="icon">📊</div>
+  <h2 data-i18n="forex_pairs">FOREX ХОСЛОЛ</h2>
+  <p data-i18n="live_market_movement">ЗАХ ЗЭЭЛИЙН ҮНИЙН БОДИТ ХӨДӨЛГӨӨН</p>
 </a>
-
-
-<!-- CRYPTO -->
 
 <a href="crypto.html" class="card">
-
-<div class="icon">
-₿
-</div>
-
-<h2 data-i18n="crypto_scanner">
-КРИПТО СКАННЕР
-</h2>
-
-<p data-i18n="monitor">
-ХЯНАХ
-</p>
-
+  <div class="icon">₿</div>
+  <h2 data-i18n="crypto_scanner">КРИПТО СКАННЕР</h2>
+  <p data-i18n="monitor">ХЯНАХ</p>
 </a>
-
-
-<!-- TELEGRAM -->
 
 <a href="telegram.html" class="card">
-
-<div class="icon">
-📱
-</div>
-
-<h2 data-i18n="telegram_signal">
-TELEGRAM ДОХИО
-</h2>
-
-<p data-i18n="swing_intraday">
-SWING & INTRADAY ДОХИО
-</p>
-
+  <div class="icon">📱</div>
+  <h2 data-i18n="telegram_signal">TELEGRAM ДОХИО</h2>
+  <p data-i18n="swing_intraday">SWING & INTRADAY ДОХИО</p>
 </a>
 
-
-<!-- MARKET SENTIMENT -->
-
-<!-- CHART PATTERN QUIZ -->
 <a href="quiz.html" class="card">
-  <div class="icon">
-    ⚡
-  </div>
-  <h2>
-    CHART PATTERN ТЕСТ
-  </h2>
-  <p>
-    SMC, CHoCH, Order Block лаа таах хурдны сорил
-  </p>
+  <div class="icon">⚡</div>
+  <h2>CHART PATTERN ТЕСТ</h2>
+  <p>SMC, CHoCH, Order Block лаа таах хурдны сорил</p>
 </a>
-
-
-
-<!-- RISK CALCULATOR -->
 
 <a href="risk.html" class="card">
-
-<div class="icon">
-🧮
-</div>
-
-<h2 data-i18n="risk_calculator">
-ЭРСДЭЛИЙН ТООЦООЛУУР
-</h2>
-
-<p data-i18n="lot_risk">
-Lot Size & Эрсдэлийн удирдлага
-</p>
-
+  <div class="icon">🧮</div>
+  <h2 data-i18n="risk_calculator">ЭРСДЭЛИЙН ТООЦООЛУУР</h2>
+  <p data-i18n="lot_risk">Lot Size & Эрсдэлийн удирдлага</p>
 </a>
-
-
-<!-- FOREX EDUCATION -->
 
 <a href="forex.html" class="card">
-
-<div class="icon">
-📚
-</div>
-
-<h2 data-i18n="forex">
-FOREX
-</h2>
-
-<p data-i18n="trading_education">
-АРИЛЖААНЫ БОЛОВСРОЛ
-</p>
-
+  <div class="icon">📚</div>
+  <h2 data-i18n="forex">FOREX</h2>
+  <p data-i18n="trading_education">АРИЛЖААНЫ БОЛОВСРОЛ</p>
 </a>
-
-
-<!-- NEWS -->
 
 <a href="news.html" class="card">
-
-<div class="icon">
-📰
-</div>
-
-<h2 data-i18n="news_market">
-МЭДЭЭНИЙ ЗАХ ЗЭЭЛ
-</h2>
-
-<p data-i18n="economic_news">
-Эдийн засгийн мэдээ ба зах зээлийн шинжилгээ
-</p>
-
+  <div class="icon">📰</div>
+  <h2 data-i18n="news_market">МЭДЭЭНИЙ ЗАХ ЗЭЭЛ</h2>
+  <p data-i18n="economic_news">Эдийн засгийн мэдээ ба зах зээлийн шинжилгээ</p>
 </a>
-
-
-<!-- TRADING ACADEMY -->
 
 <a href="academy.html" class="card">
-
-<div class="icon">
-🎓
-</div>
-
-<h2 data-i18n="trading_academy">
-TRADING ACADEMY
-</h2>
-
-<p data-i18n="trading_strategy">
-Арилжааны боловсрол ба стратеги
-</p>
-
+  <div class="icon">🎓</div>
+  <h2 data-i18n="trading_academy">TRADING ACADEMY</h2>
+  <p data-i18n="trading_strategy">Арилжааны боловсрол ба стратеги</p>
 </a>
-
-<!-- TRADING PSYCHOLOGY -->
 
 <a href="psychology.html" class="card">
-
-<div class="icon">
-🧠
-</div>
-
-<h2>
-АРИЛЖААНЫ СЭТГЭЛ ЗҮЙ
-</h2>
-
-<p>
-Trading Psychology хичээл
-</p>
-
+  <div class="icon">🧠</div>
+  <h2>АРИЛЖААНЫ СЭТГЭЛ ЗҮЙ</h2>
+  <p>Trading Psychology хичээл</p>
 </a>
-
-<!-- SMC LESSON -->
 
 <a href="smc.html" class="card">
-
-<div class="icon">
-📘
-</div>
-
-<h2>
-SMC АРГАЧЛАЛ
-</h2>
-
-<p>
-Smart Money Concept хичээл
-</p>
-
+  <div class="icon">📘</div>
+  <h2>SMC АРГАЧЛАЛ</h2>
+  <p>Smart Money Concept хичээл</p>
 </a>
-
-<!-- ORDER BLOCK LESSON -->
 
 <a href="orderblock.html" class="card">
-
-<div class="icon">
-📖
-</div>
-
-<h2>
-ORDER BLOCK ХИЧЭЭЛ
-</h2>
-
-<p>
-Order Block стратегийн дэлгэрэнгүй тайлбар
-</p>
-
+  <div class="icon">📖</div>
+  <h2>ORDER BLOCK ХИЧЭЭЛ</h2>
+  <p>Order Block стратегийн дэлгэрэнгүй тайлбар</p>
 </a>
 
-
-<!-- TRADING CHECKLIST -->
-
 <a href="checklist.html" class="card">
-
-<div class="icon">
-📋
-</div>
-
-<h2 data-i18n="trading_checklist">
-АРИЛЖААНЫ CHECKLIST
-</h2>
-
-<p data-i18n="trading_checklist_desc">
-ОРОХЫН ӨМНӨХ ШАЛГАЛТ БА АРИЛЖААНЫ ТӨЛӨВЛӨГӨӨ
-</p>
-
+  <div class="icon">📋</div>
+  <h2 data-i18n="trading_checklist">АРИЛЖААНЫ CHECKLIST</h2>
+  <p data-i18n="trading_checklist_desc">ОРОХЫН ӨМНӨХ ШАЛГАЛТ БА АРИЛЖААНЫ ТӨЛӨВЛӨГӨӨ</p>
 </a>
 
 </div>
@@ -777,83 +514,39 @@ Order Block стратегийн дэлгэрэнгүй тайлбар
 <!-- ========================= -->
 <!-- TRADINGVIEW CHART -->
 <!-- ========================= -->
-
 <div class="chart-wrapper">
-
-<h2 data-i18n="live_chart">
-
-📈 XAUUSD БОДИТ ЦАГИЙН ГРАФИК
-
-</h2>
-
-<div class="chart-frame">
-
-<iframe
-
-src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=0&theme=dark&style=1"
-
-allowtransparency="true"
-
-scrolling="no">
-
-</iframe>
-
+  <h2 data-i18n="live_chart">📈 XAUUSD БОДИТ ЦАГИЙН ГРАФИК</h2>
+  <div class="chart-frame">
+    <iframe
+      src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=0&theme=dark&style=1"
+      allowtransparency="true"
+      scrolling="no">
+    </iframe>
+  </div>
 </div>
 
 </div>
-
-</div>
-
-
 
 <!-- ========================= -->
 <!-- TELEGRAM ADMIN BUTTON -->
 <!-- ========================= -->
-
-<a
-
-href="https://t.me/Stryx_golzonetrader"
-
-target="_blank"
-
-class="telegram-float"
-
-data-i18n="contact_admin">
-
-📱 Админтай холбогдох
-
+<a href="https://t.me/Stryx_golzonetrader" target="_blank" class="telegram-float" data-i18n="contact_admin">
+  📱 Админтай холбогдох
 </a>
 
-
 <!-- ========================= -->
-<!-- SUPABASE -->
+<!-- SUPABASE + PROJECT JS -->
 <!-- ========================= -->
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-
-<!-- ========================= -->
-<!-- PROJECT JAVASCRIPT -->
-<!-- ========================= -->
-
 <script src="auth.js"></script>
-
 <script src="gold.js"></script>
-
 <script src="bias.js"></script>
-
 <script src="language.js"></script>
 
 <!-- ========================= -->
 <!-- AUTH CHECK -->
 <!-- ========================= -->
-
 <script>
-
-// ===============================
-// AUTH CHECK
-// ===============================
-
 async function checkUser() {
   const { data: { session } } = await supabaseClient.auth.getSession();
   const emailEl = document.getElementById("userEmail");
@@ -861,10 +554,10 @@ async function checkUser() {
   const authBtn = document.querySelector(".signup-btn");
 
   if (session) {
-    if (emailEl) emailEl.innerHTML = session.user.email;
+    if (emailEl) emailEl.textContent = session.user.email;
     if (statusEl) {
       statusEl.removeAttribute("data-i18n");
-      statusEl.innerHTML = "🟢 Идэвхтэй";
+      statusEl.textContent = "🟢 Идэвхтэй";
     }
     if (authBtn) {
       authBtn.removeAttribute("data-i18n");
@@ -872,85 +565,27 @@ async function checkUser() {
       authBtn.onclick = logoutUser;
     }
   } else {
-    if (emailEl) emailEl.innerHTML = "Зочин (Нэвтрээгүй)";
+    if (emailEl) emailEl.textContent = "Зочин (Нэвтрээгүй)";
     if (statusEl) {
       statusEl.removeAttribute("data-i18n");
-      statusEl.innerHTML = "⚪ Идэвхигүй";
+      statusEl.textContent = "⚪ Идэвхигүй";
     }
     if (authBtn) {
       authBtn.removeAttribute("data-i18n");
       authBtn.textContent = "НЭВТРЭХ";
-      authBtn.onclick = function() { window.location.href = "login.html"; };
+      authBtn.onclick = function () { window.location.href = "login.html"; };
     }
-
-    document.querySelectorAll(".cards a.card").forEach(function(card) {
-      card.addEventListener("click", function(e) {
+    document.querySelectorAll(".cards a.card").forEach(function (card) {
+      card.addEventListener("click", function (e) {
         e.preventDefault();
         window.location.href = "login.html";
       });
     });
   }
 }
-
 setTimeout(checkUser, 200);
 
-
-
-
-// ===============================
-// KILLZONE COUNTDOWN TIMER (УБ ЦАГААР)
-// ===============================
-function updateKillzone() {
-  const now = new Date();
-  const utcH = now.getUTCHours();
-
-  const sessions = [
-    { prefix: "ldn", startH: 8,  endH: 10, openTxt: "🟢 ИДЭВХТЭЙ (16:00–18:00 УБ)" },
-    { prefix: "ny",  startH: 13, endH: 15, openTxt: "🟢 ИДЭВХТЭЙ (21:00–23:00 УБ)" }
-  ];
-
-  sessions.forEach(s => {
-    const isOpen = utcH >= s.startH && utcH < s.endH;
-    const target = new Date(Date.UTC(
-      now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
-      isOpen ? s.endH : s.startH, 0, 0
-    ));
-
-    if (!isOpen && target.getTime() <= now.getTime()) {
-      target.setUTCDate(target.getUTCDate() + 1);
-    }
-
-    const diff = Math.max(0, target.getTime() - now.getTime());
-    const hrs  = String(Math.floor(diff / 3600000)).padStart(2, "0");
-    const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-    const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-
-    const hEl = document.getElementById(s.prefix + "-hours");
-    const mEl = document.getElementById(s.prefix + "-mins");
-    const sEl = document.getElementById(s.prefix + "-secs");
-    const stEl = document.getElementById(s.prefix + "-status");
-
-    if (hEl) hEl.textContent = hrs;
-    if (mEl) mEl.textContent = mins;
-    if (sEl) sEl.textContent = secs;
-    if (stEl) {
-      if (isOpen) {
-        stEl.style.color = "#22C55E";
-        stEl.textContent = s.openTxt;
-      } else {
-        stEl.style.color = "#8A93A6";
-        stEl.textContent = "⏳ ХҮЛЭЭЖ БАЙНА";
-      }
-    }
-  });
-}
-
-updateKillzone();
-setInterval(updateKillzone, 1000);
-
-// ===============================
-// BULLISH (НОГООН) / BEARISH (УЛААН) ӨНГӨ БУДАГЧ (Сайжруулсан)
-// ===============================
+// BULLISH / BEARISH өнгө (bias.js-ийн #market-bias)
 function colorizeMarketBias() {
   const biasBox = document.getElementById("market-bias");
   if (!biasBox) return;
@@ -960,9 +595,7 @@ function colorizeMarketBias() {
   let node;
   while ((node = walker.nextNode())) {
     if (node.parentElement && node.parentElement.classList.contains("bias-colored")) continue;
-    if (/(BEARISH|BULLISH|SELL|BUY|WAIT)/i.test(node.nodeValue)) {
-      textNodes.push(node);
-    }
+    if (/(BEARISH|BULLISH|SELL|BUY|WAIT)/i.test(node.nodeValue)) textNodes.push(node);
   }
 
   textNodes.forEach(textNode => {
@@ -974,57 +607,48 @@ function colorizeMarketBias() {
     textNode.parentNode.replaceChild(span, textNode);
   });
 }
-
 setInterval(colorizeMarketBias, 500);
-
 </script>
 
-
 <!-- ============================================================ -->
-<!-- GOLD & GREEN MATRIX CODE RAIN (АРД ТАЛЫН УРСДАГ ТОО)          -->
+<!-- GOLD & GREEN MATRIX CODE RAIN -->
 <!-- ============================================================ -->
 <canvas id="gold-matrix-bg" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.28;"></canvas>
 
 <script>
-(function() {
+(function () {
   const canvas = document.getElementById("gold-matrix-bg");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
+  const chars = "0101XAUUSD3677BUYSELL998877665544332211";
+  const fontSize = 14;
+  let drops = [];
 
   function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
+    drops = Array(Math.floor(canvas.width / fontSize)).fill(1);
   }
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas);
 
-  const chars = "0101XAUUSD3677BUYSELL998877665544332211";
-  const fontSize = 14;
-  let columns = Math.floor(canvas.width / fontSize);
-  let drops = Array(columns).fill(1);
-
   function drawMatrix() {
     ctx.fillStyle = "rgba(11, 14, 20, 0.08)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
     ctx.font = fontSize + "px monospace";
-
     for (let i = 0; i < drops.length; i++) {
       const text = chars[Math.floor(Math.random() * chars.length)];
       ctx.fillStyle = Math.random() > 0.25 ? "#D4AF37" : "#22C55E";
       ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
       drops[i]++;
     }
   }
-
   setInterval(drawMatrix, 55);
 })();
 </script>
 
+<!-- VIP и-мэйл хадгалах + Logout цэвэрлэгээ -->
 <script>
 setInterval(() => {
   const el = document.getElementById("userEmail");
@@ -1032,21 +656,10 @@ setInterval(() => {
     localStorage.setItem("stryx_verified_email", el.textContent.trim().toLowerCase());
   }
 }, 500);
-    // Баасан гарагийн бодит уналтын хаалт ($3,650) дээр тулгуурласан харьцаа (Амралтын өдрөөр тогтвортой)
-    if (isMarketClosedWeekend) {
-      document.querySelectorAll("span, div, p, b, strong").forEach(el => {
-        if (el.children.length === 0) {
-          const txt = el.textContent.trim();
-          if (txt.startsWith("BUYERS:") && txt !== "BUYERS: 39%") el.textContent = "BUYERS: 39%";
-          if (txt.startsWith("SELLERS:") && txt !== "SELLERS: 61%") el.textContent = "SELLERS: 61%";
-        }
-      });
-    }
 
-
-<script>
 document.querySelectorAll("button, a").forEach(el => {
-  if (el.textContent.includes("Гарах") || el.textContent.toLowerCase().includes("logout")) {
+  const t = (el.textContent || "").trim().toUpperCase();
+  if (t.includes("ГАРАХ") || t.includes("LOGOUT")) {
     el.addEventListener("click", () => {
       localStorage.removeItem("stryx_verified_email");
       localStorage.removeItem("sb-xkxcprkzubjwfglcrivg-auth-token");
@@ -1055,199 +668,32 @@ document.querySelectorAll("button, a").forEach(el => {
 });
 </script>
 
-<script>
-(function() {
-  let isApplying = false;
-
-  function syncAllWeekendStates() {
-    if (isApplying) return;
-    isApplying = true;
-
-    const now = new Date();
-    const ulat = new Date(now.getTime() + (8 * 3600000));
-    const day = ulat.getUTCDay(); // 0=Ням, 1=Даваа ... 5=Баасан, 6=Бямба
-    const hour = ulat.getUTCHours();
-
-    // Дэлхийн зах зээл Бямба 06:00-аас Даваа 06:00 (УБ цаг) хүртэл БҮРЭН ХААЛТТАЙ
-    const isMarketClosedWeekend =
-      (day === 6 && hour >= 6) ||
-      (day === 0) ||
-      (day === 1 && hour < 6);
-
-    // 1. Өвлийн цагийн хуваарь (УБ цагаар нээлттэй байх 4 бирж)
-    const sessions = {
-      "SYDNEY": !isMarketClosedWeekend && (hour >= 6 && hour < 15),
-      "TOKYO": !isMarketClosedWeekend && (hour >= 8 && hour < 17),
-      "LONDON": !isMarketClosedWeekend && (hour >= 16 || hour < 1),
-      "NEW YORK": !isMarketClosedWeekend && (hour >= 21 || hour < 6)
-    };
-
-    document.querySelectorAll("div, section, article").forEach(card => {
-      const txt = card.textContent || "";
-
-      // 4 биржийн төлөвийг шинэчлэх
-      Object.keys(sessions).forEach(city => {
-        if (txt.includes(city) && !txt.includes("KILLZONE") && card.children.length > 0 && card.children.length <= 5) {
-          card.querySelectorAll("span, div, p, b").forEach(el => {
-            if (el.children.length === 0 && (el.textContent.includes("OPEN") || el.textContent.includes("CLOSED"))) {
-              const targetText = sessions[city]
-                ? "🟢 OPEN"
-                : (isMarketClosedWeekend ? "🔴 CLOSED (WEEKEND)" : "⚪ CLOSED");
-              const targetColor = sessions[city]
-                ? "#22C55E"
-                : (isMarketClosedWeekend ? "#EF4444" : "#94A3B8");
-
-              if (el.textContent !== targetText) {
-                el.textContent = targetText;
-                el.style.color = targetColor;
-              }
-            }
-          });
-        }
-      });
-
-      // 2. Амралтын өдөр KILLZONE тоолууруудыг 00:00:00 болгож зогсооно
-      if (isMarketClosedWeekend && txt.includes("KILLZONE") && card.children.length > 0 && card.children.length <= 8) {
-        card.querySelectorAll("span, div, p, b").forEach(el => {
-          if (el.children.length === 0) {
-            const t = el.textContent.trim();
-            if (/^\d{2}$/.test(t) && t !== "00") {
-              el.textContent = "00";
-            }
-            if (t.includes("ХҮЛЭЭЖ БАЙНА") || t.includes("ACTIVE")) {
-              el.textContent = "🔴 WEEKEND CLOSED";
-              el.style.color = "#EF4444";
-            }
-          }
-        });
-      }
-
-      // 3. Амралтын өдөр VOLUME & ХҮЧНИЙ ХЭМЖҮҮР-ийг зогсооно
-      if (isMarketClosedWeekend && txt.includes("VOLUME & ХҮЧНИЙ ХЭМЖҮҮР") && card.children.length <= 12) {
-        card.querySelectorAll("span, div, p, b").forEach(el => {
-          if (el.children.length === 0) {
-            const t = el.textContent.trim();
-            if (t.includes("LOTS") && t !== "0 LOTS (WEEKEND)") {
-              el.textContent = "0 LOTS (WEEKEND)";
-              el.style.color = "#94A3B8";
-            }
-            if (t.includes("ӨНДӨР (HIGH)") || t.includes("ДУНД")) {
-              el.textContent = "⏸️ ЗАХ ЗЭЭЛ ХААЛТТАЙ";
-              el.style.color = "#FBBF24";
-            }
-          }
-        });
-      }
-
-            // 4. Амралтын өдөр STRYXZONE SNIPER RADAR-ийг STANDBY горимд шилжүүлнэ
-      if (isMarketClosedWeekend && txt.includes("SNIPER RADAR") && card.children.length <= 12) {
-        card.querySelectorAll("span, div, p, b").forEach(el => {
-          if (el.children.length === 0) {
-            const t = el.textContent.trim();
-            if (t.includes("ACTIVE") && !t.includes("STANDBY")) {
-              el.textContent = "⏸️ STANDBY";
-              el.style.color = "#FBBF24";
-            }
-            if (t.includes("BULLISH / BUY") || t.includes("BEARISH / SELL")) {
-              el.textContent = "⏸️ MARKET CLOSED (WEEKEND)";
-              el.style.color = "#94A3B8";
-            }
-            if (t.includes("SCANNING")) {
-              el.textContent = "⏸️ PAUSED (WEEKEND)";
-              el.style.color = "#94A3B8";
-            }
-          }
-        });
-      }
-    });
-
-        // Амралтын өдөр BUYERS: 39% (Ногоон богино) / SELLERS: 61% (Улаан урт) дээр 100% гагнана
-    if (isMarketClosedWeekend) {
-      document.querySelectorAll("div, p, span").forEach(el => {
-        const txt = (el.textContent || "").trim();
-        if (txt.startsWith("BUYERS:") && txt.length < 20) {
-          if (txt !== "BUYERS: 39%") el.textContent = "BUYERS: 39%";
-          // Яг энэ мөрний доод талд байгаа зураасны хайрцгийг олоод доторх ногоон зураасыг 39% болгоно
-          const row = el.parentElement;
-          const barWrapper = row ? row.nextElementSibling : null;
-          if (barWrapper && barWrapper.firstElementChild) {
-            barWrapper.firstElementChild.style.setProperty("width", "39%", "important");
-            barWrapper.firstElementChild.style.setProperty("transition", "none", "important");
-          }
-        }
-        if (txt.startsWith("SELLERS:") && txt.length < 20 && txt !== "SELLERS: 61%") {
-          el.textContent = "SELLERS: 61%";
-        }
-      });
-    }
-
-    isApplying = false;
-
-  }
-
-  syncAllWeekendStates();
-
-  const observer = new MutationObserver(syncAllWeekendStates);
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-    characterData: true,
-    attributes: true,
-    attributeFilter: ["style"]
-  });
-})();
-</script>
-
+<!-- ============================================================ -->
+<!-- MID TICKER (MN/EN ба ГАРАХ хооронд) -->
+<!-- ============================================================ -->
 <style>
-@keyframes stryxMarqueeScroll {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
+@keyframes stryxMarqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
 .stryx-mid-ticker {
-  flex: 1;
-  max-width: 960px;
-  margin: 0 16px;
-  height: 36px;
-  border-radius: 10px;
+  flex: 1; max-width: 960px; margin: 0 16px; height: 36px; border-radius: 10px;
   background: linear-gradient(90deg, rgba(212,175,55,0.08), rgba(16,20,29,0.9), rgba(212,175,55,0.08));
-  border: 1px solid rgba(212,175,55,0.35);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  position: relative;
-  box-shadow: inset 0 0 12px rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.35); overflow: hidden; display: flex; align-items: center;
+  position: relative; box-shadow: inset 0 0 12px rgba(212,175,55,0.08);
 }
 .stryx-mid-ticker-track {
-  display: flex;
-  white-space: nowrap;
-  animation: stryxMarqueeScroll 32s linear infinite;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #F0CE6E;
-  letter-spacing: 0.3px;
+  display: flex; white-space: nowrap; animation: stryxMarqueeScroll 32s linear infinite;
+  font-size: 12.5px; font-weight: 600; color: #F0CE6E; letter-spacing: 0.3px;
 }
-.stryx-mid-ticker:hover .stryx-mid-ticker-track {
-  animation-play-state: paused;
-}
-@media (max-width: 768px) {
-  .stryx-mid-ticker { display: none; }
-}
+.stryx-mid-ticker:hover .stryx-mid-ticker-track { animation-play-state: paused; }
+@media (max-width: 768px) { .stryx-mid-ticker { display: none; } }
 </style>
 
 <script>
-(function() {
-  // MN / EN болон ГАРАХ товчны яг дунд талын хоосон зайд байрлуулна
+(function () {
   const langBox = document.querySelector(".language-switcher, [data-language]")?.closest("div");
   const parentRow = langBox ? langBox.parentElement : null;
 
   if (parentRow && !document.querySelector(".stryx-mid-ticker")) {
-    const now = new Date();
-    const ulat = new Date(now.getTime() + (8 * 3600000));
-    const day = ulat.getUTCDay();
-    const hour = ulat.getUTCHours();
-    const isWeekend = (day === 6 && hour >= 6) || (day === 0) || (day === 1 && hour < 6);
-
+    const isWeekend = window.stryxIsWeekend();
     const textItems = isWeekend
       ? "⏸️ WEEKEND MARKET PAUSE: Дэлхийн зах зээл амарч байна (Даваа гараг 06:00 УБ цагт нээгдэнэ)   ✦   📓 АМРАЛТЫН ӨДРИЙН ДААЛГАВАР: Өнгөрсөн долоо хоногийн арилжааны алдаагаа дүгнэж, шинэ 7 хоногийн төлөвлөгөөгөө гаргаарай   ✦   🤖 AI MENTOR & SIMULATOR: Зах зээл хаалттай ч 24/7 бэлтгэл хийх боломжтой   ✦   "
       : "🎯 SNIPER RULE: Зөвхөн Liquidity Sweep + CHoCH батлагдсан үед арилжаанд орно   ✦   🛡️ RISK MANAGEMENT: Нэг арилжаанд дансны 1%–2%-иас илүү эрсдэл бүү гарга • Stop Loss-гүй арилжаа хэзээ ч бүү нээ   ✦   ⏰ KILLZONE HOURS (ULAT): London 16:00–18:00 • New York 21:00–23:00   ✦   🤖 AI CHART SCANNER: M15 / H1 зургаа оруулж SMC Order Block ба FVG бүсээ шалгаарай   ✦   ";
@@ -1255,75 +701,47 @@ document.querySelectorAll("button, a").forEach(el => {
     const ticker = document.createElement("div");
     ticker.className = "stryx-mid-ticker";
     ticker.innerHTML = `<div class="stryx-mid-ticker-track"><span>${textItems}</span><span>${textItems}</span></div>`;
-
-    // MN/EN товчны баруун талд, ГАРАХ товчны зүүн талд яг дунд нь оруулна
     langBox.after(ticker);
   }
 })();
 </script>
 
+<!-- ============================================================ -->
+<!-- VIP TITLE / RETICLE EFFECT -->
+<!-- ============================================================ -->
 <style>
-@keyframes liquidGoldShine {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
-@keyframes sniperRingSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
+@keyframes liquidGoldShine { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes sniperRingSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 @keyframes sniperPulseCore {
   0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(212, 175, 55, 0.55), inset 0 0 12px rgba(239, 68, 68, 0.4); }
   50% { transform: scale(1.06); box-shadow: 0 0 34px rgba(240, 206, 110, 0.95), inset 0 0 20px rgba(239, 68, 68, 0.8); }
 }
-
-/* Голын STRYX ZONE GOLD SNIPER гарчгийг шингэн алт шиг гялалзуулна */
 .stryx-vip-title {
   background: linear-gradient(90deg, #B8860B 0%, #FFF3B0 25%, #D4AF37 50%, #FFF8DC 75%, #B8860B 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: liquidGoldShine 4s linear infinite;
-  text-shadow: 0 4px 28px rgba(212, 175, 55, 0.35);
-  letter-spacing: 3px !important;
-  font-weight: 900 !important;
+  background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: liquidGoldShine 4s linear infinite; text-shadow: 0 4px 28px rgba(212, 175, 55, 0.35);
+  letter-spacing: 3px !important; font-weight: 900 !important;
 }
-
-/* Sniper дуран логог амьд радар шиг болгоно */
 .stryx-vip-reticle {
-  position: relative;
-  border: 2px solid rgba(240, 206, 110, 0.85) !important;
+  position: relative; border: 2px solid rgba(240, 206, 110, 0.85) !important;
   animation: sniperPulseCore 3s ease-in-out infinite;
 }
 .stryx-vip-reticle::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(212, 175, 55, 0.65);
-  animation: sniperRingSpin 14s linear infinite;
-  pointer-events: none;
+  content: ""; position: absolute; inset: -8px; border-radius: 50%;
+  border: 1.5px dashed rgba(212, 175, 55, 0.65); animation: sniperRingSpin 14s linear infinite; pointer-events: none;
 }
 .stryx-vip-reticle::after {
-  content: "";
-  position: absolute;
-  inset: -15px;
-  border-radius: 50%;
-  border-top: 2px solid #F0CE6E;
-  border-bottom: 2px solid transparent;
-  border-left: 2px solid transparent;
-  border-right: 2px solid transparent;
-  animation: sniperRingSpin 4s linear infinite reverse;
-  pointer-events: none;
+  content: ""; position: absolute; inset: -15px; border-radius: 50%;
+  border-top: 2px solid #F0CE6E; border-bottom: 2px solid transparent; border-left: 2px solid transparent; border-right: 2px solid transparent;
+  animation: sniperRingSpin 4s linear infinite reverse; pointer-events: none;
 }
 </style>
 
 <script>
-(function() {
-  // Голын STRYX ZONE GOLD SNIPER гарчгийг олж VIP алтлаг эффект өгнө
+(function () {
   document.querySelectorAll("h1").forEach(h1 => {
     if (h1.textContent.toUpperCase().includes("STRYX ZONE")) {
       h1.classList.add("stryx-vip-title");
-      // Дээр нь байгаа дугуй логог олж эргэлддэг радар болгоно
       const logo = h1.previousElementSibling;
       if (logo) logo.classList.add("stryx-vip-reticle");
     }
@@ -1331,76 +749,39 @@ document.querySelectorAll("button, a").forEach(el => {
 })();
 </script>
 
+<!-- ============================================================ -->
+<!-- ADMIN BUTTON -->
+<!-- ============================================================ -->
 <style>
-@keyframes adminBtnShine {
-  0% { left: -100%; }
-  50%, 100% { left: 150%; }
-}
-@keyframes adminOnlinePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-  50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-}
-
+@keyframes adminBtnShine { 0% { left: -100%; } 50%, 100% { left: 150%; } }
+@keyframes adminOnlinePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); } }
 .stryx-vip-admin-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  padding: 12px 22px !important;
-  border-radius: 12px !important;
+  display: inline-flex !important; align-items: center !important; gap: 10px !important;
+  padding: 12px 22px !important; border-radius: 12px !important;
   background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(16, 20, 29, 0.96), rgba(212, 175, 55, 0.18)) !important;
-  border: 1.5px solid #D4AF37 !important;
-  color: #FFF3B0 !important;
-  font-weight: 800 !important;
-  font-size: 13.5px !important;
-  letter-spacing: 0.6px !important;
-  text-decoration: none !important;
-    position: fixed !important;
-  bottom: 22px !important;
-  right: 22px !important;
-  z-index: 9999 !important;
-  overflow: hidden !important;
-  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25) !important;
-  transition: all 0.25s ease !important;
-  cursor: pointer !important;
+  border: 1.5px solid #D4AF37 !important; color: #FFF3B0 !important; font-weight: 800 !important;
+  font-size: 13.5px !important; letter-spacing: 0.6px !important; text-decoration: none !important;
+  position: fixed !important; bottom: 22px !important; right: 22px !important; z-index: 9999 !important;
+  overflow: hidden !important; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25) !important;
+  transition: all 0.25s ease !important; cursor: pointer !important;
 }
-
-.stryx-vip-admin-btn:hover {
-  transform: translateY(-2px) scale(1.02) !important;
-  box-shadow: 0 8px 28px rgba(240, 206, 110, 0.55) !important;
-  border-color: #FFF3B0 !important;
-}
-
+.stryx-vip-admin-btn:hover { transform: translateY(-2px) scale(1.02) !important; box-shadow: 0 8px 28px rgba(240, 206, 110, 0.55) !important; border-color: #FFF3B0 !important; }
 .stryx-vip-admin-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
+  content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 243, 176, 0.35), transparent);
-  transform: skewX(-25deg);
-  animation: adminBtnShine 3.5s infinite;
-  pointer-events: none;
+  transform: skewX(-25deg); animation: adminBtnShine 3.5s infinite; pointer-events: none;
 }
-
-.stryx-admin-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #22C55E;
-  display: inline-block;
-  animation: adminOnlinePulse 1.8s infinite;
-}
+.stryx-admin-dot { width: 9px; height: 9px; border-radius: 50%; background: #22C55E; display: inline-block; animation: adminOnlinePulse 1.8s infinite; }
 </style>
 
 <script>
-(function() {
+(function () {
   document.querySelectorAll("a, button").forEach(el => {
     if (el.textContent && el.textContent.includes("Админтай холбогдох")) {
       el.classList.add("stryx-vip-admin-btn");
       el.innerHTML = `<span class="stryx-admin-dot"></span><span>👑 VIP АДМИНТАЙ ХОЛБОГДОХ</span><span style="font-size:11px; color:#D4AF37; opacity:0.9;">➔</span>`;
       if (el.tagName === "A") {
-        el.href = ["https:", "", "t.me", "Stryx_golzonetrader"].join("/");
+        el.href = "https://t.me/Stryx_golzonetrader";
         el.target = "_blank";
       }
     }
@@ -1408,112 +789,69 @@ document.querySelectorAll("button, a").forEach(el => {
 })();
 </script>
 
+<!-- ============================================================ -->
+<!-- CARDS GRID 5x3 + CARD DESIGN -->
+<!-- ============================================================ -->
 <style>
-/* 15 картыг 5x3 (5 багана, 3 бүтэн эгнээ) төгс тэгш хэмтэй болгоно */
 .cards-grid, .grid, .tools-grid, .dashboard-grid {
-  display: grid !important;
-  grid-template-columns: repeat(5, 1fr) !important;
-  gap: 16px !important;
-  max-width: 1320px !important;
-  margin: 0 auto !important;
+  display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 16px !important;
+  max-width: 1320px !important; margin: 0 auto !important;
 }
-@media (max-width: 1100px) {
-  .cards-grid, .grid, .tools-grid, .dashboard-grid { grid-template-columns: repeat(3, 1fr) !important; }
-}
-@media (max-width: 680px) {
-  .cards-grid, .grid, .tools-grid, .dashboard-grid { grid-template-columns: repeat(2, 1fr) !important; }
-}
+@media (max-width: 1100px) { .cards-grid, .grid, .tools-grid, .dashboard-grid { grid-template-columns: repeat(3, 1fr) !important; } }
+@media (max-width: 680px) { .cards-grid, .grid, .tools-grid, .dashboard-grid { grid-template-columns: repeat(2, 1fr) !important; } }
 
-/* Бүх картын тансаг 3D шилэн дизайн */
 .card {
-  position: relative !important;
-  border-radius: 16px !important;
-  padding: 20px 18px !important;
+  position: relative !important; border-radius: 16px !important; padding: 20px 18px !important;
   background: linear-gradient(160deg, rgba(22, 27, 38, 0.94), rgba(11, 14, 20, 0.98)) !important;
-  border: 1px solid rgba(212, 175, 55, 0.25) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-  transition: all 0.28s ease !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  min-height: 150px !important;
-  overflow: hidden !important;
+  border: 1px solid rgba(212, 175, 55, 0.25) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  transition: all 0.28s ease !important; display: flex !important; flex-direction: column !important;
+  justify-content: space-between !important; min-height: 150px !important; overflow: hidden !important;
 }
-.card:hover {
-  transform: translateY(-5px) !important;
-  border-color: #F0CE6E !important;
-  box-shadow: 0 14px 32px rgba(212, 175, 55, 0.25) !important;
-}
-.card::after {
-  content: "↗";
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  font-size: 14px;
-  color: rgba(212, 175, 55, 0.45);
-}
+.card:hover { transform: translateY(-5px) !important; border-color: #F0CE6E !important; box-shadow: 0 14px 32px rgba(212, 175, 55, 0.25) !important; }
+.card::after { content: "↗"; position: absolute; top: 14px; right: 16px; font-size: 14px; color: rgba(212, 175, 55, 0.45); }
 .card:hover::after { color: #FFF3B0; }
 
-/* Эхний 5 гол VIP картыг алтлаг хүрээ ба VIP AI шошготой онцолно */
 .card.stryx-vip-featured {
   border: 1.5px solid rgba(240, 206, 110, 0.7) !important;
   background: linear-gradient(145deg, rgba(212, 175, 55, 0.15), rgba(16, 20, 29, 0.96)) !important;
 }
 .card.stryx-vip-featured::before {
-  content: "VIP AI";
-  position: absolute;
-  top: 13px;
-  right: 36px;
-  font-size: 9.5px;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: rgba(212, 175, 55, 0.22);
-  border: 1px solid rgba(240, 206, 110, 0.55);
-  color: #FFF3B0;
+  content: "VIP AI"; position: absolute; top: 13px; right: 36px; font-size: 9.5px; font-weight: 800;
+  padding: 2px 7px; border-radius: 6px; background: rgba(212, 175, 55, 0.22);
+  border: 1px solid rgba(240, 206, 110, 0.55); color: #FFF3B0;
 }
 </style>
 
 <script>
-(function() {
-  document.querySelectorAll(".card").forEach((card, idx) => {
-    if (idx < 5) card.classList.add("stryx-vip-featured");
-  });
-})();
-</script>
-
-<script>
-(function() {
+(function () {
   const cards = document.querySelectorAll(".card");
-  if (cards.length > 0) {
-    // Картуудын яг эцэг хайрцгийг шууд олоод 5 багана (5x3 = 15) болгож өрнө
-    const parentBox = cards[0].parentElement;
-    if (parentBox) {
-      function applyFiveGrid() {
-        if (window.innerWidth > 1100) {
-          parentBox.style.setProperty("display", "grid", "important");
-          parentBox.style.setProperty("grid-template-columns", "repeat(5, 1fr)", "important");
-          parentBox.style.setProperty("gap", "16px", "important");
-          parentBox.style.setProperty("max-width", "1340px", "important");
-          parentBox.style.setProperty("margin", "0 auto", "important");
-        } else if (window.innerWidth > 680) {
-          parentBox.style.setProperty("grid-template-columns", "repeat(3, 1fr)", "important");
-        } else {
-          parentBox.style.setProperty("grid-template-columns", "repeat(2, 1fr)", "important");
-        }
-      }
-      applyFiveGrid();
-      window.addEventListener("resize", applyFiveGrid);
-    }
+  if (!cards.length) return;
+  const parentBox = cards[0].parentElement;
 
-    // Эхний 5 гол VIP картыг алтлаг хүрээ ба VIP AI шошготой онцолно
-    cards.forEach((card, idx) => {
-      if (idx < 5) card.classList.add("stryx-vip-featured");
-    });
+  function applyFiveGrid() {
+    if (!parentBox) return;
+    if (window.innerWidth > 1100) {
+      parentBox.style.setProperty("display", "grid", "important");
+      parentBox.style.setProperty("grid-template-columns", "repeat(5, 1fr)", "important");
+      parentBox.style.setProperty("gap", "16px", "important");
+      parentBox.style.setProperty("max-width", "1340px", "important");
+      parentBox.style.setProperty("margin", "0 auto", "important");
+    } else if (window.innerWidth > 680) {
+      parentBox.style.setProperty("grid-template-columns", "repeat(3, 1fr)", "important");
+    } else {
+      parentBox.style.setProperty("grid-template-columns", "repeat(2, 1fr)", "important");
+    }
   }
+  applyFiveGrid();
+  window.addEventListener("resize", applyFiveGrid);
+
+  cards.forEach((card, idx) => { if (idx < 5) card.classList.add("stryx-vip-featured"); });
 })();
 </script>
 
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
 <footer style="max-width: 1340px; margin: 48px auto 24px; padding: 28px 24px; border-top: 1px solid rgba(212, 175, 55, 0.35); background: linear-gradient(180deg, rgba(16, 20, 29, 0.85), rgba(11, 14, 20, 0.98)); border-radius: 16px; color: #94A3B8; font-size: 12.5px; line-height: 1.7; position: relative; z-index: 10;">
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
     <div>
@@ -1522,10 +860,7 @@ document.querySelectorAll("button, a").forEach(el => {
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 18px; font-weight: 600;">
       <a href="vip.html" style="color: #F0CE6E; text-decoration: none;">👑 VIP Гишүүнчлэл</a>
-      <a id="footer-tg-link" href="#" target="_blank" style="color: #E8ECF2; text-decoration: none;">📱 Telegram Админ</a>
-<script>
-  document.getElementById("footer-tg-link").href = ["https:", "", "t.me", "Stryx_golzonetrader"].join("/");
-</script>
+      <a href="https://t.me/Stryx_golzonetrader" target="_blank" style="color: #E8ECF2; text-decoration: none;">📱 Telegram Админ</a>
       <span style="color: #22C55E;">● System Operational 24/7</span>
     </div>
   </div>
@@ -1540,90 +875,59 @@ document.querySelectorAll("button, a").forEach(el => {
   </div>
 </footer>
 
+<!-- ============================================================ -->
+<!-- FAVICON -->
+<!-- ============================================================ -->
 <script>
-(function forceGoldFavicon() {
-  // Хуучин бүх icon-уудыг устгана
+(function () {
   document.querySelectorAll("link[rel*='icon']").forEach(el => el.remove());
-
-  // Canvas ашиглан 64x64 цэвэр PNG алтлаг Sniper лого зурна (Chrome 100% таньдаг формат)
   const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
+  canvas.width = 64; canvas.height = 64;
   const ctx = canvas.getContext("2d");
 
-  // Хар дугуй дэвсгэр + Алтлаг хүрээ
-  ctx.beginPath();
-  ctx.arc(32, 32, 30, 0, Math.PI * 2);
-  ctx.fillStyle = "#0B0E14";
-  ctx.fill();
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = "#D4AF37";
-  ctx.stroke();
+  ctx.beginPath(); ctx.arc(32, 32, 30, 0, Math.PI * 2);
+  ctx.fillStyle = "#0B0E14"; ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = "#D4AF37"; ctx.stroke();
 
-  // Доторх алтлаг цагариг
-  ctx.beginPath();
-  ctx.arc(32, 32, 16, 0, Math.PI * 2);
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "#F0CE6E";
-  ctx.stroke();
+  ctx.beginPath(); ctx.arc(32, 32, 16, 0, Math.PI * 2);
+  ctx.lineWidth = 3; ctx.strokeStyle = "#F0CE6E"; ctx.stroke();
 
-  // Загалмай шугам
   ctx.beginPath();
   ctx.moveTo(32, 4); ctx.lineTo(32, 60);
   ctx.moveTo(4, 32); ctx.lineTo(60, 32);
-  ctx.lineWidth = 2.5;
-  ctx.strokeStyle = "#D4AF37";
-  ctx.stroke();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = "#D4AF37"; ctx.stroke();
 
-  // Голын улаан бай
-  ctx.beginPath();
-  ctx.arc(32, 32, 6, 0, Math.PI * 2);
-  ctx.fillStyle = "#EF4444";
-  ctx.fill();
+  ctx.beginPath(); ctx.arc(32, 32, 6, 0, Math.PI * 2);
+  ctx.fillStyle = "#EF4444"; ctx.fill();
 
   const link = document.createElement("link");
-  link.rel = "icon";
-  link.type = "image/png";
+  link.rel = "icon"; link.type = "image/png";
   link.href = canvas.toDataURL("image/png");
   document.head.appendChild(link);
 })();
 </script>
 
+<!-- ============================================================ -->
+<!-- RED NEWS TICKER -->
+<!-- ============================================================ -->
 <style>
-@keyframes stryxNewsMarquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
+@keyframes stryxNewsMarquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
 .stryx-clean-news-ticker {
-  width: 100%;
-  overflow: hidden;
-  background: transparent;
-  border: none;
-  padding: 6px 0;
-  margin: 4px 0 10px;
-  white-space: nowrap;
-  position: relative;
-  z-index: 20;
-  transform: translateY(-28px);
+  width: 100%; overflow: hidden; background: transparent; border: none; padding: 6px 0; margin: 4px 0 10px;
+  white-space: nowrap; position: relative; z-index: 20; transform: translateY(-28px);
 }
 .stryx-clean-news-track {
-  display: inline-flex;
-  white-space: nowrap;
-  animation: stryxNewsMarquee 34s linear infinite;
-  font-size: 13px;
-  font-weight: 700;
-  color: #F8FAFC;
-  letter-spacing: 0.4px;
+  display: inline-flex; white-space: nowrap; animation: stryxNewsMarquee 34s linear infinite;
+  font-size: 13px; font-weight: 700; color: #F8FAFC; letter-spacing: 0.4px;
 }
-.stryx-clean-news-ticker:hover .stryx-clean-news-track {
-  animation-play-state: paused;
-}
+.stryx-clean-news-ticker:hover .stryx-clean-news-track { animation-play-state: paused; }
 </style>
 
 <script>
-(function() {
-  // Хуучин дөрвөлжин хайрцаг байвал устгаж цэвэрлэнэ
+(function () {
   document.querySelectorAll(".stryx-news-banner").forEach(el => el.remove());
+
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const ticker = document.createElement("div");
   ticker.className = "stryx-clean-news-ticker";
@@ -1637,8 +941,8 @@ document.querySelectorAll("button, a").forEach(el => {
 
   async function loadRealNewsForTicker() {
     try {
-      const ffUrl = "https://" + "nfs.faireconomy.media/ff_calendar_thisweek.json";
-      const proxyUrl = "https://" + "corsproxy.io/?" + encodeURIComponent(ffUrl);
+      const ffUrl = "https://nfs.faireconomy.media/ff_calendar_thisweek.json";
+      const proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(ffUrl);
       const res = await fetch(proxyUrl);
       const events = await res.json();
       const now = new Date();
@@ -1648,11 +952,11 @@ document.querySelectorAll("button, a").forEach(el => {
         .sort((a, b) => new Date(a.date) - new Date(b.date));
 
       if (upcomingUsdRed.length > 0) {
-        const ev = upcomingUsdRed;
+        const ev = upcomingUsdRed[0]; // хамгийн ойрын мэдээ
         const evUlat = new Date(new Date(ev.date).getTime() + (8 * 3600000));
         const hh = String(evUlat.getUTCHours()).padStart(2, "0");
         const mm = String(evUlat.getUTCMinutes()).padStart(2, "0");
-        eventText = `🚨 RED NEWS RADAR: 🇺🇸 USD — ${ev.title} (${hh}:${mm} ULAT) | Таамаг: ${ev.forecast || "N/A"} | Өмнөх: ${ev.previous || "N/A"}   ✦   ⚠️ АЛТАН ДҮРЭМ: Мэдээ гарахаас 15 минутын өмнө арилжаа нээхийг хориглоно   ✦   🧠 AI IMPACT: USD суларвал XAUUSD +$15–$25 өснө, USD чангарвал -$15–$25 унана   ✦   `;
+        eventText = `🚨 RED NEWS RADAR: 🇺🇸 USD — ${esc(ev.title)} (${hh}:${mm} ULAT) | Таамаг: ${esc(ev.forecast || "N/A")} | Өмнөх: ${esc(ev.previous || "N/A")}   ✦   ⚠️ АЛТАН ДҮРЭМ: Мэдээ гарахаас 15 минутын өмнө арилжаа нээхийг хориглоно   ✦   🧠 ЕРӨНХИЙ ДҮРЭМ: USD суларвал XAUUSD өсөх, USD чангарвал буурах хандлагатай   ✦   `;
       }
     } catch (e) {}
   }
@@ -1661,17 +965,12 @@ document.querySelectorAll("button, a").forEach(el => {
     const stream = document.getElementById("stryxNewsStream");
     if (!stream) return;
 
-    const now = new Date();
-    const ulat = new Date(now.getTime() + (8 * 3600000));
-    const day = ulat.getUTCDay();
-    const hour = ulat.getUTCHours();
-    const isWeekend = (day === 6 && hour >= 6) || (day === 0) || (day === 1 && hour < 6);
-
+    const isWeekend = window.stryxIsWeekend();
     let msg = eventText;
     if (!msg) {
       msg = isWeekend
-        ? "🚨 RED NEWS RADAR: ⏸️ ЗАХ ЗЭЭЛ АМАРЧ БАЙНА — Дараагийн USD улаан мэдээ Даваа гарагт эхэлнэ   ✦   📅 WEEKEND MODE: Дэлхийн биржүүд Даваа гараг 06:00 УБ цагт нээгдэнэ   ✦   🧠 AI СЦЕНАРИ: Улаан мэдээний үеэр зөвхөн Liquidity Sweep + CHoCH батлагдсан үед орно   ✦   "
-        : "🚨 RED NEWS RADAR: 🇺🇸 USD — Өнөөдөр онцгой улаан мэдээгүй (Хэвийн арилжааны өдөр)   ✦   🧠 AI GOLD IMPACT: USD суларвал Алт өснө, USD чангарвал Алт унана   ✦   🛡️ ЭРСДЭЛИЙН ДҮРЭМ: Нэг арилжаанд дансны 1%–2%-иас илүү эрсдэл бүү гарга   ✦   ";
+        ? "🚨 RED NEWS RADAR: ⏸️ ЗАХ ЗЭЭЛ АМАРЧ БАЙНА — Дараагийн USD улаан мэдээ Даваа гарагт эхэлнэ   ✦   📅 WEEKEND MODE: Дэлхийн биржүүд Даваа гараг 06:00 УБ цагт нээгдэнэ   ✦   🧠 Улаан мэдээний үеэр зөвхөн Liquidity Sweep + CHoCH батлагдсан үед орно   ✦   "
+        : "🚨 RED NEWS RADAR: 🇺🇸 USD — Өнөөдөр онцгой улаан мэдээ олдсонгүй   ✦   🧠 USD суларвал Алт өсөх, USD чангарвал Алт буурах хандлагатай   ✦   🛡️ ЭРСДЭЛИЙН ДҮРЭМ: Нэг арилжаанд дансны 1%–2%-иас илүү эрсдэл бүү гарга   ✦   ";
     }
 
     const htmlChunk = `<span style="color:#EF4444; margin-right:6px;">●</span><span style="color:#F0CE6E;">${msg}</span>`;
@@ -1681,41 +980,29 @@ document.querySelectorAll("button, a").forEach(el => {
     }
   }
 
-  loadRealNewsForTicker();
+  loadRealNewsForTicker().then(renderNewsStream);
   renderNewsStream();
   setInterval(renderNewsStream, 5000);
 })();
 </script>
 
+<!-- ============================================================ -->
+<!-- 2070 CYBER HUD & BOOT -->
+<!-- ============================================================ -->
 <style>
-/* 2070 CYBER-HACKER HUD & MORPH SYSTEM */
-@keyframes cyberScanline {
-  0% { transform: translateY(-100vh); }
-  100% { transform: translateY(100vh); }
-}
+@keyframes cyberScanline { 0% { transform: translateY(-100vh); } 100% { transform: translateY(100vh); } }
 @keyframes hudBorderGlow {
   0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 0 15px rgba(0, 255, 170, 0.05); }
   50% { box-shadow: 0 0 28px rgba(0, 255, 170, 0.3), inset 0 0 22px rgba(212, 175, 55, 0.12); }
 }
-@keyframes cardLaserSweep {
-  0% { top: -10%; opacity: 0; }
-  30% { opacity: 1; }
-  100% { top: 110%; opacity: 0; }
-}
+@keyframes cardLaserSweep { 0% { top: -10%; opacity: 0; } 30% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
 
 .stryx-cyber-scanner {
-  position: fixed;
-  top: 0; left: 0; width: 100%; height: 3px;
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px;
   background: linear-gradient(90deg, transparent, rgba(0, 255, 170, 0.45), rgba(240, 206, 110, 0.7), rgba(0, 255, 170, 0.45), transparent);
-  box-shadow: 0 0 18px rgba(0, 255, 170, 0.6);
-  z-index: 9990; pointer-events: none;
-  animation: cyberScanline 7s linear infinite;
+  box-shadow: 0 0 18px rgba(0, 255, 170, 0.6); z-index: 9990; pointer-events: none; animation: cyberScanline 7s linear infinite;
 }
-.stryx-hud-corner {
-  position: fixed; width: 34px; height: 34px;
-  border-color: rgba(240, 206, 110, 0.75); border-style: solid;
-  z-index: 9991; pointer-events: none;
-}
+.stryx-hud-corner { position: fixed; width: 34px; height: 34px; border-color: rgba(240, 206, 110, 0.75); border-style: solid; z-index: 9991; pointer-events: none; }
 .hud-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
 .hud-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
 .hud-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
@@ -1724,8 +1011,7 @@ document.querySelectorAll("button, a").forEach(el => {
 .card {
   clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%) !important;
   animation: hudBorderGlow 4s infinite ease-in-out !important;
-  transform-style: preserve-3d !important;
-  will-change: transform !important;
+  transform-style: preserve-3d !important; will-change: transform !important;
 }
 .card .cyber-card-laser {
   position: absolute; left: 0; top: -10%; width: 100%; height: 2px;
@@ -1733,31 +1019,20 @@ document.querySelectorAll("button, a").forEach(el => {
   box-shadow: 0 0 14px #00FFAA; pointer-events: none; opacity: 0;
 }
 .card:hover .cyber-card-laser { animation: cardLaserSweep 0.85s ease-out forwards; }
-.card:hover h2, .card:hover h3 {
-  color: #00FFAA !important;
-  text-shadow: 0 0 12px rgba(0, 255, 170, 0.75) !important;
-}
+.card:hover h2, .card:hover h3 { color: #00FFAA !important; text-shadow: 0 0 12px rgba(0, 255, 170, 0.75) !important; }
 
 #stryxBootOverlay {
-  position: fixed; inset: 0;
-  background: radial-gradient(circle at center, #0d131f 0%, #05070a 100%);
-  z-index: 99999; display: flex; flex-direction: column;
-  justify-content: center; align-items: center;
-  font-family: "Courier New", monospace; color: #00FFAA;
-  transition: opacity 0.45s ease;
+  position: fixed; inset: 0; background: radial-gradient(circle at center, #0d131f 0%, #05070a 100%);
+  z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font-family: "Courier New", monospace; color: #00FFAA; transition: opacity 0.45s ease;
 }
 #stryxBootLog {
-  width: 90%; max-width: 540px;
-  background: rgba(0, 255, 170, 0.04);
-  border: 1px solid rgba(0, 255, 170, 0.35);
-  border-radius: 10px; padding: 20px; font-size: 13px; line-height: 1.75;
-  box-shadow: 0 0 40px rgba(0, 255, 170, 0.18);
+  width: 90%; max-width: 540px; background: rgba(0, 255, 170, 0.04); border: 1px solid rgba(0, 255, 170, 0.35);
+  border-radius: 10px; padding: 20px; font-size: 13px; line-height: 1.75; box-shadow: 0 0 40px rgba(0, 255, 170, 0.18);
 }
 .cyber-cursor-dot {
-  position: fixed; width: 6px; height: 6px; border-radius: 50%;
-  background: #F0CE6E; box-shadow: 0 0 10px #00FFAA;
-  pointer-events: none; z-index: 9998;
-  transition: transform 0.35s ease, opacity 0.35s ease;
+  position: fixed; width: 6px; height: 6px; border-radius: 50%; background: #F0CE6E; box-shadow: 0 0 10px #00FFAA;
+  pointer-events: none; z-index: 9998; transition: transform 0.35s ease, opacity 0.35s ease;
 }
 </style>
 
@@ -1768,8 +1043,8 @@ document.querySelectorAll("button, a").forEach(el => {
 <div id="stryxBootOverlay"><div id="stryxBootLog"></div></div>
 
 <script>
-(function initAll2070Systems() {
-  // 1. 1.2 секундийн Хакер Boot дэлгэц
+(function () {
+  // 1. Boot дэлгэц
   const overlay = document.getElementById("stryxBootOverlay");
   const logBox = document.getElementById("stryxBootLog");
   const lines = [
@@ -1810,26 +1085,7 @@ document.querySelectorAll("button, a").forEach(el => {
     setTimeout(() => dot.remove(), 360);
   });
 
-  // 3. Картууд дээр хулгана очиход дуугарах + Хакер код тайлах + 3D хазайлт
-  let audioCtx = null;
-  function playCyberTick() {
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(920, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(1450, audioCtx.currentTime + 0.045);
-      gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.05);
-    } catch (e) {}
-  }
-
+  // 3. Картууд: лазер + код тайлах + 3D хазайлт (дууг доорх audio систем зохицуулна)
   const cipherChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*@";
   document.querySelectorAll(".card").forEach(card => {
     if (!card.querySelector(".cyber-card-laser")) {
@@ -1838,26 +1094,25 @@ document.querySelectorAll("button, a").forEach(el => {
       card.appendChild(laser);
     }
     const titleEl = card.querySelector("h2, h3");
-    if (titleEl && !titleEl.dataset.origText) titleEl.dataset.origText = titleEl.textContent.trim();
 
     card.addEventListener("mouseenter", () => {
-      playCyberTick();
       if (!titleEl) return;
+      // Хэл солигдсон байж болох тул одоогийн текстийг тухай бүр авна
+      if (!titleEl._scrambling) titleEl.dataset.origText = titleEl.textContent.trim();
       const original = titleEl.dataset.origText;
       let iteration = 0;
+      titleEl._scrambling = true;
       clearInterval(titleEl._scrambleTimer);
       titleEl._scrambleTimer = setInterval(() => {
-        titleEl.textContent = original
-          .split("")
-          .map((char, idx) => {
-            if (char === " ") return " ";
-            if (idx < iteration) return original[idx];
-            return cipherChars[Math.floor(Math.random() * cipherChars.length)];
-          })
-          .join("");
+        titleEl.textContent = original.split("").map((char, idx) => {
+          if (char === " ") return " ";
+          if (idx < iteration) return original[idx];
+          return cipherChars[Math.floor(Math.random() * cipherChars.length)];
+        }).join("");
         if (iteration >= original.length) {
           clearInterval(titleEl._scrambleTimer);
           titleEl.textContent = original;
+          titleEl._scrambling = false;
         }
         iteration += 0.6;
       }, 24);
@@ -1869,125 +1124,90 @@ document.querySelectorAll("button, a").forEach(el => {
       const y = (e.clientY - rect.top) / rect.height - 0.5;
       card.style.transform = `perspective(700px) rotateX(${(-y * 10).toFixed(1)}deg) rotateY(${(x * 10).toFixed(1)}deg) translateY(-5px)`;
     });
-
     card.addEventListener("mouseleave", () => { card.style.transform = ""; });
   });
 })();
 </script>
-  
+
+<!-- ============================================================ -->
+<!-- CYBER AUDIO -->
+<!-- ============================================================ -->
 <style>
 #stryxAudioToggle {
-  position: fixed;
-  bottom: 22px;
-  left: 22px;
-  z-index: 9999;
-  padding: 9px 15px;
-  border-radius: 10px;
-  background: rgba(11, 14, 20, 0.92);
-  border: 1px solid rgba(0, 255, 170, 0.55);
-  color: #00FFAA;
-  font-family: "Courier New", monospace;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 0 16px rgba(0, 255, 170, 0.2);
-  transition: all 0.25s ease;
+  position: fixed; bottom: 22px; left: 22px; z-index: 9999; padding: 9px 15px; border-radius: 10px;
+  background: rgba(11, 14, 20, 0.92); border: 1px solid rgba(0, 255, 170, 0.55); color: #00FFAA;
+  font-family: "Courier New", monospace; font-size: 12px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 255, 170, 0.2); transition: all 0.25s ease;
 }
-#stryxAudioToggle:hover {
-  background: rgba(0, 255, 170, 0.15);
-  box-shadow: 0 0 24px rgba(0, 255, 170, 0.45);
-}
+#stryxAudioToggle:hover { background: rgba(0, 255, 170, 0.15); box-shadow: 0 0 24px rgba(0, 255, 170, 0.45); }
 </style>
 
 <button id="stryxAudioToggle">🔊 CYBER AUDIO: ON</button>
 
 <script>
-(function initSciFiAudioSystem() {
+(function () {
   let audioCtx = null;
   let isMuted = false;
   let bootPlayed = false;
   const toggleBtn = document.getElementById("stryxAudioToggle");
 
   function getCtx() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
   }
 
-// 1. Хүний дуу хоолойгүй — зөвхөн хакер код уншиж систем ачаалах дижитал дуу
   function playSystemBootAudio() {
     if (isMuted || bootPlayed) return;
     bootPlayed = true;
     try {
       const ctx = getCtx();
       const now = ctx.currentTime;
-
-      // Хурдан хакер код унших 5 дижитал дохио (бип-бип-бип-динь)
-      const freqs = new Array(520, 680, 880, 1140, 1480);
-      freqs.forEach((f, idx) => {
+      [520, 680, 880, 1140, 1480].forEach((f, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = idx === 4 ? "sine" : "square";
-        const startTime = now + idx * 0.075;
-        const duration = idx === 4 ? 0.25 : 0.055;
-
-        osc.frequency.setValueAtTime(f, startTime);
-        gain.gain.setValueAtTime(idx === 4 ? 0.07 : 0.03, startTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + duration);
+        const t0 = now + idx * 0.075;
+        const dur = idx === 4 ? 0.25 : 0.055;
+        osc.frequency.setValueAtTime(f, t0);
+        gain.gain.setValueAtTime(idx === 4 ? 0.07 : 0.03, t0);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + dur);
       });
     } catch (e) {}
   }
 
-  // 2. Хулгана хүрэх бүрд тоглоомын дижитал чимээ (Hover SFX)
   function playSciFiHover() {
     if (isMuted) return;
     try {
-      const ctx = getCtx();
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+      const ctx = getCtx(), now = ctx.currentTime;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = "triangle";
       osc.frequency.setValueAtTime(1100, now);
       osc.frequency.exponentialRampToValueAtTime(1850, now + 0.04);
       gain.gain.setValueAtTime(0.03, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.045);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.045);
     } catch (e) {}
   }
 
-  // 3. Дарах бүрд түгжигдэх механик дуу (Click Lock-In SFX)
   function playSciFiClick() {
     if (isMuted) return;
     try {
-      const ctx = getCtx();
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+      const ctx = getCtx(), now = ctx.currentTime;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(320, now);
       osc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
       gain.gain.setValueAtTime(0.09, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.1);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.1);
     } catch (e) {}
   }
 
-  // Дуу асаах / унтраах товч
   toggleBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     isMuted = !isMuted;
@@ -1997,12 +1217,8 @@ document.querySelectorAll("button, a").forEach(el => {
     if (!isMuted) playSciFiClick();
   });
 
-  // Дэлгэц дээр анх хүрмэгц систем асах дуу + робот мэндчилгээ дуугарна
-  document.addEventListener("pointerdown", () => {
-    playSystemBootAudio();
-  }, { once: true });
+  document.addEventListener("pointerdown", playSystemBootAudio, { once: true });
 
-  // Бүх карт болон товчнууд дээр хулгана очиход ба дарахад дуу оруулна
   document.querySelectorAll(".card, button, a").forEach(el => {
     if (el.id === "stryxAudioToggle") return;
     el.addEventListener("mouseenter", playSciFiHover);
@@ -2011,6 +1227,9 @@ document.querySelectorAll("button, a").forEach(el => {
 })();
 </script>
 
+<!-- ============================================================ -->
+<!-- NEURAL MATRIX (үнийн хөдөлгөөнд суурилсан demo) -->
+<!-- ============================================================ -->
 <style>
 @keyframes neuralPulse {
   0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 170, 0.15), inset 0 0 20px rgba(212, 175, 55, 0.08); }
@@ -2018,72 +1237,25 @@ document.querySelectorAll("button, a").forEach(el => {
 }
 .stryx-neural-box {
   background: linear-gradient(145deg, rgba(14, 19, 29, 0.96), rgba(8, 11, 17, 0.99));
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  border-radius: 16px;
-  padding: 22px;
-  margin: 18px auto;
-  animation: neuralPulse 4s infinite ease-in-out;
-  position: relative;
-  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 16px; padding: 22px; margin: 18px auto;
+  animation: neuralPulse 4s infinite ease-in-out; position: relative; overflow: hidden;
   clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 .stryx-neural-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  margin-bottom: 18px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 18px;
 }
-.stryx-neural-body {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 20px;
-  align-items: center;
-}
-@media (max-width: 820px) {
-  .stryx-neural-body { grid-template-columns: 1fr; }
-}
-.stryx-metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-@media (max-width: 520px) {
-  .stryx-metrics-grid { grid-template-columns: 1fr; }
-}
-.stryx-metric-tile {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 175, 55, 0.22);
-  border-radius: 12px;
-  padding: 12px 14px;
-}
-.stryx-metric-label {
-  font-size: 11px;
-  color: #94A3B8;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-}
-.stryx-metric-val {
-  font-size: 16px;
-  font-weight: 800;
-  color: #F0CE6E;
-  margin-top: 4px;
-  font-family: "Courier New", monospace;
-}
+.stryx-neural-body { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center; }
+@media (max-width: 820px) { .stryx-neural-body { grid-template-columns: 1fr; } }
+.stryx-metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 520px) { .stryx-metrics-grid { grid-template-columns: 1fr; } }
+.stryx-metric-tile { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 12px; padding: 12px 14px; }
+.stryx-metric-label { font-size: 11px; color: #94A3B8; letter-spacing: 0.6px; text-transform: uppercase; }
+.stryx-metric-val { font-size: 16px; font-weight: 800; color: #F0CE6E; margin-top: 4px; font-family: "Courier New", monospace; }
 </style>
 
 <script>
-(function replaceKillzoneWithNeuralAI() {
-  let kzContainer = null;
-  document.querySelectorAll("section, div").forEach(el => {
-    if (!kzContainer && el.textContent && el.textContent.includes("GOLD KILLZONE COUNTDOWN") && el.children.length >= 2 && el.offsetHeight > 120 && el.offsetHeight < 600) {
-      kzContainer = el;
-    }
-  });
-
+(function () {
   const neuralWrapper = document.createElement("div");
   neuralWrapper.className = "stryx-neural-box";
   neuralWrapper.innerHTML = `
@@ -2092,10 +1264,10 @@ document.querySelectorAll("button, a").forEach(el => {
         <span style="font-size:20px;">🧠</span>
         <div>
           <div style="color:#F0CE6E; font-weight:900; font-size:15px; letter-spacing:1px;">STRYX QUANTUM ORDERFLOW & NEURAL MATRIX</div>
-          <div style="color:#64748B; font-size:11.5px;">2070 Institutional Liquidity & Smart Money Algorithm</div>
+          <div style="color:#64748B; font-size:11.5px;">Live XAUUSD үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div>
         </div>
       </div>
-      <span id="neuralStatusPill" style="background:rgba(0,255,170,0.12); border:1px solid rgba(0,255,170,0.45); color:#00FFAA; padding:4px 12px; border-radius:20px; font-size:11.5px; font-weight:800; font-family:monospace;">● NEURAL ENGINE SYNCED</span>
+      <span id="neuralStatusPill" style="background:rgba(0,255,170,0.12); border:1px solid rgba(0,255,170,0.45); color:#00FFAA; padding:4px 12px; border-radius:20px; font-size:11.5px; font-weight:800; font-family:monospace;">● PRICE FEED SYNCED</span>
     </div>
 
     <div class="stryx-neural-body">
@@ -2107,25 +1279,25 @@ document.querySelectorAll("button, a").forEach(el => {
       <div>
         <div class="stryx-metrics-grid">
           <div class="stryx-metric-tile">
-            <div class="stryx-metric-label">🏦 Institutional Orderflow</div>
-            <div class="stryx-metric-val" id="nmFlow" style="color:#EF4444;">SELL DISTRIBUTION</div>
+            <div class="stryx-metric-label">🏦 Үнийн урсгал (momentum)</div>
+            <div class="stryx-metric-val" id="nmFlow" style="color:#94A3B8;">LOADING...</div>
           </div>
           <div class="stryx-metric-tile">
-            <div class="stryx-metric-label">🧲 Nearest Liquidity Magnet</div>
-            <div class="stryx-metric-val" id="nmMagnet">$3,638.50 (SSL)</div>
+            <div class="stryx-metric-label">🧲 Ойролцоо түвшин (±$11.5)</div>
+            <div class="stryx-metric-val" id="nmMagnet">—</div>
           </div>
           <div class="stryx-metric-tile">
-            <div class="stryx-metric-label">⚡ M15 Volatility & ATR</div>
-            <div class="stryx-metric-val" id="nmVol" style="color:#00FFAA;">OPTIMAL (14.2 PIPS)</div>
+            <div class="stryx-metric-label">⚡ Богино хугацааны хэлбэлзэл</div>
+            <div class="stryx-metric-val" id="nmVol" style="color:#00FFAA;">—</div>
           </div>
           <div class="stryx-metric-tile">
-            <div class="stryx-metric-label">🎯 AI Pattern Confidence</div>
-            <div class="stryx-metric-val" id="nmConf">92.4% ACCURACY</div>
+            <div class="stryx-metric-label">🎯 Momentum Score</div>
+            <div class="stryx-metric-val" id="nmConf">—</div>
           </div>
         </div>
 
         <div id="nmInsight" style="margin-top:12px; padding:11px 14px; border-radius:10px; background:rgba(212,175,55,0.08); border-left:3px solid #D4AF37; font-size:12.5px; color:#E8ECF2; line-height:1.55;">
-          🤖 <b>AI ДҮГНЭЛТ:</b> Бодит XAUUSD ханш дээр тулгуурлан том банкууд доод талын Sell-Side Liquidity бүс рүү чиглэсэн захиалга хуримтлуулж байна.
+          🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.
         </div>
       </div>
     </div>
@@ -2135,60 +1307,44 @@ document.querySelectorAll("button, a").forEach(el => {
   if (mount) {
     mount.innerHTML = "";
     mount.appendChild(neuralWrapper);
-  } else if (kzContainer) {
-    kzContainer.replaceWith(neuralWrapper);
   }
 
-  // 3D Нейрон сүлжээний хөдөлгөөнт радар зурах
+  // Нейрон сүлжээний анимаци
   const canvas = document.getElementById("stryxNeuralCanvas");
   if (canvas) {
     const ctx = canvas.getContext("2d");
     const nodes = Array.from({ length: 16 }, () => ({
-      x: Math.random() * 190 + 10,
-      y: Math.random() * 130 + 10,
-      vx: (Math.random() - 0.5) * 0.8,
-      vy: (Math.random() - 0.5) * 0.8
+      x: Math.random() * 190 + 10, y: Math.random() * 130 + 10,
+      vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8
     }));
-
-    function drawNeuralNet() {
+    (function drawNeuralNet() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       nodes.forEach((n, i) => {
-        n.x += n.vx;
-        n.y += n.vy;
+        n.x += n.vx; n.y += n.vy;
         if (n.x < 8 || n.x > canvas.width - 8) n.vx *= -1;
         if (n.y < 8 || n.y > canvas.height - 8) n.vy *= -1;
-
         for (let j = i + 1; j < nodes.length; j++) {
-          const dx = n.x - nodes[j].x;
-          const dy = n.y - nodes[j].y;
+          const dx = n.x - nodes[j].x, dy = n.y - nodes[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 65) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(0, 255, 170, ${1 - dist / 65})`;
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.strokeStyle = `rgba(0, 255, 170, ${1 - dist / 65})`; ctx.lineWidth = 0.9; ctx.stroke();
           }
         }
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = i % 3 === 0 ? "#F0CE6E" : "#00FFAA";
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(n.x, n.y, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = i % 3 === 0 ? "#F0CE6E" : "#00FFAA"; ctx.fill();
       });
       requestAnimationFrame(drawNeuralNet);
-    }
-    drawNeuralNet();
+    })();
   }
 
-  // 100% Бодит XAUUSD үнийн хөдөлгөөн дээр тулгуурлан динамик тооцоолно
+  // Бодит XAUUSD үнээр тооцоолно
   let priceHistory = [];
+  let lastBull = true;
 
   async function syncNeuralMetrics() {
     try {
-      const url = "https://" + "api." + "gold-api.com" + "/price/XAU";
-      const res = await fetch(url);
+      const res = await fetch("https://api.gold-api.com/price/XAU");
       const data = await res.json();
       const price = Number(data.price);
       if (!price || isNaN(price)) return;
@@ -2196,13 +1352,13 @@ document.querySelectorAll("button, a").forEach(el => {
       priceHistory.push(price);
       if (priceHistory.length > 12) priceHistory.shift();
 
-      const firstPrice = priceHistory[0];
-      const delta = price - firstPrice;
-      const isBull = delta > 0.15 || (delta === 0 && price >= 3655);
+      const delta = price - priceHistory[0];
+      if (Math.abs(delta) > 0.15) lastBull = delta > 0; // жижиг хөдөлгөөнд өмнөх чиглэл хэвээр
+      const isBull = lastBull;
 
       const spread = Math.max(...priceHistory) - Math.min(...priceHistory);
       const atrPips = Math.max(8.5, (spread * 10 + 11.4)).toFixed(1);
-      const confScore = Math.min(96.8, (88.5 + Math.abs(delta) * 1.4)).toFixed(1);
+      const score = Math.min(96.8, (60 + Math.abs(delta) * 3)).toFixed(1);
 
       const flowEl = document.getElementById("nmFlow");
       const magEl = document.getElementById("nmMagnet");
@@ -2211,115 +1367,68 @@ document.querySelectorAll("button, a").forEach(el => {
       const insEl = document.getElementById("nmInsight");
 
       if (flowEl) {
-        flowEl.textContent = isBull ? "BUY ACCUMULATION" : "SELL DISTRIBUTION";
+        flowEl.textContent = isBull ? "BUY MOMENTUM" : "SELL MOMENTUM";
         flowEl.style.color = isBull ? "#00FFAA" : "#EF4444";
       }
-
       const target = isBull ? (price + 11.5).toFixed(2) : (price - 11.5).toFixed(2);
       if (magEl) magEl.textContent = `$${target} (${isBull ? "BSL" : "SSL"})`;
       if (volEl) volEl.textContent = `${spread > 2 ? "HIGH" : "OPTIMAL"} (${atrPips} PIPS)`;
-      if (confEl) confEl.textContent = `${confScore}% ACCURACY`;
-
+      if (confEl) confEl.textContent = `${score} / 100`;
       if (insEl) {
         insEl.innerHTML = isBull
-          ? `🤖 <b>LIVE AI ДҮГНЭЛТ ($${price.toFixed(2)}):</b> Бодит цагийн урсгалаар худалдан авагчдын хүч давамгайлж байна. Дээд талын <b>$${target}</b> Buy-Side Liquidity бүс татагдах магадлал өндөр.`
-          : `🤖 <b>LIVE AI ДҮГНЭЛТ ($${price.toFixed(2)}):</b> Бодит цагийн ханшаар том банкууд доод талын <b>$${target}</b> Sell-Side Liquidity бүс рүү стоп түүх дарамт үүсгэсэн байна. Sweep + CHoCH хүлээнэ үү.`;
+          ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum, арилжааны дохио биш.`
+          : `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ доошоо чиглэж байна. Ойролцоох доод түвшин <b>$${target}</b>. Sweep + CHoCH батлагдахыг хүлээнэ үү. Энэ нь арилжааны дохио биш.`;
       }
     } catch (e) {}
   }
 
   syncNeuralMetrics();
-
-  const now = new Date();
-  const ulat = new Date(now.getTime() + (8 * 3600000));
-  const day = ulat.getUTCDay();
-  const hour = ulat.getUTCHours();
-  const isWeekend = (day === 6 && hour >= 6) || (day === 0) || (day === 1 && hour < 6);
-  if (!isWeekend) {
-    setInterval(syncNeuralMetrics, 10000);
-  }
+  setInterval(() => { if (!window.stryxIsWeekend()) syncNeuralMetrics(); }, 10000);
 })();
 </script>
 
+<!-- ============================================================ -->
+<!-- AI CHART SCANNER CARD UPGRADE -->
+<!-- ============================================================ -->
 <style>
-@keyframes scannerVerticalBeam {
-  0% { top: -15%; opacity: 0; }
-  15% { opacity: 0.95; }
-  85% { opacity: 0.95; }
-  100% { top: 110%; opacity: 0; }
-}
-@keyframes holoIconSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
+@keyframes scannerVerticalBeam { 0% { top: -15%; opacity: 0; } 15% { opacity: 0.95; } 85% { opacity: 0.95; } 100% { top: 110%; opacity: 0; } }
+@keyframes holoIconSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 @keyframes scannerBoxPulse {
   0%, 100% { box-shadow: 0 0 22px rgba(0, 255, 170, 0.14), inset 0 0 24px rgba(212, 175, 55, 0.08); border-color: rgba(212, 175, 55, 0.55); }
   50% { box-shadow: 0 0 38px rgba(0, 255, 170, 0.32), inset 0 0 32px rgba(0, 255, 170, 0.14); border-color: #00FFAA; }
 }
-
 .stryx-scanner-pro-card {
-  position: relative !important;
-  overflow: hidden !important;
+  position: relative !important; overflow: hidden !important;
   background: radial-gradient(circle at top right, rgba(0, 255, 170, 0.12), rgba(14, 19, 29, 0.96) 55%, rgba(8, 11, 17, 0.99)) !important;
   animation: scannerBoxPulse 3.8s infinite ease-in-out !important;
   clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%) !important;
 }
-
-/* Зөвхөн энэ хайрцаг дотор ДЭЭРЭЭС ДООШОО сканнердах лазер шугам */
 .stryx-scanner-pro-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -15%;
-  width: 100%;
-  height: 3px;
+  content: ""; position: absolute; left: 0; top: -15%; width: 100%; height: 3px;
   background: linear-gradient(90deg, transparent, #00FFAA, #FFF3B0, #00FFAA, transparent);
-  box-shadow: 0 0 22px 4px rgba(0, 255, 170, 0.7);
-  animation: scannerVerticalBeam 3.2s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 2;
+  box-shadow: 0 0 22px 4px rgba(0, 255, 170, 0.7); animation: scannerVerticalBeam 3.2s ease-in-out infinite;
+  pointer-events: none; z-index: 2;
 }
-
 .stryx-scanner-grid-bg {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(0, 255, 170, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 170, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
-  pointer-events: none;
-  z-index: 0;
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(0, 255, 170, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 170, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px; pointer-events: none; z-index: 0;
 }
-
 .stryx-holo-core-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1.5px dashed #00FFAA;
-  color: #F0CE6E;
-  font-size: 11px;
-  margin-right: 6px;
-  animation: holoIconSpin 8s linear infinite;
-  box-shadow: 0 0 10px rgba(0, 255, 170, 0.5);
+  display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px dashed #00FFAA; color: #F0CE6E; font-size: 11px; margin-right: 6px;
+  animation: holoIconSpin 8s linear infinite; box-shadow: 0 0 10px rgba(0, 255, 170, 0.5);
 }
 </style>
 
 <script>
-(function upgradeAiChartScannerCard() {
+(function () {
   document.querySelectorAll("div, section").forEach(box => {
     const txt = box.textContent || "";
     if (
-      txt.includes("STRYX AI CHART SCANNER") &&
-      txt.includes("AI CHART SCANNER НЭЭХ") &&
-      !txt.includes("VIP SIGNAL") &&
-      !txt.includes("STANDBY") &&
-      !txt.includes("VIP ГИШҮҮДЭД") &&
-      box.offsetHeight > 220 &&
-      box.offsetHeight < 550 &&
-      box.offsetWidth > 320 &&
+      txt.includes("STRYX AI CHART SCANNER") && txt.includes("AI CHART SCANNER НЭЭХ") &&
+      !txt.includes("VIP SIGNAL") && !txt.includes("STANDBY") && !txt.includes("VIP ГИШҮҮДЭД") &&
+      box.offsetHeight > 220 && box.offsetHeight < 550 && box.offsetWidth > 320 &&
       !box.classList.contains("stryx-scanner-pro-card")
     ) {
       box.classList.add("stryx-scanner-pro-card");
@@ -2327,7 +1436,7 @@ document.querySelectorAll("button, a").forEach(el => {
       const gridBg = document.createElement("div");
       gridBg.className = "stryx-scanner-grid-bg";
       box.prepend(gridBg);
-            // Улаан хүрээтэй хоосон зайд өргөн XAUUSD QUANTUM VISION CORE v4.8 хөдөлгөөнт дэлгэц нэмнэ
+
       const actionBtn = box.querySelector("button, a");
       if (actionBtn && !box.querySelector("#stryxScannerVisionBox")) {
         const visionWrap = document.createElement("div");
@@ -2337,7 +1446,7 @@ document.querySelectorAll("button, a").forEach(el => {
           <canvas id="stryxScannerVisionCanvas" style="width:100%; height:92px; display:block;"></canvas>
           <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Courier New',monospace; font-size:10.5px; color:#00FFAA; margin-top:4px; letter-spacing:0.5px;">
             <span>◈ XAUUSD QUANTUM VISION CORE v4.8</span>
-            <span style="color:#F0CE6E;">SMC / FVG / OB NEURAL SCAN</span>
+            <span style="color:#F0CE6E;">SMC / FVG / OB SCAN</span>
           </div>
         `;
         actionBtn.parentElement.insertBefore(visionWrap, actionBtn);
@@ -2348,57 +1457,38 @@ document.querySelectorAll("button, a").forEach(el => {
           vCanvas.height = 92;
           const vCtx = vCanvas.getContext("2d");
           const vNodes = Array.from({ length: 24 }, () => ({
-            x: Math.random() * vCanvas.width,
-            y: Math.random() * vCanvas.height,
-            vx: (Math.random() - 0.5) * 0.9,
-            vy: (Math.random() - 0.5) * 0.7
+            x: Math.random() * vCanvas.width, y: Math.random() * vCanvas.height,
+            vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.7
           }));
           let wavePhase = 0;
 
-          function animateVisionCore() {
+          (function animateVisionCore() {
             vCtx.clearRect(0, 0, vCanvas.width, vCanvas.height);
-
-            // Нейрон сүлжээний холбоосууд
             vNodes.forEach((n, i) => {
-              n.x += n.vx;
-              n.y += n.vy;
+              n.x += n.vx; n.y += n.vy;
               if (n.x < 4 || n.x > vCanvas.width - 4) n.vx *= -1;
               if (n.y < 4 || n.y > vCanvas.height - 4) n.vy *= -1;
-
               for (let j = i + 1; j < vNodes.length; j++) {
-                const dx = n.x - vNodes[j].x;
-                const dy = n.y - vNodes[j].y;
+                const dx = n.x - vNodes[j].x, dy = n.y - vNodes[j].y;
                 const d = Math.sqrt(dx * dx + dy * dy);
                 if (d < 78) {
-                  vCtx.beginPath();
-                  vCtx.moveTo(n.x, n.y);
-                  vCtx.lineTo(vNodes[j].x, vNodes[j].y);
-                  vCtx.strokeStyle = `rgba(0, 255, 170, ${(1 - d / 78) * 0.65})`;
-                  vCtx.lineWidth = 0.85;
-                  vCtx.stroke();
+                  vCtx.beginPath(); vCtx.moveTo(n.x, n.y); vCtx.lineTo(vNodes[j].x, vNodes[j].y);
+                  vCtx.strokeStyle = `rgba(0, 255, 170, ${(1 - d / 78) * 0.65})`; vCtx.lineWidth = 0.85; vCtx.stroke();
                 }
               }
-              vCtx.beginPath();
-              vCtx.arc(n.x, n.y, 2.3, 0, Math.PI * 2);
-              vCtx.fillStyle = i % 3 === 0 ? "#F0CE6E" : "#00FFAA";
-              vCtx.fill();
+              vCtx.beginPath(); vCtx.arc(n.x, n.y, 2.3, 0, Math.PI * 2);
+              vCtx.fillStyle = i % 3 === 0 ? "#F0CE6E" : "#00FFAA"; vCtx.fill();
             });
 
-            // Дундуур нь гүйх алтлаг XAUUSD импульс долгион
             vCtx.beginPath();
             for (let x = 0; x <= vCanvas.width; x += 6) {
               const y = 46 + Math.sin(x * 0.025 + wavePhase) * 14 + Math.cos(x * 0.06 - wavePhase * 1.4) * 6;
-              if (x === 0) vCtx.moveTo(x, y);
-              else vCtx.lineTo(x, y);
+              if (x === 0) vCtx.moveTo(x, y); else vCtx.lineTo(x, y);
             }
-            vCtx.strokeStyle = "rgba(240, 206, 110, 0.85)";
-            vCtx.lineWidth = 1.6;
-            vCtx.stroke();
+            vCtx.strokeStyle = "rgba(240, 206, 110, 0.85)"; vCtx.lineWidth = 1.6; vCtx.stroke();
             wavePhase += 0.05;
-
             requestAnimationFrame(animateVisionCore);
-          }
-          animateVisionCore();
+          })();
         }
       }
 
@@ -2412,10 +1502,5 @@ document.querySelectorAll("button, a").forEach(el => {
 })();
 </script>
 
-  
 </body>
 </html>
-
-
-
-
