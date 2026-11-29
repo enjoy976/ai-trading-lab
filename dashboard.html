@@ -2047,7 +2047,7 @@ document.querySelectorAll("button, a").forEach(el => {
       const now = ctx.currentTime;
 
       // Хурдан хакер код унших 5 дижитал дохио (бип-бип-бип-динь)
-      const freqs =;
+      const freqs = new Array(520, 680, 880, 1140, 1480);
       freqs.forEach((f, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
