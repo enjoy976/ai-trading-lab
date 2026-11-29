@@ -2131,6 +2131,21 @@ document.querySelectorAll("button, a").forEach(el => {
 })();
 </script>
 
+<script>
+(function makeMatrixGreen() {
+  // Арын дэвсгэрийн Canvas-ийн алтлаг/шар зураасыг Хакер Ногоон (#00FF66) өнгө рүү шилжүүлнэ
+  const origFillText = CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
+    if (this.canvas && (this.canvas.id.toLowerCase().includes("matrix") || this.canvas.width > window.innerWidth * 0.7)) {
+      this.fillStyle = "#00FF66";
+      this.shadowColor = "#00FF66";
+      this.shadowBlur = 6;
+    }
+    return origFillText.apply(this, arguments);
+  };
+})();
+</script>
+  
   
 </body>
 </html>
