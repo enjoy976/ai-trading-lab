@@ -41,7 +41,7 @@ window.stryxIsWeekend = function () {
       <span class="sep">|</span>
       <span>🟢 Онлайн: <b class="stat-online">—</b></span>
       <span class="sep">|</span>
-      <span>🤖 Дүгнэлт шинжилгээ: <b>295 удаа</b></span>
+      <span>🤖 Дүгнэлт шинжилгээ: <b><span class="stat-analyses">—</span> удаа</b></span>
       <span class="sep">|</span>
       <span>🥇 XAUUSD 🟢 LIVE</span>
       <span class="sep">|</span>
@@ -51,7 +51,7 @@ window.stryxIsWeekend = function () {
       <span class="sep">|</span>
       <span>🟢 Онлайн: <b class="stat-online">—</b></span>
       <span class="sep">|</span>
-      <span>🤖 Дүгнэлт шинжилгээ: <b>295 удаа</b></span>
+      <span>🤖 Дүгнэлт шинжилгээ: <b><span class="stat-analyses">—</span> удаа</b></span>
       <span class="sep">|</span>
       <span>🥇 XAUUSD 🟢 LIVE</span>
     </div>
@@ -618,15 +618,16 @@ setInterval(colorizeMarketBias, 500);
 <!-- ============================================================ -->
 <!-- GOLD & GREEN MATRIX CODE RAIN -->
 <!-- ============================================================ -->
-<canvas id="gold-matrix-bg" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.28;"></canvas>
+<canvas id="gold-matrix-bg" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.2;"></canvas>
 
 <script>
 (function () {
   const canvas = document.getElementById("gold-matrix-bg");
   if (!canvas) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { canvas.style.display = "none"; return; }
   const ctx = canvas.getContext("2d");
   const chars = "0101XAUUSD3677BUYSELL998877665544332211";
-  const fontSize = 14;
+  const fontSize = 16;
   let drops = [];
 
   function resizeCanvas() {
@@ -649,7 +650,7 @@ setInterval(colorizeMarketBias, 500);
       drops[i]++;
     }
   }
-  setInterval(drawMatrix, 55);
+  setInterval(() => { if (!document.hidden) drawMatrix(); }, 85);
 })();
 </script>
 
@@ -1015,9 +1016,10 @@ document.querySelectorAll("button, a").forEach(el => {
 
 .card {
   clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%) !important;
-  animation: hudBorderGlow 4s infinite ease-in-out !important;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.18) !important;
   transform-style: preserve-3d !important; will-change: transform !important;
 }
+.card:hover { animation: hudBorderGlow 2.4s infinite ease-in-out !important; }
 .card .cyber-card-laser {
   position: absolute; left: 0; top: -10%; width: 100%; height: 2px;
   background: linear-gradient(90deg, transparent, #00FFAA, #FFF3B0, #00FFAA, transparent);
@@ -1085,7 +1087,7 @@ document.querySelectorAll("button, a").forEach(el => {
   let lastDotTime = 0;
   document.addEventListener("mousemove", (e) => {
     const now = Date.now();
-    if (now - lastDotTime < 35) return;
+    if (now - lastDotTime < 60) return;
     lastDotTime = now;
     const dot = document.createElement("div");
     dot.className = "cyber-cursor-dot";
@@ -1525,6 +1527,12 @@ document.querySelectorAll("button, a").forEach(el => {
     if (!error && data != null) setAll("stat-users", data);
   } catch (e) {}
 
+  // 1b. AI шинжилгээ хийгдсэн нийт тоо
+  try {
+    const { data, error } = await supabaseClient.rpc("get_analysis_count");
+    if (!error && data != null) setAll("stat-analyses", data);
+  } catch (e) {}
+
   // 2. Онлайн: Supabase Realtime Presence (одоо хуудас нээлттэй байгаа хүмүүс)
   try {
     const { data: { session } } = await supabaseClient.auth.getSession();
@@ -1536,6 +1544,176 @@ document.querySelectorAll("button, a").forEach(el => {
       if (status === "SUBSCRIBED") await ch.track({ t: Date.now() });
     });
   } catch (e) {}
+})();
+</script>
+
+
+<!-- ============================================================ -->
+<!-- KILLZONE МЭДЭГДЭЛ + CARD LIVE COUNT -->
+<!-- ============================================================ -->
+<style>
+#stryxKzBtn {
+  position: fixed; bottom: 64px; left: 22px; z-index: 9999; padding: 9px 15px; border-radius: 10px;
+  background: rgba(11, 14, 20, 0.92); border: 1px solid rgba(212, 175, 55, 0.55); color: #F0CE6E;
+  font-family: "Courier New", monospace; font-size: 12px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.2); transition: all 0.25s ease;
+}
+#stryxKzBtn:hover { background: rgba(212, 175, 55, 0.15); }
+#stryxKzBtn.off { border-color: rgba(148, 163, 184, 0.5); color: #94A3B8; }
+#stryxToast {
+  position: fixed; top: 18px; left: 50%; transform: translate(-50%, -140%); z-index: 100000;
+  max-width: 92vw; padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+  background: linear-gradient(135deg, rgba(16, 20, 29, 0.98), rgba(30, 36, 20, 0.98));
+  border: 1.5px solid #D4AF37; color: #FFF3B0; box-shadow: 0 8px 32px rgba(212, 175, 55, 0.4);
+  transition: transform 0.45s cubic-bezier(.2, .8, .2, 1);
+}
+#stryxToast.show { transform: translate(-50%, 0); }
+.stryx-live-count {
+  position: relative; z-index: 1; margin-top: 8px; font-family: "Courier New", monospace;
+  font-size: 10.5px; font-weight: 700; color: #00FFAA; letter-spacing: 0.4px;
+}
+</style>
+
+<div id="stryxToast"></div>
+
+<script>
+// ---------- 6. Killzone мэдэгдэл ----------
+(function () {
+  const KEY = "stryxKzNotify";
+  const supported = "Notification" in window;
+  const btn = document.createElement("button");
+  btn.id = "stryxKzBtn";
+  document.body.appendChild(btn);
+
+  let enabled = false;
+  try { enabled = localStorage.getItem(KEY) === "1"; } catch (e) {}
+
+  function paint() {
+    btn.textContent = enabled ? "🔔 KILLZONE ЗАРЛАЛ: ON" : "🔕 KILLZONE ЗАРЛАЛ: OFF";
+    btn.classList.toggle("off", !enabled);
+  }
+
+  function toast(msg) {
+    const t = document.getElementById("stryxToast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove("show"), 7000);
+  }
+
+  function beep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = ctx.currentTime;
+      [880, 1175].forEach((f, i) => {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = f;
+        g.gain.setValueAtTime(0.08, now + i * 0.18);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.18 + 0.16);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now + i * 0.18); osc.stop(now + i * 0.18 + 0.16);
+      });
+    } catch (e) {}
+  }
+
+  function notify(title, body) {
+    toast("🔔 " + title + " — " + body);
+    beep();
+    if (supported && Notification.permission === "granted") {
+      try { new Notification(title, { body }); } catch (e) {}
+    }
+  }
+
+  btn.addEventListener("click", async () => {
+    if (enabled) {
+      enabled = false;
+      try { localStorage.setItem(KEY, "0"); } catch (e) {}
+      paint();
+      return;
+    }
+    if (supported && Notification.permission === "default") {
+      try { await Notification.requestPermission(); } catch (e) {}
+    }
+    enabled = true;
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    paint();
+    if (supported && Notification.permission === "denied") {
+      toast("Browser мэдэгдэл хаалттай тул зөвхөн энэ хуудсан дээр харуулна");
+    } else {
+      toast("✅ Killzone зарлал асалаа (хуудас нээлттэй байх үед ажиллана)");
+    }
+  });
+  paint();
+
+  const SESS = [
+    { id: "ldn", name: "London",   h: 8,  range: "16:00–18:00" },
+    { id: "ny",  name: "New York", h: 13, range: "21:00–23:00" }
+  ];
+
+  function check() {
+    if (!enabled || window.stryxIsWeekend()) return;
+    const n = new Date();
+    const m = n.getUTCHours() * 60 + n.getUTCMinutes();
+    const day = n.toISOString().slice(0, 10);
+    SESS.forEach(s => {
+      const st = s.h * 60;
+      let type = null;
+      if (m >= st - 5 && m < st) type = "pre";
+      else if (m >= st && m < st + 3) type = "open";
+      if (!type) return;
+      const k = "stryxKz_" + day + s.id + type;
+      try { if (localStorage.getItem(k)) return; localStorage.setItem(k, "1"); } catch (e) {}
+      if (type === "open") notify(s.name + " KZ нээгдлээ", s.range + " УБ. Sweep + CHoCH батлагдахыг хүлээнэ үү.");
+      else notify(s.name + " KZ 5 минутын дараа", s.range + " УБ цагаар эхэлнэ. Бэлдээрэй.");
+    });
+  }
+  setInterval(check, 20000);
+  check();
+})();
+
+// ---------- 7. Card бүрийн бодит "өнөөдөр N хүн" тоо ----------
+(function () {
+  const cards = Array.from(document.querySelectorAll(".cards a.card"));
+  if (!cards.length || typeof supabaseClient === "undefined") return;
+  const pageOf = a => (a.getAttribute("href") || "").split("?")[0];
+  let hasSession = false;
+
+  supabaseClient.auth.getSession().then(r => { hasSession = !!(r && r.data && r.data.session); }).catch(() => {});
+
+  async function loadCounts() {
+    try {
+      const { data, error } = await supabaseClient.rpc("get_card_counts");
+      if (error || !data) return;
+      const map = {};
+      data.forEach(r => { map[r.page] = Number(r.visitors); });
+      cards.forEach(a => {
+        const n = map[pageOf(a)] || 0;
+        let el = a.querySelector(".stryx-live-count");
+        if (n > 0) {
+          if (!el) { el = document.createElement("div"); el.className = "stryx-live-count"; a.appendChild(el); }
+          el.textContent = "👥 өнөөдөр " + n + " хүн";
+        } else if (el) { el.remove(); }
+      });
+    } catch (e) {}
+  }
+  loadCounts();
+  setInterval(loadCounts, 60000);
+
+  // Нэвтэрсэн хэрэглэгч card дарахад өдөрт нэг л удаа тоологдоно
+  cards.forEach(a => {
+    a.addEventListener("click", async (e) => {
+      if (!hasSession || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const href = a.href;
+      try {
+        await Promise.race([
+          supabaseClient.from("card_visits").upsert({ page: pageOf(a) }, { onConflict: "user_id,page,day", ignoreDuplicates: true }),
+          new Promise(res => setTimeout(res, 600))
+        ]);
+      } catch (err) {}
+      window.location.href = href;
+    });
+  });
 })();
 </script>
 
