@@ -28,16 +28,18 @@ function envCheck() {
 }
 
 async function verifyVip(req) {
-  const token = (req.headers.authorization || "").replace("Bearer ", "");
-  if (!token) return false;
+  const token = (req.headers.authorization || "").replace("Bearer ", "").trim();
+  if (!token) return "Нэвтрэлтийн token олдсонгүй. Сайтаас гараад дахин нэвтэрнэ үү";
   const r = await fetch(process.env.SUPABASE_URL.replace(/\/+$/, "") + "/auth/v1/user", {
     headers: { Authorization: "Bearer " + token, apikey: process.env.SUPABASE_ANON_KEY },
   });
-  if (!r.ok) return false;
+  if (!r.ok) return "Token хүчингүй (Supabase " + r.status + "). Дахин нэвтэрнэ үү";
   const u = await r.json();
   const email = String(u.email || "").toLowerCase().trim();
-  const vip = (process.env.VIP_EMAILS || "").toLowerCase().split(",").map(s => s.trim());
-  return !!email && vip.includes(email);
+  const vip = (process.env.VIP_EMAILS || "").toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
+  if (!email) return "Token-д и-мэйл алга";
+  if (!vip.includes(email)) return "Таны и-мэйл (" + email + ") VIP_EMAILS жагсаалтад алга";
+  return "";
 }
 
 export default async function handler(req, res) {
@@ -46,7 +48,8 @@ export default async function handler(req, res) {
   try {
     const envErr = envCheck();
     if (envErr) return res.status(500).json({ error: envErr });
-    if (!(await verifyVip(req))) return res.status(403).json({ error: "VIP эрхгүй" });
+    const vipErr = await verifyVip(req);
+    if (vipErr) return res.status(403).json({ error: vipErr });
 
     const { imageBase64, mediaType, timeframe, session, asset, livePrice } = req.body || {};
     if (!imageBase64 || !["image/png", "image/jpeg", "image/webp"].includes(mediaType))
