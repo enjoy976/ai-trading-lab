@@ -32,9 +32,9 @@ window.stryxIsWeekend = function () {
     <div class="status-bar__content">
       <span>📊 <b>GOLD SNIPER LIVE</b></span>
       <span class="sep">|</span>
-      <span>👥 Бүртгэлтэй хэрэглэгч: <b>78</b></span>
+      <span>👥 Бүртгэлтэй хэрэглэгч: <b class="stat-users">—</b></span>
       <span class="sep">|</span>
-      <span>🟢 Онлайн: <b>13</b></span>
+      <span>🟢 Онлайн: <b class="stat-online">—</b></span>
       <span class="sep">|</span>
       <span>🤖 Дүгнэлт шинжилгээ: <b>295 удаа</b></span>
       <span class="sep">|</span>
@@ -42,9 +42,9 @@ window.stryxIsWeekend = function () {
       <span class="sep">|</span>
       <span>📊 <b>GOLD SNIPER LIVE</b></span>
       <span class="sep">|</span>
-      <span>👥 Бүртгэлтэй хэрэглэгч: <b>78</b></span>
+      <span>👥 Бүртгэлтэй хэрэглэгч: <b class="stat-users">—</b></span>
       <span class="sep">|</span>
-      <span>🟢 Онлайн: <b>13</b></span>
+      <span>🟢 Онлайн: <b class="stat-online">—</b></span>
       <span class="sep">|</span>
       <span>🤖 Дүгнэлт шинжилгээ: <b>295 удаа</b></span>
       <span class="sep">|</span>
@@ -391,7 +391,7 @@ window.stryxIsWeekend = function () {
     </div>
 
     <p style="font-size:13.5px; color:#D8DEE9; line-height:1.65; margin-bottom:14px;">
-      TradingView эсвэл MT5 графикийн зургаа оруулаад хиймэл оюун ухаанаар <b style="color:var(--gold-bright);">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:#22C55E;">Entry, SL, TP</b> цэгүүдийн шинжилгээг хэдхэн секундэд аваарай.
+      TradingView эсвэл MT5 графикийн зургаа оруулаад хиймэл оюун ухаанаар <b style="color:var(--gold-bright);">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:#22C55E;">Entry, SL, TP</b> цэгүүдийн шинжилгээг хэдхэн секундэд аваарай. AI-ийн шинжилгээ нь санхүүгийн зөвлөгөө биш.
     </p>
 
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; font-family:var(--mono); font-size:11px;">
@@ -1264,7 +1264,7 @@ document.querySelectorAll("button, a").forEach(el => {
         <span style="font-size:20px;">🧠</span>
         <div>
           <div style="color:#F0CE6E; font-weight:900; font-size:15px; letter-spacing:1px;">STRYX QUANTUM ORDERFLOW & NEURAL MATRIX</div>
-          <div style="color:#64748B; font-size:11.5px;">Live XAUUSD үнийн хөдөлгөөнд суурилсан тооцоо (STRYXZONE)</div>
+          <div style="color:#64748B; font-size:11.5px;">Live XAUUSD үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div>
         </div>
       </div>
       <span id="neuralStatusPill" style="background:rgba(0,255,170,0.12); border:1px solid rgba(0,255,170,0.45); color:#00FFAA; padding:4px 12px; border-radius:20px; font-size:11.5px; font-weight:800; font-family:monospace;">● PRICE FEED SYNCED</span>
@@ -1499,6 +1499,32 @@ document.querySelectorAll("button, a").forEach(el => {
       });
     }
   });
+})();
+</script>
+
+
+<!-- Бодит хэрэглэгчийн тоо (Supabase) -->
+<script>
+(async function () {
+  const setAll = (cls, val) => document.querySelectorAll("." + cls).forEach(e => e.textContent = val);
+
+  // 1. Бүртгэлтэй хэрэглэгч: Supabase дахь get_user_count() функцээс
+  try {
+    const { data, error } = await supabaseClient.rpc("get_user_count");
+    if (!error && data != null) setAll("stat-users", data);
+  } catch (e) {}
+
+  // 2. Онлайн: Supabase Realtime Presence (одоо хуудас нээлттэй байгаа хүмүүс)
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    const key = session ? session.user.id : "guest-" + Math.random().toString(36).slice(2);
+    const ch = supabaseClient.channel("stryx-online", { config: { presence: { key } } });
+    ch.on("presence", { event: "sync" }, () => {
+      setAll("stat-online", Object.keys(ch.presenceState()).length);
+    }).subscribe(async (status) => {
+      if (status === "SUBSCRIBED") await ch.track({ t: Date.now() });
+    });
+  } catch (e) {}
 })();
 </script>
 
