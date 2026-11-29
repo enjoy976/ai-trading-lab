@@ -57,28 +57,37 @@ export default async function handler(req, res) {
     if (!ASSETS.includes(asset) || !TFS.includes(timeframe) || !SESSIONS.includes(session))
       return res.status(400).json({ error: "Параметр буруу" });
 
-    const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-    const api = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM }] },
-          contents: [{
-            role: "user",
-            parts: [
-              { inlineData: { mimeType: mediaType, data: imageBase64 } },
-              { text: `Asset: ${asset}. Timeframe: ${timeframe}. Session: ${session}. Reference live price: ${livePrice} (use only to sanity-check the chart's axis).` },
-            ],
-          }],
-          generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
-        }),
-      }
-    );
+    const models = process.env.GEMINI_MODEL
+      ? [process.env.GEMINI_MODEL]
+      : ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"];
+    const body = JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents: [{
+        role: "user",
+        parts: [
+          { inlineData: { mimeType: mediaType, data: imageBase64 } },
+          { text: `Asset: ${asset}. Timeframe: ${timeframe}. Session: ${session}. Reference live price: ${livePrice} (use only to sanity-check the chart's axis).` },
+        ],
+      }],
+      generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
+    });
+
+    let api, lastMsg = "";
+    for (const MODEL of models) {
+      api = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+        { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY }, body }
+      );
+      if (api.status !== 404) break;
+      try { lastMsg = (await api.json()).error?.message || ""; } catch {}
+    }
 
     if (api.status === 429) return res.status(429).json({ error: "Үнэгүй лимит дууссан, 1 минутын дараа дахин оролдоно уу" });
-    if (!api.ok) return res.status(502).json({ error: "AI алдаа: " + api.status });
+    if (!api.ok) {
+      let m = lastMsg;
+      try { m = (await api.json()).error?.message || m; } catch {}
+      return res.status(502).json({ error: "AI алдаа " + api.status + ": " + String(m).slice(0, 200) });
+    }
     const data = await api.json();
     const text = ((data.candidates || [])[0]?.content?.parts || []).map(p => p.text || "").join("");
     let r;
