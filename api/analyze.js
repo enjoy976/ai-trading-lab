@@ -59,7 +59,7 @@ export default async function handler(req, res) {
 
     const models = process.env.GEMINI_MODEL
       ? [process.env.GEMINI_MODEL]
-      : ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"];
+      : ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
     const body = JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM }] },
       contents: [{
@@ -74,14 +74,17 @@ export default async function handler(req, res) {
 
     let api, lastMsg = "";
     for (const MODEL of models) {
-      api = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-        { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY }, body }
-      );
+      try {
+        api = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+          { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY }, body, signal: AbortSignal.timeout(28000) }
+        );
+      } catch (e) { lastMsg = "timeout " + MODEL; api = { status: 404, ok: false, json: async () => ({}) }; continue; }
       if (api.status !== 404) break;
       try { lastMsg = (await api.json()).error?.message || ""; } catch {}
     }
 
+    if (api.status === 404 && /timeout/.test(lastMsg)) return res.status(504).json({ error: "AI хэт удаан хариуллаа, дахин оролдоно уу" });
     if (api.status === 429) return res.status(429).json({ error: "Үнэгүй лимит дууссан, 1 минутын дараа дахин оролдоно уу" });
     if (!api.ok) {
       let m = lastMsg;
