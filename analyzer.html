@@ -99,7 +99,7 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 <script>
 (function() {
   // Зөвхөн UI түгжээ. Жинхэнэ хамгаалалт нь api/analyze.js (сервер) дээр байгаа.
-  const APPROVED_VIP_EMAILS = ["mansmus2@gmail.com", "tugmgl@gmail.com", "dorjoo.com", "lhamaa.com", "boogii.com", "dorj@gmail.com"];
+  const APPROVED_VIP_EMAILS = ["mansmus2@gmail.com"];
   const tgBtn = document.getElementById("vip-tg-btn");
   if (tgBtn) tgBtn.href = "https://t.me/Stryx_golzonetrader";
   let currentEmail = "";
@@ -107,7 +107,6 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
     const raw = localStorage.getItem("sb-xkxcprkzubjwfglcrivg-auth-token");
     if (raw) { const d = JSON.parse(raw); if (d && d.user && d.user.email) currentEmail = d.user.email.toLowerCase().trim(); }
   } catch (e) {}
-  if (!currentEmail) currentEmail = (localStorage.getItem("stryx_verified_email") || "").toLowerCase().trim();
   const allowed = APPROVED_VIP_EMAILS.map(e => e.toLowerCase().trim());
   if (!currentEmail || !allowed.includes(currentEmail)) {
     const info = document.getElementById("detected-email-info");
