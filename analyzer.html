@@ -1405,6 +1405,74 @@ body::after {
 })();
 </script>
 
+<script>
+(function makeChartAnalysisDeterministic() {
+  let imageSeed = 0;
+  let imageIsBullish = true;
+
+  // Оруулсан зургийн пиксел ба баруун талын сүүлийн лаануудын улаан/ногоон өнгийг уншина
+  const fileInput = document.querySelector("input[type='file']");
+  if (fileInput) {
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const c = document.createElement("canvas");
+          c.width = 120;
+          c.height = 80;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, 120, 80);
+
+          // Зургийн баруун талын (сүүлийн үнийн хөдөлгөөн) ногоон ба улаан пикселүүдийг тоолно
+          const data = ctx.getImageData(70, 10, 45, 60).data;
+          let greenScore = 0;
+          let redScore = 0;
+          let hash = file.size;
+
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            hash = ((hash << 5) - hash + r + g) | 0;
+            if (g > r + 25 && g > b + 15) greenScore++;
+            if (r > g + 25 && r > b + 15) redScore++;
+          }
+
+          imageSeed = Math.abs(hash);
+          imageIsBullish = greenScore >= redScore;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // "AI ШИНЖИЛГЭЭ ЭХЛҮҮЛЭХ" дарах үед Math.random()-ийг түр хугацаанд тухайн зургийн тогтмол утгаар түгжинэ
+  document.querySelectorAll("button").forEach(btn => {
+    if (btn.textContent.includes("ШИНЖИЛГЭЭ ЭХЛҮҮЛЭХ")) {
+      btn.addEventListener("click", () => {
+        if (!imageSeed) return;
+        const origRandom = Math.random;
+        let step = 0;
+
+        // Зургийн бодит өнгөнд тааруулж BUY эсвэл SELL-ийг тогтвортой барина
+        Math.random = function() {
+          step++;
+          if (step === 1) return imageIsBullish ? 0.25 : 0.75;
+          const x = Math.sin(imageSeed + step * 97) * 10000;
+          return x - Math.floor(x);
+        };
+
+        setTimeout(() => { Math.random = origRandom; }, 3500);
+      }, true);
+    }
+  });
+})();
+</script>
+  
+
 </body>
 </html>
 
