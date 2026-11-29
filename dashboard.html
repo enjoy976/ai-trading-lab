@@ -11,6 +11,11 @@
 
 <body>
 
+<style>.stryx-booted #stryxBootOverlay{display:none!important}</style>
+<script>
+try { if (sessionStorage.getItem("stryxBooted") === "1") document.documentElement.classList.add("stryx-booted"); } catch (e) {}
+</script>
+
 <!-- Амралтын өдрийн нэг л тодорхойлолт (бүх script энийг ашиглана) -->
 <script>
 window.stryxIsWeekend = function () {
@@ -1054,7 +1059,13 @@ document.querySelectorAll("button, a").forEach(el => {
     "> NEURAL SMC ENGINE & SNIPER RADAR... [100% READY]"
   ];
   let step = 0;
-  const bootTimer = setInterval(() => {
+  let alreadyBooted = false;
+  try {
+    alreadyBooted = sessionStorage.getItem("stryxBooted") === "1";
+    sessionStorage.setItem("stryxBooted", "1");
+  } catch (e) {}
+  if (alreadyBooted && overlay) overlay.remove();
+  const bootTimer = alreadyBooted ? null : setInterval(() => {
     if (step < lines.length) {
       const p = document.createElement("div");
       p.textContent = lines[step];
