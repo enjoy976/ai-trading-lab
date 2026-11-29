@@ -2140,7 +2140,7 @@ document.querySelectorAll("button, a").forEach(el => {
     </div>
   `;
 
-  kzContainer.replaceWith(neuralWrapper);
+    if (kzContainer) kzContainer.replaceWith(neuralWrapper);
 
   // 3D Нейрон сүлжээний хөдөлгөөнт радар зурах
   const canvas = document.getElementById("stryxNeuralCanvas");
