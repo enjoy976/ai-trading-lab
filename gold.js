@@ -1,26 +1,39 @@
 let lastXau = 0;
 
 async function loadGoldPrice() {
+  const priceEl = document.getElementById("gold-price");
+  const statusEl = document.getElementById("gold-status");
+  let closed = false;
   try {
-    const p1 = "https://";
-    const p2 = "api." + "gold-api.com";
-    const p3 = "/price/XAU";
-    const response = await fetch(p1 + p2 + p3);
-    const data = await response.json();
+    closed = typeof window.stryxIsWeekend === "function" ? window.stryxIsWeekend() : false;
+
+    // 1) Өөрийн /api/price (OANDA), 2) унавал gold-api.com
+    let data = null;
+    try {
+      const r = await fetch("/api/price");
+      if (r.ok) data = await r.json();
+    } catch (e) {}
+    if (!data || !Number(data.price)) {
+      const r = await fetch("https://api.gold-api.com/price/XAU");
+      const j = await r.json();
+      data = { price: Number(j.price), source: "gold-api" };
+    }
+
     const price = Number(data.price);
     if (!price || isNaN(price)) return;
-    const priceEl = document.getElementById("gold-price");
-    const statusEl = document.getElementById("gold-status");
+    const src = data.source === "OANDA" ? "OANDA" : "SPOT";
 
     let color = "#FFFFFF";
-    let statusTxt = "🟢 MARKET DATA ONLINE";
+    let statusTxt = "🟢 " + src + " • LIVE";
 
-    if (lastXau > 0 && price > lastXau) {
+    if (closed) {
+      statusTxt = "🔒 ЗАХ ЗЭЭЛ ХААЛТТАЙ • сүүлийн ханш (" + src + ")";
+    } else if (lastXau > 0 && price > lastXau) {
       color = "#22C55E";
-      statusTxt = "🟢 ▲ +$" + (price - lastXau).toFixed(2);
+      statusTxt = "🟢 ▲ +$" + (price - lastXau).toFixed(2) + " • " + src;
     } else if (lastXau > 0 && price < lastXau) {
       color = "#EF4444";
-      statusTxt = "🔴 ▼ -$" + (lastXau - price).toFixed(2);
+      statusTxt = "🔴 ▼ -$" + (lastXau - price).toFixed(2) + " • " + src;
     }
 
     lastXau = price;
@@ -28,17 +41,18 @@ async function loadGoldPrice() {
     if (priceEl) {
       priceEl.style.color = color;
       priceEl.style.transition = "color 0.3s";
-      priceEl.innerHTML = "$" + price.toFixed(2);
+      priceEl.textContent = "$" + price.toFixed(2);
     }
     if (statusEl) {
-      statusEl.style.color = color === "#EF4444" ? "#EF4444" : "#22C55E";
-      statusEl.innerHTML = statusTxt;
+      statusEl.style.color = closed ? "#FBBF24" : (color === "#EF4444" ? "#EF4444" : "#22C55E");
+      statusEl.textContent = statusTxt;
     }
   } catch (error) {
     console.log(error);
-    document.getElementById("gold-status").innerHTML = "🔴 DATA ERROR";
+    if (statusEl) statusEl.textContent = "🔴 DATA ERROR";
   }
+  // Амралтын өдөр хааяа л шалгана
+  setTimeout(loadGoldPrice, closed ? 30000 : 4000);
 }
 
 loadGoldPrice();
-setInterval(loadGoldPrice, 4000);
