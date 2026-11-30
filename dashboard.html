@@ -18,12 +18,90 @@ try { if (sessionStorage.getItem("stryxBooted") === "1") document.documentElemen
 
 <!-- Амралтын өдрийн нэг л тодорхойлолт (бүх script энийг ашиглана) -->
 <script>
-window.stryxIsWeekend = function () {
-  const u = new Date(Date.now() + 8 * 3600000); // УБ цаг (UTC+8)
-  const d = u.getUTCDay(), h = u.getUTCHours();
-  return (d === 6 && h >= 6) || d === 0 || (d === 1 && h < 6);
-};
+window.stryxTime = (function () {
+  const NY = "America/New_York", UB = "Asia/Ulaanbaatar";
+  const WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const MN = { Sun: "Ням", Mon: "Даваа", Tue: "Мягмар", Wed: "Лхагва", Thu: "Пүрэв", Fri: "Баасан", Sat: "Бямба" };
+
+  function parts(ms, tz) {
+    const f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const o = {};
+    f.formatToParts(new Date(ms)).forEach(p => { o[p.type] = p.value; });
+    return o;
+  }
+  function offset(ms, tz) {
+    const o = parts(ms, tz);
+    return Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour, +o.minute, +o.second) - Math.floor(ms / 1000) * 1000;
+  }
+  function zoned(y, m, d, h, min, tz) { // тухайн цагийн бүс дэх орон нутгийн цагийг UTC ms болгоно (DST-тэй)
+    const g = Date.UTC(y, m, d, h, min || 0);
+    let ms = g - offset(g, tz);
+    ms = g - offset(ms, tz);
+    return ms;
+  }
+  const fmtUB = ms => { const o = parts(ms, UB); return o.hour + ":" + o.minute; };
+
+  // Алтны (XAUUSD) долоо хоногийн хаалт: Баасан 17:00 New York -> Ням 18:00 New York
+  // (өвөл УБ цагаар Бямба 06:00 -> Даваа 07:00; зун нэг цагаар эрт. DST-д автоматаар зохицно)
+  function isClosed(ms) {
+    ms = ms == null ? Date.now() : ms;
+    const o = parts(ms, NY), wd = WD[o.weekday], h = +o.hour;
+    return (wd === 5 && h >= 17) || wd === 6 || (wd === 0 && h < 18);
+  }
+
+  function nextOpenText() {
+    let t = Math.ceil(Date.now() / 900000) * 900000;
+    if (!isClosed(Date.now())) return "";
+    for (let i = 0; i < 400; i++) {
+      if (!isClosed(t)) { const o = parts(t, UB); return MN[o.weekday] + " " + o.hour + ":" + o.minute + " УБ цагт нээгдэнэ"; }
+      t += 900000;
+    }
+    return "";
+  }
+
+  // Биржийн цаг: орон нутгийн цагаар (DST-д автоматаар зохицно)
+  const CITY = {
+    syd: { tz: "Australia/Sydney", o: 8, c: 17 },
+    tyo: { tz: "Asia/Tokyo",       o: 9, c: 18 },
+    ldn: { tz: "Europe/London",    o: 8, c: 17 },
+    nyc: { tz: NY,                 o: 8, c: 17 }
+  };
+  function sessionOpen(id, ms) {
+    ms = ms == null ? Date.now() : ms;
+    if (isClosed(ms)) return false;
+    const c = CITY[id], h = +parts(ms, c.tz).hour;
+    return h >= c.o && h < c.c;
+  }
+  function sessionRangeUB(id) {
+    const c = CITY[id], o = parts(Date.now(), c.tz);
+    const st = zoned(+o.year, +o.month - 1, +o.day, c.o, 0, c.tz), en = zoned(+o.year, +o.month - 1, +o.day, c.c, 0, c.tz);
+    return fmtUB(st) + "–" + fmtUB(en);
+  }
+
+  // Killzone: London ба New York хотын орон нутгийн 08:00–10:00
+  const KZS = [{ n: "LONDON", tz: "Europe/London" }, { n: "NEW YORK", tz: NY }];
+  function kzList(nowMs) {
+    const out = [], seen = {};
+    for (let off = -1; off <= 8; off++) {
+      KZS.forEach(s => {
+        const o = parts(nowMs + off * 864e5, s.tz);
+        const st = zoned(+o.year, +o.month - 1, +o.day, 8, 0, s.tz), en = st + 2 * 36e5;
+        if (isClosed(st) || seen[s.n + st]) return;
+        seen[s.n + st] = 1;
+        out.push({ n: s.n, st, en, ub: fmtUB(st) + "–" + fmtUB(en) });
+      });
+    }
+    return out.sort((a, b) => a.st - b.st);
+  }
+  return { isClosed, nextOpenText, sessionOpen, sessionRangeUB, kzList };
+})();
+window.stryxIsWeekend = window.stryxTime.isClosed;
+window.stryxNextOpenText = window.stryxTime.nextOpenText;
+window.stryxSessionOpen = window.stryxTime.sessionOpen;
+window.stryxSessionRangeUB = window.stryxTime.sessionRangeUB;
+window.stryxKzList = window.stryxTime.kzList;
 </script>
+
 
 <!-- ========================= -->
 <!-- TOP STATUS BAR -->
@@ -322,14 +400,15 @@ window.stryxIsWeekend = function () {
     const wk = window.stryxIsWeekend();
 
     const cities = [
-      { id: "syd", tz: "Australia/Sydney", open: utcH >= 22 || utcH < 7 },
-      { id: "tyo", tz: "Asia/Tokyo",       open: utcH >= 0 && utcH < 9 },
-      { id: "ldn", tz: "Europe/London",    open: utcH >= 8 && utcH < 17 },
-      { id: "nyc", tz: "America/New_York", open: utcH >= 13 && utcH < 22 }
+      { id: "syd", tz: "Australia/Sydney", open: window.stryxSessionOpen("syd") },
+      { id: "tyo", tz: "Asia/Tokyo",       open: window.stryxSessionOpen("tyo") },
+      { id: "ldn", tz: "Europe/London",    open: window.stryxSessionOpen("ldn") },
+      { id: "nyc", tz: "America/New_York", open: window.stryxSessionOpen("nyc") }
     ];
 
     cities.forEach(c => {
       const timeStr = now.toLocaleTimeString("en-GB", { timeZone: c.tz, hour12: false });
+      const rng = '<div style="font-size:10px;color:#94A3B8;font-weight:600;margin-top:2px;">' + window.stryxSessionRangeUB(c.id) + " УБ</div>";
       const timeEl = document.getElementById("time-" + c.id);
       const statEl = document.getElementById("stat-" + c.id);
       const boxEl  = document.getElementById("sess-" + c.id);
@@ -337,13 +416,13 @@ window.stryxIsWeekend = function () {
       if (timeEl) timeEl.textContent = timeStr;
       if (statEl && boxEl) {
         if (c.open && !wk) {
-          statEl.innerHTML = '<span style="color:#22C55E;">🟢 OPEN</span>';
+          statEl.innerHTML = '<span style="color:#22C55E;">🟢 OPEN</span>' + rng;
           boxEl.style.borderColor = "rgba(34,197,94,0.45)";
           boxEl.style.background = "rgba(34,197,94,0.06)";
         } else {
           statEl.innerHTML = wk
-            ? '<span style="color:#EF4444;">🔴 CLOSED (WEEKEND)</span>'
-            : '<span style="color:#8A93A6;">⚪ CLOSED</span>';
+            ? '<span style="color:#EF4444;">🔴 CLOSED (WEEKEND)</span>' + rng
+            : '<span style="color:#8A93A6;">⚪ CLOSED</span>' + rng;
           boxEl.style.borderColor = "var(--border)";
           boxEl.style.background = "rgba(255,255,255,0.03)";
         }
@@ -678,9 +757,12 @@ document.querySelectorAll("button, a").forEach(el => {
 
   if (parentRow && !document.querySelector(".stryx-mid-ticker")) {
     const isWeekend = window.stryxIsWeekend();
+    const _kz = window.stryxKzList(Date.now()).filter(k => k.en > Date.now());
+    const _l = _kz.find(k => k.n === "LONDON"), _n = _kz.find(k => k.n === "NEW YORK");
+    const kzTxt = "London " + (_l ? _l.ub : "16:00–18:00") + " • New York " + (_n ? _n.ub : "21:00–23:00");
     const textItems = isWeekend
-      ? "⏸️ WEEKEND MARKET PAUSE: Дэлхийн зах зээл амарч байна (Даваа гараг 06:00 УБ цагт нээгдэнэ)   ✦   📓 АМРАЛТЫН ӨДРИЙН ДААЛГАВАР: Өнгөрсөн долоо хоногийн арилжааны алдаагаа дүгнэж, шинэ 7 хоногийн төлөвлөгөөгөө гаргаарай   ✦   🤖 AI MENTOR & SIMULATOR: Зах зээл хаалттай ч 24/7 бэлтгэл хийх боломжтой   ✦   "
-      : "🎯 SNIPER RULE: Зөвхөн Liquidity Sweep + CHoCH батлагдсан үед арилжаанд орно   ✦   🛡️ RISK MANAGEMENT: Нэг арилжаанд дансны 1%–2%-иас илүү эрсдэл бүү гарга • Stop Loss-гүй арилжаа хэзээ ч бүү нээ   ✦   ⏰ KILLZONE HOURS (ULAT): London 16:00–18:00 • New York 21:00–23:00   ✦   🤖 AI CHART SCANNER: M15 / H1 зургаа оруулж SMC Order Block ба FVG бүсээ шалгаарай   ✦   ";
+      ? "⏸️ WEEKEND MARKET PAUSE: Дэлхийн зах зээл амарч байна (" + (window.stryxNextOpenText() || "удахгүй нээгдэнэ") + ")   ✦   📓 АМРАЛТЫН ӨДРИЙН ДААЛГАВАР: Өнгөрсөн долоо хоногийн арилжааны алдаагаа дүгнэж, шинэ 7 хоногийн төлөвлөгөөгөө гаргаарай   ✦   🤖 AI MENTOR & SIMULATOR: Зах зээл хаалттай ч 24/7 бэлтгэл хийх боломжтой   ✦   "
+      : "🎯 SNIPER RULE: Зөвхөн Liquidity Sweep + CHoCH батлагдсан үед арилжаанд орно   ✦   🛡️ RISK MANAGEMENT: Нэг арилжаанд дансны 1%–2%-иас илүү эрсдэл бүү гарга • Stop Loss-гүй арилжаа хэзээ ч бүү нээ   ✦   ⏰ KILLZONE HOURS (ULAT): " + kzTxt + "   ✦   🤖 AI CHART SCANNER: M15 / H1 зургаа оруулж SMC Order Block ба FVG бүсээ шалгаарай   ✦   ";
 
     const ticker = document.createElement("div");
     ticker.className = "stryx-mid-ticker";
@@ -953,7 +1035,7 @@ document.querySelectorAll("button, a").forEach(el => {
     let msg = eventText;
     if (!msg) {
       msg = isWeekend
-        ? "🚨 RED NEWS RADAR: ⏸️ ЗАХ ЗЭЭЛ АМАРЧ БАЙНА — Дараагийн USD улаан мэдээ Даваа гарагт эхэлнэ   ✦   📅 WEEKEND MODE: Дэлхийн биржүүд Даваа гараг 06:00 УБ цагт нээгдэнэ   ✦   🧠 Улаан мэдээний үеэр зөвхөн Liquidity Sweep + CHoCH батлагдсан үед орно   ✦   "
+        ? "🚨 RED NEWS RADAR: ⏸️ ЗАХ ЗЭЭЛ АМАРЧ БАЙНА — Дараагийн USD улаан мэдээ Даваа гарагт эхэлнэ   ✦   📅 WEEKEND MODE: Дэлхийн биржүүд " + (window.stryxNextOpenText() || "удахгүй нээгдэнэ") + "   ✦   🧠 Улаан мэдээний үеэр зөвхөн Liquidity Sweep + CHoCH батлагдсан үед орно   ✦   "
         : "🚨 RED NEWS RADAR: 🇺🇸 USD — Өнөөдөр онцгой улаан мэдээ олдсонгүй   ✦   🧠 USD суларвал Алт өсөх, USD чангарвал Алт буурах хандлагатай   ✦   🛡️ ЭРСДЭЛИЙН ДҮРЭМ: Нэг арилжаанд дансны 1%–2%-иас илүү эрсдэл бүү гарга   ✦   ";
     }
 
@@ -1336,7 +1418,7 @@ document.querySelectorAll("button, a").forEach(el => {
 
   async function syncNeuralMetrics() {
     try {
-      const res = await fetch("https://api.gold-api.com/price/XAU");
+      const res = await fetch("/api/price");
       const data = await res.json();
       const price = Number(data.price);
       if (!price || isNaN(price)) return;
@@ -1625,26 +1707,20 @@ document.querySelectorAll("button, a").forEach(el => {
   });
   paint();
 
-  const SESS = [
-    { id: "ldn", name: "London",   h: 8,  range: "16:00–18:00" },
-    { id: "ny",  name: "New York", h: 13, range: "21:00–23:00" }
-  ];
-
   function check() {
     if (!enabled || window.stryxIsWeekend()) return;
-    const n = new Date();
-    const m = n.getUTCHours() * 60 + n.getUTCMinutes();
-    const day = n.toISOString().slice(0, 10);
-    SESS.forEach(s => {
-      const st = s.h * 60;
+    const now = Date.now();
+    const day = new Date(now).toISOString().slice(0, 10);
+    window.stryxKzList(now).forEach(k => {
       let type = null;
-      if (m >= st - 5 && m < st) type = "pre";
-      else if (m >= st && m < st + 3) type = "open";
+      if (now >= k.st - 5 * 60000 && now < k.st) type = "pre";
+      else if (now >= k.st && now < k.st + 3 * 60000) type = "open";
       if (!type) return;
-      const k = "stryxKz_" + day + s.id + type;
-      try { if (localStorage.getItem(k)) return; localStorage.setItem(k, "1"); } catch (e) {}
-      if (type === "open") notify(s.name + " KZ нээгдлээ", s.range + " УБ. Sweep + CHoCH батлагдахыг хүлээнэ үү.");
-      else notify(s.name + " KZ 5 минутын дараа", s.range + " УБ цагаар эхэлнэ. Бэлдээрэй.");
+      const key = "stryxKz_" + day + k.n + type;
+      try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (e) {}
+      const name = k.n === "LONDON" ? "London" : "New York";
+      if (type === "open") notify(name + " KZ нээгдлээ", k.ub + " УБ. Sweep + CHoCH батлагдахыг хүлээнэ үү.");
+      else notify(name + " KZ 5 минутын дараа", k.ub + " УБ цагаар эхэлнэ. Бэлдээрэй.");
     });
   }
   setInterval(check, 20000);
@@ -1808,13 +1884,6 @@ document.querySelectorAll("button, a").forEach(el => {
     </div>`;
   title.after(hero);
 
-  // Бага чухал (demo) карт, сессийн цагийг навигацийн картын доош буулгана
-  const cardsEl = document.querySelector(".cards");
-  const mg = document.querySelector(".market-grid");
-  const sessEl = document.getElementById("sess-syd");
-  const sessCard = sessEl ? sessEl.closest(".market-card") : null;
-  if (cardsEl && mg) cardsEl.after(mg);
-  if (mg && sessCard) mg.after(sessCard);
 
   // --- Үнийн tick ---
   const goldEl = document.getElementById("gold-price");
@@ -1844,31 +1913,18 @@ document.querySelectorAll("button, a").forEach(el => {
   // --- Зах зээлийн төлөв ---
   function updMarket() {
     const wk = window.stryxIsWeekend();
-    const h = new Date().getUTCHours();
-    const open = [];
-    if (h >= 22 || h < 7) open.push("SYDNEY");
-    if (h < 9) open.push("TOKYO");
-    if (h >= 8 && h < 17) open.push("LONDON");
-    if (h >= 13 && h < 22) open.push("NEW YORK");
+    const names = { syd: "SYDNEY", tyo: "TOKYO", ldn: "LONDON", nyc: "NEW YORK" };
+    const open = Object.keys(names).filter(id => window.stryxSessionOpen(id)).map(id => names[id]);
     document.getElementById("hero-market").textContent = wk ? "⏸ ХААЛТТАЙ" : (open.length ? "🟢 НЭЭЛТТЭЙ" : "⚪ ТОГТОЛТ");
-    document.getElementById("hero-market-sub").textContent = wk ? "Даваа 06:00 УБ цагт нээгдэнэ" : (open.join(" · ") || "Идэвхтэй бирж алга");
+    document.getElementById("hero-market-sub").textContent = wk ? (window.stryxNextOpenText() || "Удахгүй нээгдэнэ") : (open.join(" · ") || "Идэвхтэй бирж алга");
   }
   updMarket();
   setInterval(updMarket, 30000);
 
-  // --- Дараагийн Killzone ---
-  const KZ = [{ n: "LONDON", h: 8, ub: "16:00–18:00" }, { n: "NEW YORK", h: 13, ub: "21:00–23:00" }];
-  const wkAt = t => { const u = new Date(t + 8 * 3600000), d = u.getUTCDay(), h = u.getUTCHours(); return (d === 6 && h >= 6) || d === 0 || (d === 1 && h < 6); };
+  // --- Дараагийн Killzone (DST-д автоматаар зохицно) ---
   function nextKz(nowMs) {
-    const t0 = Date.UTC(new Date(nowMs).getUTCFullYear(), new Date(nowMs).getUTCMonth(), new Date(nowMs).getUTCDate());
-    for (let off = 0; off <= 8; off++) {
-      for (const s of KZ) {
-        const st = t0 + off * 864e5 + s.h * 36e5, en = st + 2 * 36e5;
-        if (wkAt(st) || en <= nowMs) continue;
-        return { s, st, en, active: st <= nowMs };
-      }
-    }
-    return null;
+    const k = window.stryxKzList(nowMs).find(x => x.en > nowMs);
+    return k ? { s: { n: k.n, ub: k.ub }, st: k.st, en: k.en, active: k.st <= nowMs } : null;
   }
   const pad = n => String(n).padStart(2, "0");
   function fmt(ms) {
