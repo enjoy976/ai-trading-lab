@@ -33,7 +33,7 @@ export default async function handler(req, res) {
   const debug = req.query && req.query.debug ? [] : null;
   let price = null, source = "";
 
-  for (const market of ["forex", "cfd", "global"]) {
+  for (const market of ["cfd", "forex", "global"]) {
     const v = await tvQuote(market, debug);
     if (v) { price = v; source = "OANDA"; break; }
   }
