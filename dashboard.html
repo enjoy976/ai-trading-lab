@@ -1,232 +1,14 @@
 <!DOCTYPE html>
 <html lang="mn">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gold Sniper Dashboard</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#07090D; --bg2:#0B0F15; --panel:#0E131B; --panel2:#121923; --line:#1B2431; --line2:#2A3547;
-  --gold:#D4AF37; --gold2:#F0CE6E; --text:#E6EAF0; --muted:#8B96A8; --dim:#5B6578;
-  --green:#22C55E; --red:#EF4444; --amber:#FBBF24;
-  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace; --sans:'Inter','Segoe UI',system-ui,sans-serif; --r:12px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(212,175,55,.07),transparent 65%),
-  linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
-  background-size:auto,44px 44px,44px 44px}
-a{color:inherit;text-decoration:none}
-b{font-weight:700}
-::selection{background:rgba(212,175,55,.3)}
-::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#2a3547;border-radius:4px}
-
-/* ---------- Top bar ---------- */
-.topbar{position:sticky;top:0;z-index:200;background:rgba(7,9,13,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.topbar__inner{max-width:1440px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
-.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.brand__logo{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line2);background:#0B1017}
-.brand__text{display:flex;flex-direction:column;line-height:1.15}
-.brand__text b{font-size:14px;letter-spacing:1.5px;color:var(--gold2)}
-.brand__text small{font-size:10px;color:var(--dim);letter-spacing:.5px}
-.topbar__stats{display:flex;align-items:center;gap:8px;flex:1;justify-content:center;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
-.chip b{color:var(--text)}
-.chip--clock b{color:var(--gold2);font-size:12px}
-.topbar__right{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.language-switcher{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.language-switcher button{background:transparent;border:0;color:var(--muted);padding:5px 9px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--mono)}
-.language-switcher button:hover,.language-switcher button.active{background:rgba(212,175,55,.14);color:var(--gold2)}
-.user{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;max-width:190px}
-#userEmail{font-size:12px;font-weight:600;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.user small{font-size:10px;color:var(--green);font-weight:600}
-.signup-btn{background:transparent;border:1px solid var(--line2);color:var(--text);padding:7px 14px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.5px;cursor:pointer;font-family:var(--sans);transition:.2s}
-.signup-btn:hover{border-color:var(--gold);color:var(--gold2)}
-
-/* ---------- News ticker ---------- */
-.ticker{border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;height:30px;display:flex;align-items:center}
-@keyframes stryxNewsMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.stryx-clean-news-ticker{width:100%;overflow:hidden;white-space:nowrap}
-.stryx-clean-news-track{display:inline-flex;white-space:nowrap;animation:stryxNewsMarquee 60s linear infinite;font-size:12px;font-weight:600;color:var(--gold2);letter-spacing:.3px}
-.stryx-clean-news-ticker:hover .stryx-clean-news-track{animation-play-state:paused}
-
-/* ---------- Layout ---------- */
-.wrap{max-width:1440px;margin:0 auto;padding:18px 20px 40px;display:flex;flex-direction:column;gap:14px}
-.sec-title{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin:6px 2px -4px;display:flex;align-items:center;gap:10px}
-.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
-
-.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;transition:border-color .2s}
-.tile:hover,.panel:hover{border-color:var(--line2)}
-.tile::before,.panel--accent::before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent)}
-.tile__label,.panel__title{font-family:var(--mono);font-size:11px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.panel__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
-.panel__title{color:var(--gold2)}
-.panel__sub{font-size:11px;color:var(--dim);margin-top:2px;font-family:var(--sans);text-transform:none;letter-spacing:0}
-.pill{font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--amber);background:rgba(251,191,36,.12);white-space:nowrap}
-.pill.ok{color:var(--green);background:rgba(34,197,94,.12)}
-
-/* KPI */
-.kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.1fr;gap:12px}
-.price{font-family:var(--mono);font-size:42px;font-weight:700;color:#fff;line-height:1.1;margin-top:10px;letter-spacing:-.5px}
-.tile__sub{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--muted);min-height:18px;flex-wrap:wrap}
-#hero-delta.up{color:var(--green)}#hero-delta.down{color:var(--red)}
-.kpi-big{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--gold2);margin-top:10px;line-height:1.15}
-.kpi-big.mid{font-size:20px}
-.tile__note{font-size:11px;color:var(--dim);margin-top:6px;font-family:var(--mono)}
-#hero-kz-tile.kz-hot{border-color:rgba(212,175,55,.7);animation:kzHot 1.6s infinite ease-in-out}
-#hero-kz-tile.kz-hot .kpi-big{color:var(--green)}
-@keyframes kzHot{0%,100%{box-shadow:0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 22px rgba(212,175,55,.3)}}
-.biasbox{margin-top:10px;border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.08);border-radius:9px;padding:9px;text-align:center}
-.biasbox__text{font-family:var(--mono);font-size:15px;font-weight:800;color:#94A3B8;letter-spacing:.8px}
-.rows{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--muted)}
-.rows b{color:var(--gold2)}
-.why{margin-top:8px;font-size:11px;color:var(--muted)}
-.why summary{cursor:pointer;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:1px}
-#radar-reasons{margin-top:6px;line-height:1.6}
-.tile__foot{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
-
-/* Cards (nav) */
-.cards{display:grid;gap:12px}
-.cards.featured{grid-template-columns:2fr 1fr 1fr 1fr}
-.cards.tools{grid-template-columns:repeat(6,1fr);gap:10px}
-.card{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;transition:transform .2s,border-color .2s,background .2s;overflow:hidden}
-.card:hover{transform:translateY(-2px);border-color:var(--gold);background:var(--panel2)}
-.card .icon{font-size:24px;line-height:1}
-.card h2{font-size:13.5px;font-weight:700;letter-spacing:.3px;color:var(--text)}
-.card p{font-size:11.5px;color:var(--muted);line-height:1.5}
-.card::after{content:"↗";position:absolute;top:12px;right:14px;font-size:13px;color:var(--dim);transition:.2s}
-.card:hover::after{color:var(--gold2)}
-.cards.featured .card{min-height:150px;border-color:rgba(212,175,55,.35);background:linear-gradient(160deg,rgba(212,175,55,.09),var(--panel) 60%)}
-.cards.featured .card .icon{font-size:30px}
-.cards.featured .card h2{color:var(--gold2);font-size:15px}
-.card--scanner{min-height:150px}
-.card--scanner .scan-meta{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
-.scan-tag{font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--muted)}
-.scan-tag.on{color:var(--green);border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.1)}
-.scan-cta{margin-top:10px;align-self:flex-start;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0B0E14;font-weight:800;font-size:12px;padding:8px 14px;border-radius:8px}
-.cards.tools .card{flex-direction:row;align-items:center;gap:10px;padding:12px 14px;min-height:62px}
-.cards.tools .card .icon{font-size:20px;flex-shrink:0}
-.cards.tools .card::after{display:none}
-.cards.tools .card h2{font-size:12px}
-.cards.tools .card p{font-size:10.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .tcol{display:flex;flex-direction:column;gap:2px;min-width:0}
-.stryx-live-count{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--green);margin-top:auto}
-
-/* Intelligence */
-.intel{display:grid;grid-template-columns:1.75fr 1fr;gap:12px;align-items:start}
-.stack{display:flex;flex-direction:column;gap:12px}
-.chart{padding:0;overflow:hidden}
-.chart .panel__head{padding:14px 16px 0}
-.chart iframe{width:100%;height:520px;border:0;display:block}
-.kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:7px 0;border-bottom:1px solid var(--line)}
-.kv:last-child{border-bottom:0}
-.kv span{color:var(--muted)}
-.kv b{font-family:var(--mono);color:var(--gold2)}
-.bar-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;font-weight:700;margin:8px 0 6px}
-.bar{height:8px;border-radius:6px;background:var(--red);overflow:hidden}
-.bar>div{height:100%;background:linear-gradient(90deg,#16A34A,#22C55E);transition:width 1s ease;width:50%}
-.mini{font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin:6px 0}
-.hr{height:1px;background:var(--line);margin:14px 0}
-.hint{font-size:10px;color:var(--dim);line-height:1.5;margin-top:8px}
-.sess{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;background:var(--bg2);font-family:var(--mono)}
-.sess:last-child{margin-bottom:0}
-.sess.open{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.05)}
-.sess__name{font-size:11px;color:var(--muted);font-weight:600}
-.sess__time{font-size:14px;font-weight:700;color:var(--text);text-align:center}
-.sess__stat{font-size:11px;font-weight:700;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
-.sess__stat small{font-size:9.5px;color:var(--dim);font-weight:600}
-.sess__stat .ok{color:var(--green)}.sess__stat .bad{color:var(--red)}.sess__stat .mut{color:#8A93A6}
-
-.three{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;align-items:stretch}
-.nm__body{display:flex;gap:14px;align-items:center}
-.nm canvas{width:130px;height:auto;flex-shrink:0;border:1px solid var(--line);border-radius:10px;background:#080B10}
-.nm__metrics{flex:1;min-width:0}
-.nm__insight{margin-top:12px;padding:10px 12px;border-radius:9px;background:rgba(212,175,55,.06);border-left:2px solid var(--gold);font-size:12px;color:var(--muted);line-height:1.6}
-.vip-prev{position:relative;border:1px dashed var(--line2);border-radius:10px;padding:12px;margin-top:4px}
-.vip-blur{filter:blur(5px);user-select:none;font-family:var(--mono);font-size:12px;line-height:1.9}
-.vip-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:12px;color:var(--gold2);letter-spacing:.5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:8px;font-weight:700;font-size:12px;border:1px solid var(--line2);color:var(--text);transition:.2s;text-align:center}
-.btn:hover{border-color:var(--gold);color:var(--gold2)}
-.btn--gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0B0E14;border-color:transparent;font-weight:800}
-.btn--gold:hover{color:#0B0E14;filter:brightness(1.08)}
-.plan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
-.plan div{border:1px solid var(--line);background:var(--bg2);border-radius:9px;padding:10px}
-.plan small{display:block;font-size:10px;color:var(--dim);font-family:var(--mono);letter-spacing:.8px}
-.plan b{font-family:var(--mono);font-size:15px}
-.btnrow{display:flex;gap:8px}.btnrow .btn{flex:1}
-
-/* Footer */
-.foot{max-width:1440px;margin:10px auto 0;padding:0 20px 30px;color:var(--dim);font-size:11.5px;line-height:1.7}
-.foot__in{border-top:1px solid var(--line);padding-top:18px}
-.foot__row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:10px}
-.foot a{color:var(--muted)}.foot a:hover{color:var(--gold2)}
-
-/* Floating */
-.admin-fab{position:fixed;right:18px;bottom:18px;z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:.2s}
-.admin-fab:hover{background:var(--panel2);transform:translateY(-2px)}
-.admin-fab i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
-#stryxAudioToggle,#stryxKzBtn{position:fixed;left:18px;z-index:9000;padding:7px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
-#stryxAudioToggle{bottom:18px}
-#stryxKzBtn{bottom:56px;color:var(--gold2);border-color:rgba(212,175,55,.5)}
-#stryxKzBtn.off{color:var(--muted);border-color:var(--line2)}
-#stryxAudioToggle:hover,#stryxKzBtn:hover{border-color:var(--gold)}
-#stryxToast{position:fixed;top:16px;left:50%;transform:translate(-50%,-160%);z-index:100000;max-width:92vw;padding:12px 20px;border-radius:10px;font-weight:700;font-size:13px;background:var(--panel);border:1px solid var(--gold);color:var(--gold2);box-shadow:0 8px 28px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-#stryxToast.show{transform:translate(-50%,0)}
-
-/* Skeleton + tick */
-@keyframes skelShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.stryx-skel{display:inline-block;min-width:3.2em;border-radius:6px;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;background:linear-gradient(90deg,rgba(255,255,255,.05) 25%,rgba(212,175,55,.2) 50%,rgba(255,255,255,.05) 75%);background-size:200% 100%;animation:skelShimmer 1.4s linear infinite}
-#gold-price.stryx-skel,#userEmail.stryx-skel{min-width:140px}
-@keyframes tickUp{0%{color:#22C55E;text-shadow:0 0 18px #22C55E}100%{}}
-@keyframes tickDown{0%{color:#EF4444;text-shadow:0 0 18px #EF4444}100%{}}
-.tick-up{animation:tickUp 1s ease-out}.tick-down{animation:tickDown 1s ease-out}
-
-/* Boot */
-.stryx-booted #stryxBootOverlay{display:none!important}
-#stryxBootOverlay{position:fixed;inset:0;background:#05070a;z-index:99999;display:flex;justify-content:center;align-items:center;font-family:var(--mono);color:#34D399;transition:opacity .45s}
-#stryxBootLog{width:90%;max-width:520px;border:1px solid rgba(52,211,153,.3);border-radius:10px;padding:20px;font-size:13px;line-height:1.8;background:rgba(52,211,153,.03)}
-
-/* Bottom nav */
-#stryxBottomNav{display:none;position:fixed;left:0;right:0;bottom:0;height:60px;z-index:9500;background:rgba(7,9,13,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line2);justify-content:space-around}
-#stryxBottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:10px;font-weight:700}
-#stryxBottomNav a span:first-child{font-size:19px;line-height:1}
-#stryxBottomNav a.active{color:var(--gold2)}
-
-/* ---------- Responsive ---------- */
-@media (max-width:1180px){
-  .kpis{grid-template-columns:1fr 1fr}
-  .cards.featured{grid-template-columns:1fr 1fr}.cards.featured .card--scanner{grid-column:1/-1}
-  .cards.tools{grid-template-columns:repeat(3,1fr)}
-  .intel{grid-template-columns:1fr}
-  .three{grid-template-columns:1fr 1fr}.three>.nm{grid-column:1/-1}
-  .topbar__stats{display:none}
-}
-@media (max-width:700px){
-  body{padding-bottom:70px}
-  #stryxBottomNav{display:flex}
-  .topbar__inner{padding:9px 12px;gap:10px}
-  .brand__text small{display:none}
-  .user{display:none}
-  .wrap{padding:12px 12px 30px}
-  .kpis{gap:10px}.kpis .tile--price{grid-column:1/-1}
-  .price{font-size:34px}
-  .kpi-big{font-size:20px}.kpi-big.mid{font-size:16px}
-  .cards.tools{grid-template-columns:repeat(2,1fr)}
-  .three{grid-template-columns:1fr}
-  .chart iframe{height:380px}
-  .nm__body{flex-direction:column;align-items:stretch}.nm canvas{width:100%}
-  .admin-fab{bottom:74px;right:12px;padding:8px 12px}
-  #stryxAudioToggle{bottom:74px;left:12px}#stryxKzBtn{bottom:110px;left:12px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <style>.stryx-booted #stryxBootOverlay{display:none!important}</style>
@@ -234,6 +16,7 @@ b{font-weight:700}
 try { if (sessionStorage.getItem("stryxBooted") === "1") document.documentElement.classList.add("stryx-booted"); } catch (e) {}
 </script>
 
+<!-- Амралтын өдрийн нэг л тодорхойлолт (бүх script энийг ашиглана) -->
 <script>
 window.stryxTime = (function () {
   const NY = "America/New_York", UB = "Asia/Ulaanbaatar";
@@ -319,341 +102,224 @@ window.stryxSessionRangeUB = window.stryxTime.sessionRangeUB;
 window.stryxKzList = window.stryxTime.kzList;
 </script>
 
-<!-- ========================= TOP BAR ========================= -->
-<header class="topbar">
-  <div class="topbar__inner">
-    <a class="brand" href="dashboard.html">
-      <span class="brand__logo">
-        <svg viewBox="0 0 100 100" width="26" height="26">
-          <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#9A7818"/></linearGradient></defs>
-          <circle cx="50" cy="50" r="40" fill="none" stroke="url(#sg)" stroke-width="5"/>
-          <circle cx="50" cy="50" r="24" fill="none" stroke="url(#sg)" stroke-width="2.5" stroke-dasharray="6,4"/>
-          <path d="M50 4v26M50 70v26M4 50h26M70 50h26" stroke="url(#sg)" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="6" fill="#EF4444"/>
-        </svg>
-      </span>
-      <span class="brand__text"><b>STRYX ZONE</b><small data-i18n="dashboard_subtitle">Smart Market Structure</small></span>
-    </a>
 
-    <div class="topbar__stats">
-      <span class="chip chip--clock">🇲🇳 <b id="ub-live-clock">00:00:00</b></span>
-      <span class="chip">👥 <b class="stat-users">—</b></span>
-      <span class="chip">🟢 <b class="stat-online">—</b></span>
-      <span class="chip">🤖 <b class="stat-analyses">—</b> шинжилгээ</span>
-      <span class="chip" data-i18n="system_active">🟢 СИСТЕМ ИДЭВХТЭЙ</span>
-    </div>
-
-    <div class="topbar__right">
-      <div class="language-switcher">
-        <button type="button" data-language="mn" onclick="setLanguage('mn')">MN</button>
-        <button type="button" data-language="en" onclick="setLanguage('en')">EN</button>
-      </div>
-      <div class="user">
-        <span id="userEmail">Loading...</span>
-        <small data-i18n="active">🟢 Идэвхтэй</small>
-      </div>
-      <button class="signup-btn" onclick="logoutUser()" data-i18n="logout">ГАРАХ</button>
+<!-- ========================= -->
+<!-- TOP STATUS BAR -->
+<!-- ========================= -->
+<div class="status-bar">
+  <div class="status-bar__brand">
+    <span class="dot"></span>
+    STRYX&nbsp;ZONE
+  </div>
+  <div class="status-bar__track">
+    <div class="status-bar__content">
+      <span>📊 <b>GOLD SNIPER LIVE</b></span>
+      <span class="sep">|</span>
+      <span>👥 Бүртгэлтэй хэрэглэгч: <b class="stat-users">—</b></span>
+      <span class="sep">|</span>
+      <span>🟢 Онлайн: <b class="stat-online">—</b></span>
+      <span class="sep">|</span>
+      <span>🤖 Дүгнэлт шинжилгээ: <b><span class="stat-analyses">—</span> удаа</b></span>
+      <span class="sep">|</span>
+      <span>🥇 XAUUSD 🟢 LIVE</span>
+      <span class="sep">|</span>
+      <span>📊 <b>GOLD SNIPER LIVE</b></span>
+      <span class="sep">|</span>
+      <span>👥 Бүртгэлтэй хэрэглэгч: <b class="stat-users">—</b></span>
+      <span class="sep">|</span>
+      <span>🟢 Онлайн: <b class="stat-online">—</b></span>
+      <span class="sep">|</span>
+      <span>🤖 Дүгнэлт шинжилгээ: <b><span class="stat-analyses">—</span> удаа</b></span>
+      <span class="sep">|</span>
+      <span>🥇 XAUUSD 🟢 LIVE</span>
     </div>
   </div>
-</header>
-<div class="ticker" id="newsTickerMount"></div>
+</div>
 
-<main class="wrap">
+<!-- ========================= -->
+<!-- HEADER BAR — Language + Auth -->
+<!-- ========================= -->
+<div class="header-bar">
+  <div class="language-switcher">
+    <button type="button" data-language="mn" onclick="setLanguage('mn')">🇲🇳 MN</button>
+    <button type="button" data-language="en" onclick="setLanguage('en')">🇺🇸 EN</button>
+  </div>
+  <div class="auth-buttons">
+    <button class="signup-btn" onclick="logoutUser()" data-i18n="logout">ГАРАХ</button>
+  </div>
+</div>
 
-  <!-- ========================= KPI ========================= -->
-  <section class="kpis">
-    <article class="tile tile--price">
-      <div class="tile__label"><span data-i18n="xauusd_live_market">🥇 XAUUSD LIVE ЗАХ ЗЭЭЛ</span></div>
+<div class="container">
+
+<!-- ========================= -->
+<!-- TITLE -->
+<!-- ========================= -->
+<div class="terminal-title">
+
+<div style="margin: 0 auto 14px; width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,0.22) 0%, rgba(11,14,20,0) 72%); box-shadow: 0 0 28px rgba(212,175,55,0.35);">
+  <svg viewBox="0 0 100 100" width="76" height="76">
+    <defs>
+      <linearGradient id="sniperGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF0A8"/>
+        <stop offset="50%" stop-color="#D4AF37"/>
+        <stop offset="100%" stop-color="#9A7818"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#sniperGold)" stroke-width="3.5"/>
+    <circle cx="50" cy="50" r="30" fill="none" stroke="url(#sniperGold)" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <line x1="50" y1="2" x2="50" y2="26" stroke="url(#sniperGold)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="50" y1="74" x2="50" y2="98" stroke="url(#sniperGold)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="2" y1="50" x2="26" y2="50" stroke="url(#sniperGold)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="74" y1="50" x2="98" y2="50" stroke="url(#sniperGold)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="5.5" fill="#EF4444" stroke="#FFF0A8" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<h1 style="letter-spacing: 2px;">STRYX ZONE GOLD SNIPER</h1>
+
+<p class="subtitle" data-i18n="dashboard_subtitle">Smart Market Structure</p>
+
+<div class="status" data-i18n="system_active">🟢 СИСТЕМ ИДЭВХТЭЙ</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- USER ACCOUNT & SNIPER PROFILE -->
+<!-- ========================= -->
+<div class="result" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: center; padding: 24px 28px;">
+
+  <div>
+    <div style="font-family: var(--mono); font-size: 12px; color: var(--gold); letter-spacing: 1px; margin-bottom: 8px; font-weight: 700;">
+      👤 ХЭРЭГЛЭГЧИЙН БҮРТГЭЛ
+    </div>
+    <div id="userEmail" style="font-size: 17px; font-weight: 700; color: #FFFFFF; margin-bottom: 12px;">
+      Loading...
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px;">
+      <span style="color: var(--text-muted);">Төлөв:</span>
+      <span data-i18n="active" style="font-weight: 700; color: #22C55E;">🟢 Идэвхтэй</span>
+      <span style="color: var(--border-strong);">|</span>
+      <span style="font-family: var(--mono); font-size: 11px; color: var(--gold-bright); background: rgba(212,175,55,0.1); padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(212,175,55,0.3);">🏆 SNIPER MEMBER</span>
+    </div>
+  </div>
+
+  <div style="border-left: 1px solid rgba(212,175,55,0.22); padding-left: 26px; font-family: var(--mono);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px;">🇲🇳 УЛААНБААТАР ЦАГ</span>
+      <b id="ub-live-clock" style="font-size: 15px; color: var(--gold-bright);">00:00:00</b>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 14px; font-size: 12px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
+      <div>
+        <span style="color: var(--text-muted); font-size: 10px; display: block;">ӨНӨӨДРИЙН ЗОРИЛТ</span>
+        <b style="color: #22C55E;">+1.5% / +3.0%</b>
+      </div>
+      <div style="text-align: right;">
+        <span style="color: var(--text-muted); font-size: 10px; display: block;">MAX ЭРСДЭЛ</span>
+        <b style="color: #EF4444;">1.0% / TRADE</b>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <a href="risk.html" style="flex: 1; text-align: center; text-decoration: none; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.4); color: var(--gold-bright); padding: 8px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;">🧮 ЭРСДЭЛ ТООЦОХ</a>
+      <a href="checklist.html" style="flex: 1; text-align: center; text-decoration: none; background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #0B0E14; padding: 8px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;">📋 CHECKLIST</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  setInterval(() => {
+    const ubEl = document.getElementById("ub-live-clock");
+    if (ubEl) ubEl.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Ulaanbaatar", hour12: false });
+  }, 1000);
+</script>
+
+<!-- ========================= -->
+<!-- TOP MARKET GRID — 3 columns -->
+<!-- ========================= -->
+<div class="market-grid">
+
+<!-- XAUUSD LIVE PRICE -->
+<div class="market-card">
+  <div class="market-card__label" data-i18n="xauusd_live_market">🥇 XAUUSD LIVE ЗАХ ЗЭЭЛ</div>
+  <div class="forex-grid">
+    <div class="forex-card">
+      <div class="pair" data-i18n="gold">GOLD</div>
       <div class="price" id="gold-price">Loading...</div>
-      <div class="tile__sub"><span id="gold-status">Checking...</span><span id="hero-delta">&nbsp;</span></div>
-      <div class="tile__note" data-i18n="live_gold_price">Алтны зах зээлийн бодит үнэ</div>
-    </article>
-
-    <article class="tile">
-      <div class="tile__label">🌍 ЗАХ ЗЭЭЛ</div>
-      <div class="kpi-big mid" id="hero-market">—</div>
-      <div class="tile__note" id="hero-market-sub">&nbsp;</div>
-    </article>
-
-    <article class="tile" id="hero-kz-tile">
-      <div class="tile__label"><span id="hero-kz-label">⏰ ДАРААГИЙН KILLZONE</span></div>
-      <div class="kpi-big" id="hero-kz">--:--:--</div>
-      <div class="tile__note" id="hero-kz-sub">&nbsp;</div>
-    </article>
-
-    <article class="tile" id="radar-tile">
-      <div class="tile__label"><span>🎯 SNIPER RADAR (MT5)</span><span id="radar-pill" class="pill">⏸️ STANDBY</span></div>
-      <div id="radar-bias-box" class="biasbox"><div id="radar-bias-text" class="biasbox__text">⏳ ...</div></div>
-      <div class="rows"><span>Оноо <b id="radar-score">—</b></span><span>Шинэчлэгдсэн <b id="radar-updated">—</b></span></div>
-      <details class="why"><summary>ШАЛТГААН</summary><div id="radar-reasons"></div></details>
-      <div class="tile__foot"><span>Төлөв</span><span id="radar-state">⏸️ ХҮЛЭЭЛТИЙН ГОРИМ</span></div>
-    </article>
-  </section>
-
-  <!-- ========================= FEATURED ========================= -->
-  <div class="sec-title">AI ХЭРЭГСЛҮҮД</div>
-  <section class="cards featured">
-    <a href="analyzer.html" class="card card--scanner">
-      <div class="icon">🤖</div>
-      <h2>STRYX AI CHART SCANNER</h2>
-      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай. Санхүүгийн зөвлөгөө биш.</p>
-      <div class="scan-meta"><span class="scan-tag on">● AI ONLINE</span><span class="scan-tag">⚡ ~10–30 СЕК</span><span class="scan-tag">SMC VISION</span></div>
-      <span class="scan-cta">AI CHART SCANNER НЭЭХ →</span>
-    </a>
-    <a href="mentor.html" class="card">
-      <div class="icon">🧠</div>
-      <h2>AI TRADING MENTOR</h2>
-      <p>SMC зөвлөх, сэтгэл зүй ба амьд XAUUSD багш чат</p>
-    </a>
-    <a href="simulator.html" class="card">
-      <div class="icon">🎮</div>
-      <h2>SNIPER SIMULATOR</h2>
-      <p>$1,000 дансаар амьд лаан дээр BUY/SELL бэлтгэл хийх</p>
-    </a>
-    <a href="heatmap.html" class="card">
-      <div class="icon">🔥</div>
-      <h2>LIQUIDITY HEATMAP</h2>
-      <p>Том банкуудын стоп бөөгнөрөл ба AI Magnet бүс илрүүлэгч</p>
-    </a>
-  </section>
-
-  <!-- ========================= INTELLIGENCE ========================= -->
-  <div class="sec-title">ЗАХ ЗЭЭЛИЙН МЭДЭЭЛЭЛ</div>
-  <section class="intel">
-    <div class="panel chart panel--accent">
-      <div class="panel__head"><div class="panel__title" data-i18n="live_chart">📈 XAUUSD БОДИТ ЦАГИЙН ГРАФИК</div></div>
-      <iframe src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=0&theme=dark&style=1" allowtransparency="true" scrolling="no"></iframe>
+      <div class="market-live" id="gold-status">Checking...</div>
+      <p class="update" data-i18n="live_gold_price">Алтны зах зээлийн бодит үнэ</p>
     </div>
-
-    <div class="stack">
-      <div class="panel">
-        <div class="panel__head">
-          <div class="panel__title">📊 SENTIMENT &amp; MOMENTUM</div>
-          <span id="sm-badge" class="pill ok">● LIVE</span>
-        </div>
-        <div class="mini"><span>👥 RETAIL (MYFXBOOK)</span><span id="sent-updated">—</span></div>
-        <div class="bar-labels"><span style="color:#22C55E">LONG: <span id="sent-long">—</span></span><span style="color:#EF4444">SHORT: <span id="sent-short">—</span></span></div>
-        <div class="bar"><div id="sent-bar"></div></div>
-        <div class="mini"><span id="sent-vol-long">—</span><span id="sent-vol-short"></span></div>
-
-        <div class="hr"></div>
-
-        <div class="mini"><span>⚡ MOMENTUM (OANDA, 15 мин)</span><span id="mom-delta">—</span></div>
-        <div class="bar-labels"><span style="color:#22C55E">BUY: <span id="mom-buy">—</span></span><span style="color:#EF4444">SELL: <span id="mom-sell">—</span></span></div>
-        <div class="bar"><div id="mom-bar"></div></div>
-        <div id="mom-state" style="font-size:12px;font-weight:700;color:#94A3B8;margin-top:10px">⏳ Өгөгдөл цуглуулж байна...</div>
-        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, жинхэнэ order flow биш.</div>
-      </div>
-
-      <div class="panel">
-        <div class="panel__head"><div class="panel__title">🌍 GLOBAL SESSIONS</div></div>
-        <div class="sess" id="sess-syd"><span class="sess__name">🇦🇺 SYDNEY</span><span class="sess__time" id="time-syd">00:00:00</span><span class="sess__stat" id="stat-syd">⚪ CLOSED</span></div>
-        <div class="sess" id="sess-tyo"><span class="sess__name">🇯🇵 TOKYO</span><span class="sess__time" id="time-tyo">00:00:00</span><span class="sess__stat" id="stat-tyo">⚪ CLOSED</span></div>
-        <div class="sess" id="sess-ldn"><span class="sess__name">🇬🇧 LONDON</span><span class="sess__time" id="time-ldn">00:00:00</span><span class="sess__stat" id="stat-ldn">⚪ CLOSED</span></div>
-        <div class="sess" id="sess-nyc"><span class="sess__name">🇺🇸 NEW YORK</span><span class="sess__time" id="time-nyc">00:00:00</span><span class="sess__stat" id="stat-nyc">⚪ CLOSED</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================= ANALYTICS ROW ========================= -->
-  <section class="three">
-    <div id="stryx-neural-mount"></div>
-
-    <div class="panel">
-      <div class="panel__head"><div class="panel__title" data-i18n="vip_title">🔒 VIP SIGNAL</div></div>
-      <div class="mini"><span data-i18n="vip_active_signal">ACTIVE XAUUSD VIP SIGNAL</span></div>
-      <div class="vip-prev">
-        <div class="vip-blur">🥇 XAUUSD <b>BUY</b><br>📌 Entry: 2,3XX.XX<br>🎯 TP: 2,4XX.XX<br>🛑 SL: 2,3XX.XX<br>📊 Confidence: 92%</div>
-        <div class="vip-lock"><span>🔒</span><span data-i18n="vip_locked">VIP ГИШҮҮДЭД НЭЭЛТТЭЙ</span></div>
-      </div>
-      <a href="vip.html" class="btn btn--gold" style="width:100%;margin-top:12px" data-i18n="vip_join">🔒 VIP ГИШҮҮДЭД НЭГДЭХ</a>
-    </div>
-
-    <div class="panel">
-      <div class="panel__head"><div class="panel__title">🎯 ӨДРИЙН ТӨЛӨВЛӨГӨӨ</div></div>
-      <div class="plan">
-        <div><small>ӨНӨӨДРИЙН ЗОРИЛТ</small><b style="color:#22C55E">+1.5% / +3.0%</b></div>
-        <div><small>MAX ЭРСДЭЛ</small><b style="color:#EF4444">1.0% / TRADE</b></div>
-      </div>
-      <div class="btnrow">
-        <a href="risk.html" class="btn">🧮 ЭРСДЭЛ ТООЦОХ</a>
-        <a href="checklist.html" class="btn btn--gold">📋 CHECKLIST</a>
-      </div>
-      <div class="hint">Нэг арилжаанд дансны 1%–2%-иас илүү эрсдэл бүү гарга. Stop Loss-гүй арилжаа бүү нээ.</div>
-    </div>
-  </section>
-
-  <!-- ========================= TOOLS ========================= -->
-  <div class="sec-title">СУРГАЛТ &amp; ХЭРЭГСЭЛ</div>
-  <section class="cards tools">
-    <a href="xauusd.html" class="card"><div class="icon">📊</div><div class="tcol"><h2 data-i18n="forex_pairs">FOREX ХОСЛОЛ</h2><p data-i18n="live_market_movement">ЗАХ ЗЭЭЛИЙН ҮНИЙН БОДИТ ХӨДӨЛГӨӨН</p></div></a>
-    <a href="crypto.html" class="card"><div class="icon">₿</div><div class="tcol"><h2 data-i18n="crypto_scanner">КРИПТО СКАННЕР</h2><p data-i18n="monitor">ХЯНАХ</p></div></a>
-    <a href="telegram.html" class="card"><div class="icon">📱</div><div class="tcol"><h2 data-i18n="telegram_signal">TELEGRAM ДОХИО</h2><p data-i18n="swing_intraday">SWING & INTRADAY ДОХИО</p></div></a>
-    <a href="quiz.html" class="card"><div class="icon">⚡</div><div class="tcol"><h2>CHART PATTERN ТЕСТ</h2><p>SMC, CHoCH, Order Block лаа таах хурдны сорил</p></div></a>
-    <a href="risk.html" class="card"><div class="icon">🧮</div><div class="tcol"><h2 data-i18n="risk_calculator">ЭРСДЭЛИЙН ТООЦООЛУУР</h2><p data-i18n="lot_risk">Lot Size & Эрсдэлийн удирдлага</p></div></a>
-    <a href="forex.html" class="card"><div class="icon">📚</div><div class="tcol"><h2 data-i18n="forex">FOREX</h2><p data-i18n="trading_education">АРИЛЖААНЫ БОЛОВСРОЛ</p></div></a>
-    <a href="news.html" class="card"><div class="icon">📰</div><div class="tcol"><h2 data-i18n="news_market">МЭДЭЭНИЙ ЗАХ ЗЭЭЛ</h2><p data-i18n="economic_news">Эдийн засгийн мэдээ ба зах зээлийн шинжилгээ</p></div></a>
-    <a href="academy.html" class="card"><div class="icon">🎓</div><div class="tcol"><h2 data-i18n="trading_academy">TRADING ACADEMY</h2><p data-i18n="trading_strategy">Арилжааны боловсрол ба стратеги</p></div></a>
-    <a href="psychology.html" class="card"><div class="icon">🧠</div><div class="tcol"><h2>АРИЛЖААНЫ СЭТГЭЛ ЗҮЙ</h2><p>Trading Psychology хичээл</p></div></a>
-    <a href="smc.html" class="card"><div class="icon">📘</div><div class="tcol"><h2>SMC АРГАЧЛАЛ</h2><p>Smart Money Concept хичээл</p></div></a>
-    <a href="orderblock.html" class="card"><div class="icon">📖</div><div class="tcol"><h2>ORDER BLOCK ХИЧЭЭЛ</h2><p>Order Block стратегийн дэлгэрэнгүй тайлбар</p></div></a>
-    <a href="checklist.html" class="card"><div class="icon">📋</div><div class="tcol"><h2 data-i18n="trading_checklist">АРИЛЖААНЫ CHECKLIST</h2><p data-i18n="trading_checklist_desc">ОРОХЫН ӨМНӨХ ШАЛГАЛТ БА АРИЛЖААНЫ ТӨЛӨВЛӨГӨӨ</p></div></a>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="foot__in">
-    <div class="foot__row">
-      <div><b style="color:var(--gold2)">🥇 STRYX ZONE GOLD SNIPER</b><br>Institutional Smart Money Concepts (SMC) &amp; AI XAUUSD Terminal</div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
-        <a href="vip.html">👑 VIP Гишүүнчлэл</a>
-        <a href="https://t.me/Stryx_golzonetrader" target="_blank">📱 Telegram Админ</a>
-        <span style="color:var(--green)">● System Operational 24/7</span>
-      </div>
-    </div>
-    <div><b>⚠️ ЭРСДЭЛИЙН АНХААРУУЛГА:</b> Энэхүү платформ дээрх AI шинжилгээ, Liquidity зураглал болон арилжааны дохионууд нь зөвхөн судалгаа, боловсролын зорилготой бөгөөд санхүүгийн баталгаат зөвлөгөө биш болно. Форекс болон алтны (XAUUSD) арилжаа нь өндөр эрсдэлтэй тул зөвхөн өөрийн эрсдэлийн удирдлагын (1%–2% Rule) дагуу шийдвэр гаргана уу.</div>
-    <div style="margin-top:10px">Copyright © 2026 <b>STRYX ZONE LLC (goldsniper.xyz)</b>. All Rights Reserved.</div>
   </div>
-</footer>
+</div>
 
-<a class="admin-fab" href="https://t.me/Stryx_golzonetrader" target="_blank" data-i18n="contact_admin">📱 Админтай холбогдох</a>
+<!-- XAUUSD SENTIMENT & MOMENTUM (бодит өгөгдөл) -->
+<div class="market-card">
+  <div class="market-card__label" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>📊 XAUUSD SENTIMENT &amp; MOMENTUM</span>
+    <span id="sm-badge" style="font-size:10px; color:#22C55E; background:rgba(34,197,94,0.12); padding:2px 8px; border-radius:6px;">● LIVE</span>
+  </div>
 
-<nav id="stryxBottomNav">
-  <a href="dashboard.html" data-nav="dashboard"><span>🏠</span><span>НҮҮР</span></a>
-  <a href="analyzer.html" data-nav="analyzer"><span>🤖</span><span>SCANNER</span></a>
-  <a href="mentor.html" data-nav="mentor"><span>🧠</span><span>MENTOR</span></a>
-  <a href="simulator.html" data-nav="simulator"><span>🎮</span><span>SIM</span></a>
-  <a href="https://t.me/Stryx_golzonetrader" target="_blank"><span>💬</span><span>АДМИН</span></a>
-</nav>
+  <div style="margin-top: 14px; font-family: var(--mono);">
+    <div style="font-size:11px; color:var(--text-muted); margin-bottom:6px; display:flex; justify-content:space-between;">
+      <span>👥 RETAIL (MYFXBOOK)</span><span id="sent-updated">—</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-bottom:6px;">
+      <span style="color:#22C55E;">LONG: <span id="sent-long">—</span></span>
+      <span style="color:#EF4444;">SHORT: <span id="sent-short">—</span></span>
+    </div>
+    <div style="width:100%; height:10px; background:#EF4444; border-radius:6px; overflow:hidden;">
+      <div id="sent-bar" style="width:50%; height:100%; background:linear-gradient(90deg,#16A34A,#22C55E); transition:width 1s ease;"></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:6px;">
+      <span id="sent-vol-long">—</span><span id="sent-vol-short"></span>
+    </div>
 
-<div id="stryxBootOverlay"><div id="stryxBootLog"></div></div>
+    <div style="height:1px; background:var(--border); margin:14px 0;"></div>
 
-<!-- ========================= SUPABASE + PROJECT JS ========================= -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js"></script>
-<script src="gold.js"></script>
-<script src="language.js"></script>
+    <div style="font-size:11px; color:var(--text-muted); margin-bottom:6px; display:flex; justify-content:space-between;">
+      <span>⚡ MOMENTUM (OANDA, 15 мин)</span><span id="mom-delta">—</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-bottom:6px;">
+      <span style="color:#22C55E;">BUY: <span id="mom-buy">—</span></span>
+      <span style="color:#EF4444;">SELL: <span id="mom-sell">—</span></span>
+    </div>
+    <div style="width:100%; height:10px; background:#EF4444; border-radius:6px; overflow:hidden;">
+      <div id="mom-bar" style="width:50%; height:100%; background:linear-gradient(90deg,#16A34A,#22C55E); transition:width 1s ease;"></div>
+    </div>
+    <div id="mom-state" style="font-size:12px; font-weight:700; color:#94A3B8; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">⏳ Өгөгдөл цуглуулж байна...</div>
+    <div style="font-size:10px; color:var(--text-dim); margin-top:6px; line-height:1.5;">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, order flow.</div>
+  </div>
+</div>
 
+<!-- SNIPER RADAR (MT5 bias — таны Exness MT5-оос) -->
+<div class="market-card" style="border-color: rgba(212,175,55,0.5);">
+  <div class="market-card__label" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>🎯 STRYXZONE SNIPER RADAR</span>
+    <span id="radar-pill" style="font-size:10px; color:#FBBF24; background:rgba(251,191,36,0.12); padding:2px 8px; border-radius:6px;">⏸️ STANDBY</span>
+  </div>
 
-<!-- Цаг: УБ -->
-<script>
-setInterval(() => {
-  const el = document.getElementById("ub-live-clock");
-  if (el) el.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Ulaanbaatar", hour12: false });
-}, 1000);
-</script>
+  <div style="margin-top: 12px; font-family: var(--mono);">
+    <div id="radar-bias-box" style="background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.35); border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 12px;">
+      <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 3px;">MARKET STRUCTURE BIAS (STRYXZONE)</div>
+      <div id="radar-bias-text" style="font-size: 16px; font-weight: 800; color: #94A3B8; letter-spacing: 1px;">⏳ ...</div>
+    </div>
 
-<!-- Biржүүдийн цаг -->
-<script>
-function updateGlobalClocks() {
-  const now = new Date(), wk = window.stryxIsWeekend();
-  [["syd", "Australia/Sydney"], ["tyo", "Asia/Tokyo"], ["ldn", "Europe/London"], ["nyc", "America/New_York"]].forEach(([id, tz]) => {
-    const t = document.getElementById("time-" + id), s = document.getElementById("stat-" + id), box = document.getElementById("sess-" + id);
-    if (!t || !s || !box) return;
-    const open = window.stryxSessionOpen(id), rng = window.stryxSessionRangeUB(id);
-    t.textContent = now.toLocaleTimeString("en-GB", { timeZone: tz, hour12: false });
-    box.classList.toggle("open", open);
-    s.innerHTML = open ? '<span class="ok">🟢 OPEN</span><small>' + rng + ' УБ</small>'
-      : wk ? '<span class="bad">🔴 CLOSED</span><small>WEEKEND</small>'
-      : '<span class="mut">⚪ CLOSED</span><small>' + rng + ' УБ</small>';
-  });
-}
-setInterval(updateGlobalClocks, 1000);
-updateGlobalClocks();
-</script>
-
-<!-- Hero: үнийн tick, зах зээлийн төлөв, Killzone countdown, доод цэс -->
-<script>
-(function () {
-  const p = location.pathname.toLowerCase();
-  const key = p.includes("analyzer") ? "analyzer" : p.includes("mentor") ? "mentor" : p.includes("simulator") ? "simulator" : "dashboard";
-  const a = document.querySelector('#stryxBottomNav a[data-nav="' + key + '"]');
-  if (a) a.classList.add("active");
-
-  const goldEl = document.getElementById("gold-price");
-  const deltaEl = document.getElementById("hero-delta");
-  let last = null;
-  function flash(el, cls) { el.classList.remove("tick-up", "tick-down"); void el.offsetWidth; el.classList.add(cls); }
-  function onPrice() {
-    const v = parseFloat(goldEl.textContent.replace(/[^0-9.\-]/g, ""));
-    if (isNaN(v)) return;
-    if (last !== null && v !== last) {
-      const d = v - last;
-      flash(goldEl, d > 0 ? "tick-up" : "tick-down");
-      deltaEl.textContent = (d > 0 ? "▲ +" : "▼ ") + d.toFixed(2);
-      deltaEl.className = d > 0 ? "up" : "down";
-    }
-    last = v;
-  }
-  if (goldEl) new MutationObserver(onPrice).observe(goldEl, { childList: true, characterData: true, subtree: true });
-
-  function updMarket() {
-    const wk = window.stryxIsWeekend();
-    const names = { syd: "SYDNEY", tyo: "TOKYO", ldn: "LONDON", nyc: "NEW YORK" };
-    const open = Object.keys(names).filter(id => window.stryxSessionOpen(id)).map(id => names[id]);
-    document.getElementById("hero-market").textContent = wk ? "⏸ ХААЛТТАЙ" : (open.length ? "🟢 НЭЭЛТТЭЙ" : "⚪ ТОГТОЛТ");
-    document.getElementById("hero-market-sub").textContent = wk ? (window.stryxNextOpenText() || "Удахгүй нээгдэнэ") : (open.join(" · ") || "Идэвхтэй бирж алга");
-  }
-  updMarket();
-  setInterval(updMarket, 30000);
-
-  function nextKz(nowMs) {
-    const k = window.stryxKzList(nowMs).find(x => x.en > nowMs);
-    return k ? { s: { n: k.n, ub: k.ub }, st: k.st, en: k.en, active: k.st <= nowMs } : null;
-  }
-  const pad = n => String(n).padStart(2, "0");
-  function fmt(ms) {
-    const t = Math.max(0, Math.floor(ms / 1000));
-    const dd = Math.floor(t / 86400), hh = Math.floor((t % 86400) / 3600), mm = Math.floor((t % 3600) / 60), ss = t % 60;
-    return (dd > 0 ? dd + "ө " : "") + pad(hh) + ":" + pad(mm) + ":" + pad(ss);
-  }
-  function updKz() {
-    const now = Date.now(), k = nextKz(now);
-    const tile = document.getElementById("hero-kz-tile");
-    if (!k) return;
-    const label = document.getElementById("hero-kz-label"), big = document.getElementById("hero-kz"), sub = document.getElementById("hero-kz-sub");
-    if (k.active) {
-      label.textContent = "🔥 " + k.s.n + " KILLZONE ИДЭВХТЭЙ";
-      big.textContent = fmt(k.en - now);
-      sub.textContent = "Дуусахад үлдсэн • " + k.s.ub + " УБ";
-      tile.classList.add("kz-hot");
-    } else {
-      label.textContent = "⏰ " + k.s.n + " KILLZONE ХҮРТЭЛ";
-      big.textContent = fmt(k.st - now);
-      sub.textContent = k.s.ub + " УБ цаг";
-      tile.classList.toggle("kz-hot", k.st - now < 5 * 60000);
-    }
-  }
-  updKz();
-  setInterval(updKz, 1000);
-})();
-</script>
-
-<!-- Boot дэлгэц: session-д нэг л удаа -->
-<script>
-(function () {
-  const overlay = document.getElementById("stryxBootOverlay");
-  const logBox = document.getElementById("stryxBootLog");
-  if (!overlay) return;
-  let already = false;
-  try { already = sessionStorage.getItem("stryxBooted") === "1"; sessionStorage.setItem("stryxBooted", "1"); } catch (e) {}
-  if (already) { overlay.remove(); return; }
-  const lines = [
-    "> INITIALIZING STRYX_OS CORE ...",
-    "> CONNECTING XAUUSD PRICE FEED ... [OK]",
-    "> LOADING SMC ENGINE & SNIPER RADAR ... [READY]"
-  ];
-  let step = 0;
-  const timer = setInterval(() => {
-    if (step < lines.length) {
-      const p = document.createElement("div"); p.textContent = lines[step]; logBox.appendChild(p); step++;
-    } else {
-      clearInterval(timer);
-      setTimeout(() => { overlay.style.opacity = "0"; setTimeout(() => overlay.remove(), 450); }, 250);
-    }
-  }, 220);
-})();
-</script>
+    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:7px;">
+      <span style="color:var(--text-muted);">Bias оноо:</span>
+      <b id="radar-score" style="color:var(--gold-bright);">—</b>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:7px;">
+      <span style="color:var(--text-muted);">Шинэчлэгдсэн:</span>
+      <b id="radar-updated" style="color:#94A3B8;">—</b>
+    </div>
+    <div id="radar-reasons" style="font-size:11px; color:var(--text-muted); line-height:1.65; margin: 8px 0;"></div>
+    <div style="display:flex; justify-content:space-between; font-size:12px; padding-top:8px; border-top:1px solid var(--border);">
+      <span style="color:var(--text-muted);">Төлөв:</span>
+      <b id="radar-state" style="color:#94A3B8;">⏸️ ХҮЛЭЭЛТИЙН ГОРИМ</b>
+    </div>
+  </div>
+</div>
 
 <!-- Radar (DEMO) + Sentiment (Myfxbook) + Momentum (OANDA үнэ) -->
 <script>
@@ -695,7 +361,7 @@ updateGlobalClocks();
       return;
     }
     if (!biasRow) {
-      setRadar({ ...AMBER, pill: "⏸️ STANDBY", text: "⏸️ ХҮЛЭЭЛТИЙН ГОРИМ", score: "—", upd: "—", state: "MT5 өгөгдөл хүлээж байна" });
+      setRadar({ ...AMBER, pill: "⏸️ STANDBY", text: "⏸️ ХҮЛЭЭЛТИЙН ГОРИМ", score: "—", upd: "—", state: "REAL DATA өгөгдөл хүлээж байна" });
       return;
     }
     const ts = new Date(biasRow.updated_at).getTime();
@@ -711,7 +377,7 @@ updateGlobalClocks();
       ...c, pill: "● LIVE",
       text: b === "BUY" ? "🟢 BULLISH / BUY" : b === "SELL" ? "🔴 BEARISH / SELL" : "⚪ NEUTRAL / WAIT",
       score: (biasRow.score > 0 ? "+" : "") + biasRow.score + " / 100",
-      upd: hhmm(ts), state: "⚡ MT5 LIVE", reasons: (biasRow.reasons || []).slice(0, 4)
+      upd: hhmm(ts), state: "⚡ STRYXZONE LIVE", reasons: (biasRow.reasons || []).slice(0, 4)
     });
   }
 
@@ -801,6 +467,277 @@ updateGlobalClocks();
   setInterval(updateMomentum, 2000);
 })();
 </script>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- GLOBAL MARKET SESSIONS CLOCK -->
+<!-- ============================================================ -->
+<div class="market-card" style="margin-bottom: 24px;">
+  <div class="market-card__label" style="margin-bottom: 14px;">
+    🌍 GLOBAL MARKET SESSIONS (ДЭЛХИЙН БИРЖҮҮДИЙН АМЬД ЦАГ)
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; font-family: var(--mono);">
+    <div id="sess-syd" style="padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); text-align: center;">
+      <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">🇦🇺 SYDNEY</div>
+      <div id="time-syd" style="font-size: 20px; font-weight: 700; color: var(--text); margin: 6px 0;">00:00:00</div>
+      <div id="stat-syd" style="font-size: 11px; font-weight: 700;">⚪ CLOSED</div>
+    </div>
+    <div id="sess-tyo" style="padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); text-align: center;">
+      <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">🇯🇵 TOKYO</div>
+      <div id="time-tyo" style="font-size: 20px; font-weight: 700; color: var(--text); margin: 6px 0;">00:00:00</div>
+      <div id="stat-tyo" style="font-size: 11px; font-weight: 700;">⚪ CLOSED</div>
+    </div>
+    <div id="sess-ldn" style="padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); text-align: center;">
+      <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">🇬🇧 LONDON</div>
+      <div id="time-ldn" style="font-size: 20px; font-weight: 700; color: var(--text); margin: 6px 0;">00:00:00</div>
+      <div id="stat-ldn" style="font-size: 11px; font-weight: 700;">⚪ CLOSED</div>
+    </div>
+    <div id="sess-nyc" style="padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); text-align: center;">
+      <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">🇺🇸 NEW YORK</div>
+      <div id="time-nyc" style="font-size: 20px; font-weight: 700; color: var(--text); margin: 6px 0;">00:00:00</div>
+      <div id="stat-nyc" style="font-size: 11px; font-weight: 700;">⚪ CLOSED</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function updateGlobalClocks() {
+    const now = new Date();
+    const utcH = now.getUTCHours();
+    const wk = window.stryxIsWeekend();
+
+    const cities = [
+      { id: "syd", tz: "Australia/Sydney", open: window.stryxSessionOpen("syd") },
+      { id: "tyo", tz: "Asia/Tokyo",       open: window.stryxSessionOpen("tyo") },
+      { id: "ldn", tz: "Europe/London",    open: window.stryxSessionOpen("ldn") },
+      { id: "nyc", tz: "America/New_York", open: window.stryxSessionOpen("nyc") }
+    ];
+
+    cities.forEach(c => {
+      const timeStr = now.toLocaleTimeString("en-GB", { timeZone: c.tz, hour12: false });
+      const rng = '<div style="font-size:10px;color:#94A3B8;font-weight:600;margin-top:2px;">' + window.stryxSessionRangeUB(c.id) + " УБ</div>";
+      const timeEl = document.getElementById("time-" + c.id);
+      const statEl = document.getElementById("stat-" + c.id);
+      const boxEl  = document.getElementById("sess-" + c.id);
+
+      if (timeEl) timeEl.textContent = timeStr;
+      if (statEl && boxEl) {
+        if (c.open && !wk) {
+          statEl.innerHTML = '<span style="color:#22C55E;">🟢 OPEN</span>' + rng;
+          boxEl.style.borderColor = "rgba(34,197,94,0.45)";
+          boxEl.style.background = "rgba(34,197,94,0.06)";
+        } else {
+          statEl.innerHTML = wk
+            ? '<span style="color:#EF4444;">🔴 CLOSED (WEEKEND)</span>' + rng
+            : '<span style="color:#8A93A6;">⚪ CLOSED</span>' + rng;
+          boxEl.style.borderColor = "var(--border)";
+          boxEl.style.background = "rgba(255,255,255,0.03)";
+        }
+      }
+    });
+  }
+  setInterval(updateGlobalClocks, 1000);
+  updateGlobalClocks();
+</script>
+
+<div id="stryx-neural-mount"></div>
+
+<!-- ========================= -->
+<!-- VIP SIGNAL & AI SCANNER -->
+<!-- ========================= -->
+<div class="vip-section">
+
+<div class="vip-header">
+  <h2 data-i18n="vip_title">🔒 VIP SIGNAL & VERIFIED TP HISTORY</h2>
+</div>
+
+<div class="vip-grid">
+
+<div class="vip-signal-card">
+  <div class="vip-signal-card__label" data-i18n="vip_active_signal">ACTIVE XAUUSD VIP SIGNAL</div>
+  <div class="vip-signal-preview">
+    <div class="vip-signal-preview__content">
+      <div class="vip-signal-blur">
+        <p class="vip-signal-line">🥇 XAUUSD <b>BUY</b></p>
+        <p class="vip-signal-line">📌 Entry: 2,3XX.XX</p>
+        <p class="vip-signal-line">🎯 TP: 2,4XX.XX</p>
+        <p class="vip-signal-line">🛑 SL: 2,3XX.XX</p>
+        <p class="vip-signal-line">📊 Confidence: 92%</p>
+      </div>
+      <div class="vip-signal-lock">
+        <span class="vip-signal-lock__icon">🔒</span>
+        <span data-i18n="vip_locked">VIP ГИШҮҮДЭД НЭЭЛТТЭЙ</span>
+      </div>
+    </div>
+  </div>
+  <a href="vip.html" class="vip-join-btn" data-i18n="vip_join">🔒 VIP ГИШҮҮДЭД НЭГДЭХ</a>
+</div>
+
+<!-- STRYX AI CHART SCANNER FEATURE CARD -->
+<div class="vip-history-card" style="display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(212,175,55,0.55); background: linear-gradient(145deg, rgba(212,175,55,0.12), rgba(16,20,29,0.95));">
+  <div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div class="vip-history-card__label" style="margin-bottom:0; color:var(--gold-bright);">🤖 STRYX AI CHART SCANNER</div>
+      <span style="font-family:var(--mono); font-size:10px; color:#22C55E; background:rgba(34,197,94,0.14); padding:3px 8px; border-radius:6px; font-weight:700;">● AI ONLINE</span>
+    </div>
+
+    <p style="font-size:13.5px; color:#D8DEE9; line-height:1.65; margin-bottom:14px;">
+      TradingView эсвэл MT5 графикийн зургаа оруулаад хиймэл оюун ухаанаар <b style="color:var(--gold-bright);">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:#22C55E;">Entry, SL, TP</b> цэгүүдийн шинжилгээг хэдхэн секундэд аваарай.
+    </p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; font-family:var(--mono); font-size:11px;">
+      <div style="background:rgba(7,10,15,0.65); padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
+        <span style="color:var(--text-muted); display:block; font-size:10px;">ШИНЖИЛГЭЭНИЙ ХУРД</span>
+        <b style="color:var(--gold-bright);">⚡ ~10–30 СЕКУНД</b>
+      </div>
+      <div style="background:rgba(7,10,15,0.65); padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
+        <span style="color:var(--text-muted); display:block; font-size:10px;">ШИНЖИЛГЭЭНИЙ ТӨРӨЛ</span>
+        <b style="color:#22C55E;">🎯 SMC VISION AI</b>
+      </div>
+    </div>
+  </div>
+
+  <a href="analyzer.html" class="vip-join-btn" style="background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #0B0E14; font-weight: 800; text-align: center; box-shadow: 0 6px 20px rgba(212,175,55,0.3);">
+    🤖 AI CHART SCANNER НЭЭХ →
+  </a>
+</div>
+
+</div>
+</div>
+
+<!-- ========================= -->
+<!-- NAVIGATION CARDS GRID -->
+<!-- ========================= -->
+<div class="cards">
+
+<a href="mentor.html" class="card" style="border-color: rgba(212,175,55,0.65); background: linear-gradient(145deg, rgba(212,175,55,0.12), rgba(16,20,29,0.92));">
+  <div class="icon">🧠</div>
+  <h2 style="color: var(--gold-bright);">AI TRADING MENTOR</h2>
+  <p>SMC зөвлөх, сэтгэл зүй ба амьд XAUUSD багш чат</p>
+</a>
+
+<a href="simulator.html" class="card" style="border-color: rgba(212,175,55,0.65); background: linear-gradient(145deg, rgba(212,175,55,0.12), rgba(16,20,29,0.92));">
+  <div class="icon">🎮</div>
+  <h2 style="color: var(--gold-bright);">SNIPER SIMULATOR</h2>
+  <p>$1,000 дансаар амьд лаан дээр BUY/SELL бэлтгэл хийх</p>
+</a>
+
+<a href="heatmap.html" class="card" style="border-color: rgba(212,175,55,0.65); background: linear-gradient(145deg, rgba(212,175,55,0.12), rgba(16,20,29,0.92));">
+  <div class="icon">🔥</div>
+  <h2 style="color: var(--gold-bright);">LIQUIDITY HEATMAP</h2>
+  <p>Том банкуудын стоп бөөгнөрөл ба AI Magnet бүс илрүүлэгч</p>
+</a>
+
+<a href="xauusd.html" class="card">
+  <div class="icon">📊</div>
+  <h2 data-i18n="forex_pairs">FOREX ХОСЛОЛ</h2>
+  <p data-i18n="live_market_movement">ЗАХ ЗЭЭЛИЙН ҮНИЙН БОДИТ ХӨДӨЛГӨӨН</p>
+</a>
+
+<a href="crypto.html" class="card">
+  <div class="icon">₿</div>
+  <h2 data-i18n="crypto_scanner">КРИПТО СКАННЕР</h2>
+  <p data-i18n="monitor">ХЯНАХ</p>
+</a>
+
+<a href="telegram.html" class="card">
+  <div class="icon">📱</div>
+  <h2 data-i18n="telegram_signal">TELEGRAM ДОХИО</h2>
+  <p data-i18n="swing_intraday">SWING & INTRADAY ДОХИО</p>
+</a>
+
+<a href="quiz.html" class="card">
+  <div class="icon">⚡</div>
+  <h2>CHART PATTERN ТЕСТ</h2>
+  <p>SMC, CHoCH, Order Block лаа таах хурдны сорил</p>
+</a>
+
+<a href="risk.html" class="card">
+  <div class="icon">🧮</div>
+  <h2 data-i18n="risk_calculator">ЭРСДЭЛИЙН ТООЦООЛУУР</h2>
+  <p data-i18n="lot_risk">Lot Size & Эрсдэлийн удирдлага</p>
+</a>
+
+<a href="forex.html" class="card">
+  <div class="icon">📚</div>
+  <h2 data-i18n="forex">FOREX</h2>
+  <p data-i18n="trading_education">АРИЛЖААНЫ БОЛОВСРОЛ</p>
+</a>
+
+<a href="news.html" class="card">
+  <div class="icon">📰</div>
+  <h2 data-i18n="news_market">МЭДЭЭНИЙ ЗАХ ЗЭЭЛ</h2>
+  <p data-i18n="economic_news">Эдийн засгийн мэдээ ба зах зээлийн шинжилгээ</p>
+</a>
+
+<a href="academy.html" class="card">
+  <div class="icon">🎓</div>
+  <h2 data-i18n="trading_academy">TRADING ACADEMY</h2>
+  <p data-i18n="trading_strategy">Арилжааны боловсрол ба стратеги</p>
+</a>
+
+<a href="psychology.html" class="card">
+  <div class="icon">🧠</div>
+  <h2>АРИЛЖААНЫ СЭТГЭЛ ЗҮЙ</h2>
+  <p>Trading Psychology хичээл</p>
+</a>
+
+<a href="smc.html" class="card">
+  <div class="icon">📘</div>
+  <h2>SMC АРГАЧЛАЛ</h2>
+  <p>Smart Money Concept хичээл</p>
+</a>
+
+<a href="orderblock.html" class="card">
+  <div class="icon">📖</div>
+  <h2>ORDER BLOCK ХИЧЭЭЛ</h2>
+  <p>Order Block стратегийн дэлгэрэнгүй тайлбар</p>
+</a>
+
+<a href="checklist.html" class="card">
+  <div class="icon">📋</div>
+  <h2 data-i18n="trading_checklist">АРИЛЖААНЫ CHECKLIST</h2>
+  <p data-i18n="trading_checklist_desc">ОРОХЫН ӨМНӨХ ШАЛГАЛТ БА АРИЛЖААНЫ ТӨЛӨВЛӨГӨӨ</p>
+</a>
+
+</div>
+
+<!-- ========================= -->
+<!-- TRADINGVIEW CHART -->
+<!-- ========================= -->
+<div class="chart-wrapper">
+  <h2 data-i18n="live_chart">📈 XAUUSD БОДИТ ЦАГИЙН ГРАФИК</h2>
+  <div class="chart-frame">
+    <iframe
+      src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=0&theme=dark&style=1"
+      allowtransparency="true"
+      scrolling="no">
+    </iframe>
+  </div>
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- TELEGRAM ADMIN BUTTON -->
+<!-- ========================= -->
+<a href="https://t.me/Stryx_golzonetrader" target="_blank" class="telegram-float" data-i18n="contact_admin">
+  📱 Админтай холбогдох
+</a>
+
+<!-- ========================= -->
+<!-- SUPABASE + PROJECT JS -->
+<!-- ========================= -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
+<script src="gold.js"></script>
+<script src="language.js"></script>
+
+<!-- ========================= -->
+<!-- AUTH CHECK -->
+<!-- ========================= -->
 <script>
 async function checkUser() {
   const { data: { session } } = await supabaseClient.auth.getSession();
@@ -842,36 +779,47 @@ setTimeout(checkUser, 200);
 
 
 </script>
-<!-- Бодит хэрэглэгчийн тоо (Supabase) -->
+
+<!-- ============================================================ -->
+<!-- GOLD & GREEN MATRIX CODE RAIN -->
+<!-- ============================================================ -->
+<canvas id="gold-matrix-bg" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.2;"></canvas>
+
 <script>
-(async function () {
-  const setAll = (cls, val) => document.querySelectorAll("." + cls).forEach(e => e.textContent = val);
+(function () {
+  const canvas = document.getElementById("gold-matrix-bg");
+  if (!canvas) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { canvas.style.display = "none"; return; }
+  if (window.innerWidth < 768) { canvas.style.display = "none"; return; }
+  const ctx = canvas.getContext("2d");
+  const chars = "0101XAUUSD3677BUYSELL998877665544332211";
+  const fontSize = 16;
+  let drops = [];
 
-  // 1. Бүртгэлтэй хэрэглэгч: Supabase дахь get_user_count() функцээс
-  try {
-    const { data, error } = await supabaseClient.rpc("get_user_count");
-    if (!error && data != null) setAll("stat-users", data);
-  } catch (e) {}
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    drops = Array(Math.floor(canvas.width / fontSize)).fill(1);
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
 
-  // 1b. AI шинжилгээ хийгдсэн нийт тоо
-  try {
-    const { data, error } = await supabaseClient.rpc("get_analysis_count");
-    if (!error && data != null) setAll("stat-analyses", data);
-  } catch (e) {}
-
-  // 2. Онлайн: Supabase Realtime Presence (одоо хуудас нээлттэй байгаа хүмүүс)
-  try {
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    const key = session ? session.user.id : "guest-" + Math.random().toString(36).slice(2);
-    const ch = supabaseClient.channel("stryx-online", { config: { presence: { key } } });
-    ch.on("presence", { event: "sync" }, () => {
-      setAll("stat-online", Object.keys(ch.presenceState()).length);
-    }).subscribe(async (status) => {
-      if (status === "SUBSCRIBED") await ch.track({ t: Date.now() });
-    });
-  } catch (e) {}
+  function drawMatrix() {
+    ctx.fillStyle = "rgba(11, 14, 20, 0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = fontSize + "px monospace";
+    for (let i = 0; i < drops.length; i++) {
+      const text = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillStyle = Math.random() > 0.25 ? "#D4AF37" : "#22C55E";
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  setInterval(() => { if (!document.hidden) drawMatrix(); }, 85);
 })();
 </script>
+
 <!-- VIP и-мэйл хадгалах + Logout цэвэрлэгээ -->
 <script>
 setInterval(() => {
@@ -891,6 +839,218 @@ document.querySelectorAll("button, a").forEach(el => {
   }
 });
 </script>
+
+<!-- ============================================================ -->
+<!-- MID TICKER (MN/EN ба ГАРАХ хооронд) -->
+<!-- ============================================================ -->
+<style>
+@keyframes stryxMarqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+.stryx-mid-ticker {
+  flex: 1; max-width: 960px; margin: 0 16px; height: 36px; border-radius: 10px;
+  background: linear-gradient(90deg, rgba(212,175,55,0.08), rgba(16,20,29,0.9), rgba(212,175,55,0.08));
+  border: 1px solid rgba(212,175,55,0.35); overflow: hidden; display: flex; align-items: center;
+  position: relative; box-shadow: inset 0 0 12px rgba(212,175,55,0.08);
+}
+.stryx-mid-ticker-track {
+  display: flex; white-space: nowrap; animation: stryxMarqueeScroll 32s linear infinite;
+  font-size: 12.5px; font-weight: 600; color: #F0CE6E; letter-spacing: 0.3px;
+}
+.stryx-mid-ticker:hover .stryx-mid-ticker-track { animation-play-state: paused; }
+@media (max-width: 768px) { .stryx-mid-ticker { display: none; } }
+</style>
+
+<script>
+(function () {
+  const langBox = document.querySelector(".language-switcher, [data-language]")?.closest("div");
+  const parentRow = langBox ? langBox.parentElement : null;
+
+  if (parentRow && !document.querySelector(".stryx-mid-ticker")) {
+    const isWeekend = window.stryxIsWeekend();
+    const _kz = window.stryxKzList(Date.now()).filter(k => k.en > Date.now());
+    const _l = _kz.find(k => k.n === "LONDON"), _n = _kz.find(k => k.n === "NEW YORK");
+    const kzTxt = "London " + (_l ? _l.ub : "16:00–18:00") + " • New York " + (_n ? _n.ub : "21:00–23:00");
+    const textItems = isWeekend
+      ? "⏸️ WEEKEND MARKET PAUSE: Дэлхийн зах зээл амарч байна (" + (window.stryxNextOpenText() || "удахгүй нээгдэнэ") + ")   ✦   📓 АМРАЛТЫН ӨДРИЙН ДААЛГАВАР: Өнгөрсөн долоо хоногийн арилжааны алдаагаа дүгнэж, шинэ 7 хоногийн төлөвлөгөөгөө гаргаарай   ✦   🤖 AI MENTOR & SIMULATOR: Зах зээл хаалттай ч 24/7 бэлтгэл хийх боломжтой   ✦   "
+      : "🎯 SNIPER RULE: Зөвхөн Liquidity Sweep + CHoCH батлагдсан үед арилжаанд орно   ✦   🛡️ RISK MANAGEMENT: Нэг арилжаанд дансны 1%–2%-иас илүү эрсдэл бүү гарга • Stop Loss-гүй арилжаа хэзээ ч бүү нээ   ✦   ⏰ KILLZONE HOURS (ULAT): " + kzTxt + "   ✦   🤖 AI CHART SCANNER: M15 / H1 зургаа оруулж SMC Order Block ба FVG бүсээ шалгаарай   ✦   ";
+
+    const ticker = document.createElement("div");
+    ticker.className = "stryx-mid-ticker";
+    ticker.innerHTML = `<div class="stryx-mid-ticker-track"><span>${textItems}</span><span>${textItems}</span></div>`;
+    langBox.after(ticker);
+  }
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- VIP TITLE / RETICLE EFFECT -->
+<!-- ============================================================ -->
+<style>
+@keyframes liquidGoldShine { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes sniperRingSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes sniperPulseCore {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(212, 175, 55, 0.55), inset 0 0 12px rgba(239, 68, 68, 0.4); }
+  50% { transform: scale(1.06); box-shadow: 0 0 34px rgba(240, 206, 110, 0.95), inset 0 0 20px rgba(239, 68, 68, 0.8); }
+}
+.stryx-vip-title {
+  background: linear-gradient(90deg, #B8860B 0%, #FFF3B0 25%, #D4AF37 50%, #FFF8DC 75%, #B8860B 100%);
+  background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: liquidGoldShine 4s linear infinite; text-shadow: 0 4px 28px rgba(212, 175, 55, 0.35);
+  letter-spacing: 3px !important; font-weight: 900 !important;
+}
+.stryx-vip-reticle {
+  position: relative; border: 2px solid rgba(240, 206, 110, 0.85) !important;
+  animation: sniperPulseCore 3s ease-in-out infinite;
+}
+.stryx-vip-reticle::before {
+  content: ""; position: absolute; inset: -8px; border-radius: 50%;
+  border: 1.5px dashed rgba(212, 175, 55, 0.65); animation: sniperRingSpin 14s linear infinite; pointer-events: none;
+}
+.stryx-vip-reticle::after {
+  content: ""; position: absolute; inset: -15px; border-radius: 50%;
+  border-top: 2px solid #F0CE6E; border-bottom: 2px solid transparent; border-left: 2px solid transparent; border-right: 2px solid transparent;
+  animation: sniperRingSpin 4s linear infinite reverse; pointer-events: none;
+}
+</style>
+
+<script>
+(function () {
+  document.querySelectorAll("h1").forEach(h1 => {
+    if (h1.textContent.toUpperCase().includes("STRYX ZONE")) {
+      h1.classList.add("stryx-vip-title");
+      const logo = h1.previousElementSibling;
+      if (logo) logo.classList.add("stryx-vip-reticle");
+    }
+  });
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- ADMIN BUTTON -->
+<!-- ============================================================ -->
+<style>
+@keyframes adminBtnShine { 0% { left: -100%; } 50%, 100% { left: 150%; } }
+@keyframes adminOnlinePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); } }
+.stryx-vip-admin-btn {
+  display: inline-flex !important; align-items: center !important; gap: 10px !important;
+  padding: 12px 22px !important; border-radius: 12px !important;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(16, 20, 29, 0.96), rgba(212, 175, 55, 0.18)) !important;
+  border: 1.5px solid #D4AF37 !important; color: #FFF3B0 !important; font-weight: 800 !important;
+  font-size: 13.5px !important; letter-spacing: 0.6px !important; text-decoration: none !important;
+  position: fixed !important; bottom: 22px !important; right: 22px !important; z-index: 9999 !important;
+  overflow: hidden !important; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25) !important;
+  transition: all 0.25s ease !important; cursor: pointer !important;
+}
+.stryx-vip-admin-btn:hover { transform: translateY(-2px) scale(1.02) !important; box-shadow: 0 8px 28px rgba(240, 206, 110, 0.55) !important; border-color: #FFF3B0 !important; }
+.stryx-vip-admin-btn::after {
+  content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 243, 176, 0.35), transparent);
+  transform: skewX(-25deg); animation: adminBtnShine 3.5s infinite; pointer-events: none;
+}
+.stryx-admin-dot { width: 9px; height: 9px; border-radius: 50%; background: #22C55E; display: inline-block; animation: adminOnlinePulse 1.8s infinite; }
+</style>
+
+<script>
+(function () {
+  document.querySelectorAll("a, button").forEach(el => {
+    if (el.textContent && el.textContent.includes("Админтай холбогдох")) {
+      el.classList.add("stryx-vip-admin-btn");
+      el.innerHTML = `<span class="stryx-admin-dot"></span><span>👑 VIP АДМИНТАЙ ХОЛБОГДОХ</span><span style="font-size:11px; color:#D4AF37; opacity:0.9;">➔</span>`;
+      if (el.tagName === "A") {
+        el.href = "https://t.me/Stryx_golzonetrader";
+        el.target = "_blank";
+      }
+    }
+  });
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- CARDS GRID 5x3 + CARD DESIGN -->
+<!-- ============================================================ -->
+<style>
+.cards-grid, .grid, .tools-grid, .dashboard-grid {
+  display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 16px !important;
+  max-width: 1320px !important; margin: 0 auto !important;
+}
+@media (max-width: 1100px) { .cards-grid, .grid, .tools-grid, .dashboard-grid { grid-template-columns: repeat(3, 1fr) !important; } }
+@media (max-width: 680px) { .cards-grid, .grid, .tools-grid, .dashboard-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+
+.card {
+  position: relative !important; border-radius: 16px !important; padding: 20px 18px !important;
+  background: linear-gradient(160deg, rgba(22, 27, 38, 0.94), rgba(11, 14, 20, 0.98)) !important;
+  border: 1px solid rgba(212, 175, 55, 0.25) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  transition: all 0.28s ease !important; display: flex !important; flex-direction: column !important;
+  justify-content: space-between !important; min-height: 150px !important; overflow: hidden !important;
+}
+.card:hover { transform: translateY(-5px) !important; border-color: #F0CE6E !important; box-shadow: 0 14px 32px rgba(212, 175, 55, 0.25) !important; }
+.card::after { content: "↗"; position: absolute; top: 14px; right: 16px; font-size: 14px; color: rgba(212, 175, 55, 0.45); }
+.card:hover::after { color: #FFF3B0; }
+
+.card.stryx-vip-featured {
+  border: 1.5px solid rgba(240, 206, 110, 0.7) !important;
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.15), rgba(16, 20, 29, 0.96)) !important;
+}
+.card.stryx-vip-featured::before {
+  content: "VIP AI"; position: absolute; top: 13px; right: 36px; font-size: 9.5px; font-weight: 800;
+  padding: 2px 7px; border-radius: 6px; background: rgba(212, 175, 55, 0.22);
+  border: 1px solid rgba(240, 206, 110, 0.55); color: #FFF3B0;
+}
+</style>
+
+<script>
+(function () {
+  const cards = document.querySelectorAll(".card");
+  if (!cards.length) return;
+  const parentBox = cards[0].parentElement;
+
+  function applyFiveGrid() {
+    if (!parentBox) return;
+    if (window.innerWidth > 1100) {
+      parentBox.style.setProperty("display", "grid", "important");
+      parentBox.style.setProperty("grid-template-columns", "repeat(5, 1fr)", "important");
+      parentBox.style.setProperty("gap", "16px", "important");
+      parentBox.style.setProperty("max-width", "1340px", "important");
+      parentBox.style.setProperty("margin", "0 auto", "important");
+    } else if (window.innerWidth > 680) {
+      parentBox.style.setProperty("grid-template-columns", "repeat(3, 1fr)", "important");
+    } else {
+      parentBox.style.setProperty("grid-template-columns", "repeat(2, 1fr)", "important");
+    }
+  }
+  applyFiveGrid();
+  window.addEventListener("resize", applyFiveGrid);
+
+  cards.forEach((card, idx) => { if (idx < 5) card.classList.add("stryx-vip-featured"); });
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer style="max-width: 1340px; margin: 48px auto 24px; padding: 28px 24px; border-top: 1px solid rgba(212, 175, 55, 0.35); background: linear-gradient(180deg, rgba(16, 20, 29, 0.85), rgba(11, 14, 20, 0.98)); border-radius: 16px; color: #94A3B8; font-size: 12.5px; line-height: 1.7; position: relative; z-index: 10;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+    <div>
+      <div style="color: #F0CE6E; font-weight: 800; font-size: 15px; letter-spacing: 1px;">🥇 STRYX ZONE GOLD SNIPER</div>
+      <div style="color: #64748B; font-size: 12px; margin-top: 2px;">Institutional Smart Money Concepts (SMC) & AI XAUUSD Terminal</div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 18px; font-weight: 600;">
+      <a href="vip.html" style="color: #F0CE6E; text-decoration: none;">👑 VIP Гишүүнчлэл</a>
+      <a href="https://t.me/Stryx_golzonetrader" target="_blank" style="color: #E8ECF2; text-decoration: none;">📱 Telegram Админ</a>
+      <span style="color: #22C55E;">● System Operational 24/7</span>
+    </div>
+  </div>
+
+  <div style="margin-top: 16px; font-size: 11.5px; color: #64748B;">
+    <strong style="color: #94A3B8;">⚠️ ЭРСДЭЛИЙН АНХААРУУЛГА (RISK DISCLAIMER):</strong> Энэхүү платформ дээрх AI шинжилгээ, Liquidity зураглал болон арилжааны дохионууд нь зөвхөн судалгаа, боловсролын зорилготой бөгөөд санхүүгийн баталгаат зөвлөгөө биш болно. Форекс болон алтны (XAUUSD) арилжаа нь өндөр эрсдэлтэй тул зөвхөн өөрийн эрсдэлийн удирдлагын (1%–2% Rule) дагуу шийдвэр гаргана уу.
+  </div>
+
+  <div style="margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: #94A3B8;">
+    <span>Copyright © 2026 <strong>STRYX ZONE LLC (goldsniper.xyz)</strong>. All Rights Reserved.</span>
+    <span style="color: #D4AF37;">Powered by STRYX AI Engine v2.6</span>
+  </div>
+</footer>
+
+<!-- ============================================================ -->
 <!-- FAVICON -->
 <!-- ============================================================ -->
 <script>
@@ -921,6 +1081,23 @@ document.querySelectorAll("button, a").forEach(el => {
   document.head.appendChild(link);
 })();
 </script>
+
+<!-- ============================================================ -->
+<!-- RED NEWS TICKER -->
+<!-- ============================================================ -->
+<style>
+@keyframes stryxNewsMarquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+.stryx-clean-news-ticker {
+  width: 100%; overflow: hidden; background: transparent; border: none; padding: 6px 0; margin: 4px 0 10px;
+  white-space: nowrap; position: relative; z-index: 20; transform: translateY(-28px);
+}
+.stryx-clean-news-track {
+  display: inline-flex; white-space: nowrap; animation: stryxNewsMarquee 34s linear infinite;
+  font-size: 13px; font-weight: 700; color: #F8FAFC; letter-spacing: 0.4px;
+}
+.stryx-clean-news-ticker:hover .stryx-clean-news-track { animation-play-state: paused; }
+</style>
+
 <script>
 (function () {
   document.querySelectorAll(".stryx-news-banner").forEach(el => el.remove());
@@ -931,8 +1108,8 @@ document.querySelectorAll("button, a").forEach(el => {
   ticker.className = "stryx-clean-news-ticker";
   ticker.innerHTML = `<div class="stryx-clean-news-track" id="stryxNewsStream"><span>⏳ Бодит мэдээний хуваарь уншиж байна...</span></div>`;
 
-  const mountEl = document.getElementById("newsTickerMount");
-  if (mountEl) mountEl.appendChild(ticker);
+  const targetBox = document.querySelector(".hero, .dashboard-header, main, .container");
+  if (targetBox) targetBox.prepend(ticker);
   else document.body.prepend(ticker);
 
   let eventText = "";
@@ -983,6 +1160,170 @@ document.querySelectorAll("button, a").forEach(el => {
   setInterval(renderNewsStream, 5000);
 })();
 </script>
+
+<!-- ============================================================ -->
+<!-- 2070 CYBER HUD & BOOT -->
+<!-- ============================================================ -->
+<style>
+@keyframes cyberScanline { 0% { transform: translateY(-100vh); } 100% { transform: translateY(100vh); } }
+@keyframes hudBorderGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 0 15px rgba(0, 255, 170, 0.05); }
+  50% { box-shadow: 0 0 28px rgba(0, 255, 170, 0.3), inset 0 0 22px rgba(212, 175, 55, 0.12); }
+}
+@keyframes cardLaserSweep { 0% { top: -10%; opacity: 0; } 30% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
+
+.stryx-cyber-scanner {
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 170, 0.45), rgba(240, 206, 110, 0.7), rgba(0, 255, 170, 0.45), transparent);
+  box-shadow: 0 0 18px rgba(0, 255, 170, 0.6); z-index: 9990; pointer-events: none; animation: cyberScanline 7s linear infinite;
+}
+.stryx-hud-corner { position: fixed; width: 34px; height: 34px; border-color: rgba(240, 206, 110, 0.75); border-style: solid; z-index: 9991; pointer-events: none; }
+.hud-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+.hud-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+.hud-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+.hud-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+.card {
+  clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%) !important;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.18) !important;
+  transform-style: preserve-3d !important; will-change: transform !important;
+}
+.card:hover { animation: hudBorderGlow 2.4s infinite ease-in-out !important; }
+.card .cyber-card-laser {
+  position: absolute; left: 0; top: -10%; width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, #00FFAA, #FFF3B0, #00FFAA, transparent);
+  box-shadow: 0 0 14px #00FFAA; pointer-events: none; opacity: 0;
+}
+.card:hover .cyber-card-laser { animation: cardLaserSweep 0.85s ease-out forwards; }
+.card:hover h2, .card:hover h3 { color: #F0CE6E !important; text-shadow: 0 0 12px rgba(240, 206, 110, 0.6) !important; }
+
+#stryxBootOverlay {
+  position: fixed; inset: 0; background: radial-gradient(circle at center, #0d131f 0%, #05070a 100%);
+  z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font-family: "Courier New", monospace; color: #00FFAA; transition: opacity 0.45s ease;
+}
+#stryxBootLog {
+  width: 90%; max-width: 540px; background: rgba(0, 255, 170, 0.04); border: 1px solid rgba(0, 255, 170, 0.35);
+  border-radius: 10px; padding: 20px; font-size: 13px; line-height: 1.75; box-shadow: 0 0 40px rgba(0, 255, 170, 0.18);
+}
+.cyber-cursor-dot {
+  position: fixed; width: 6px; height: 6px; border-radius: 50%; background: #F0CE6E; box-shadow: 0 0 10px #00FFAA;
+  pointer-events: none; z-index: 9998; transition: transform 0.35s ease, opacity 0.35s ease;
+}
+</style>
+
+<div class="stryx-hud-corner hud-tl"></div>
+<div class="stryx-hud-corner hud-tr"></div>
+<div class="stryx-hud-corner hud-bl"></div>
+<div class="stryx-hud-corner hud-br"></div>
+<div id="stryxBootOverlay"><div id="stryxBootLog"></div></div>
+
+<script>
+(function () {
+  // 1. Boot дэлгэц
+  const overlay = document.getElementById("stryxBootOverlay");
+  const logBox = document.getElementById("stryxBootLog");
+  const lines = [
+    "> INITIALIZING STRYX_OS QUANTUM CORE [v2070.9]...",
+    "> BYPASSING INSTITUTIONAL LIQUIDITY FIREWALL... [OK]",
+    "> CONNECTING XAUUSD SATELLITE FEED... [ENCRYPTED]",
+    "> NEURAL SMC ENGINE & SNIPER RADAR... [100% READY]"
+  ];
+  let step = 0;
+  let alreadyBooted = false;
+  try {
+    alreadyBooted = sessionStorage.getItem("stryxBooted") === "1";
+    sessionStorage.setItem("stryxBooted", "1");
+  } catch (e) {}
+  if (alreadyBooted && overlay) overlay.remove();
+  const bootTimer = alreadyBooted ? null : setInterval(() => {
+    if (step < lines.length) {
+      const p = document.createElement("div");
+      p.textContent = lines[step];
+      if (step === 3) p.style.color = "#F0CE6E";
+      logBox.appendChild(p);
+      step++;
+    } else {
+      clearInterval(bootTimer);
+      setTimeout(() => {
+        overlay.style.opacity = "0";
+        setTimeout(() => overlay.remove(), 450);
+      }, 280);
+    }
+  }, 240);
+
+  // 2. Хулганы лазер цэгүүд
+  let lastDotTime = 0;
+  document.addEventListener("mousemove", (e) => {
+    const now = Date.now();
+    if (now - lastDotTime < 60) return;
+    lastDotTime = now;
+    const dot = document.createElement("div");
+    dot.className = "cyber-cursor-dot";
+    dot.style.left = e.clientX + "px";
+    dot.style.top = e.clientY + "px";
+    document.body.appendChild(dot);
+    requestAnimationFrame(() => { dot.style.transform = "scale(0.1)"; dot.style.opacity = "0"; });
+    setTimeout(() => dot.remove(), 360);
+  });
+
+  // 3. Картууд: лазер + код тайлах + 3D хазайлт (дууг доорх audio систем зохицуулна)
+  const cipherChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*@";
+  document.querySelectorAll(".card").forEach(card => {
+    if (!card.querySelector(".cyber-card-laser")) {
+      const laser = document.createElement("div");
+      laser.className = "cyber-card-laser";
+      card.appendChild(laser);
+    }
+    const titleEl = card.querySelector("h2, h3");
+
+    card.addEventListener("mouseenter", () => {
+      if (!titleEl) return;
+      // Хэл солигдсон байж болох тул одоогийн текстийг тухай бүр авна
+      if (!titleEl._scrambling) titleEl.dataset.origText = titleEl.textContent.trim();
+      const original = titleEl.dataset.origText;
+      let iteration = 0;
+      titleEl._scrambling = true;
+      clearInterval(titleEl._scrambleTimer);
+      titleEl._scrambleTimer = setInterval(() => {
+        titleEl.textContent = original.split("").map((char, idx) => {
+          if (char === " ") return " ";
+          if (idx < iteration) return original[idx];
+          return cipherChars[Math.floor(Math.random() * cipherChars.length)];
+        }).join("");
+        if (iteration >= original.length) {
+          clearInterval(titleEl._scrambleTimer);
+          titleEl.textContent = original;
+          titleEl._scrambling = false;
+        }
+        iteration += 0.6;
+      }, 24);
+    });
+
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${(-y * 10).toFixed(1)}deg) rotateY(${(x * 10).toFixed(1)}deg) translateY(-5px)`;
+    });
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  });
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- CYBER AUDIO -->
+<!-- ============================================================ -->
+<style>
+#stryxAudioToggle {
+  position: fixed; bottom: 22px; left: 22px; z-index: 9999; padding: 9px 15px; border-radius: 10px;
+  background: rgba(11, 14, 20, 0.92); border: 1px solid rgba(0, 255, 170, 0.55); color: #00FFAA;
+  font-family: "Courier New", monospace; font-size: 12px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 255, 170, 0.2); transition: all 0.25s ease;
+}
+#stryxAudioToggle:hover { background: rgba(0, 255, 170, 0.15); box-shadow: 0 0 24px rgba(0, 255, 170, 0.45); }
+</style>
+
 <button id="stryxAudioToggle">🔊 CYBER AUDIO: ON</button>
 
 <script>
@@ -1068,25 +1409,81 @@ document.querySelectorAll("button, a").forEach(el => {
   });
 })();
 </script>
+
+<!-- ============================================================ -->
+<!-- NEURAL MATRIX (үнийн хөдөлгөөнд суурилсан demo) -->
+<!-- ============================================================ -->
+<style>
+@keyframes neuralPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 170, 0.15), inset 0 0 20px rgba(212, 175, 55, 0.08); }
+  50% { box-shadow: 0 0 35px rgba(212, 175, 55, 0.3), inset 0 0 28px rgba(0, 255, 170, 0.15); }
+}
+.stryx-neural-box {
+  background: linear-gradient(145deg, rgba(14, 19, 29, 0.96), rgba(8, 11, 17, 0.99));
+  border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 16px; padding: 22px; margin: 18px auto;
+  animation: neuralPulse 4s infinite ease-in-out; position: relative; overflow: hidden;
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+.stryx-neural-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 18px;
+}
+.stryx-neural-body { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center; }
+@media (max-width: 820px) { .stryx-neural-body { grid-template-columns: 1fr; } }
+.stryx-metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 520px) { .stryx-metrics-grid { grid-template-columns: 1fr; } }
+.stryx-metric-tile { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 12px; padding: 12px 14px; }
+.stryx-metric-label { font-size: 11px; color: #94A3B8; letter-spacing: 0.6px; text-transform: uppercase; }
+.stryx-metric-val { font-size: 16px; font-weight: 800; color: #F0CE6E; margin-top: 4px; font-family: "Courier New", monospace; }
+</style>
+
 <script>
 (function () {
   const neuralWrapper = document.createElement("div");
-  neuralWrapper.className = "panel nm";
+  neuralWrapper.className = "stryx-neural-box";
   neuralWrapper.innerHTML = `
-    <div class="panel__head">
-      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div></div>
-      <span id="neuralStatusPill" class="pill ok">● FEED SYNCED</span>
+    <div class="stryx-neural-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:20px;">🧠</span>
+        <div>
+          <div style="color:#F0CE6E; font-weight:900; font-size:15px; letter-spacing:1px;">STRYX QUANTUM ORDERFLOW & NEURAL MATRIX</div>
+          <div style="color:#64748B; font-size:11.5px;">Live XAUUSD үнийн хөдөлгөөнд суурилсан тооцоо (STRYXZONE)</div>
+        </div>
+      </div>
+      <span id="neuralStatusPill" style="background:rgba(0,255,170,0.12); border:1px solid rgba(0,255,170,0.45); color:#00FFAA; padding:4px 12px; border-radius:20px; font-size:11.5px; font-weight:800; font-family:monospace;">● PRICE FEED SYNCED</span>
     </div>
-    <div class="nm__body">
-      <canvas id="stryxNeuralCanvas" width="210" height="150"></canvas>
-      <div class="nm__metrics">
-        <div class="kv"><span>Үнийн урсгал</span><b id="nmFlow" style="color:#94A3B8;">LOADING...</b></div>
-        <div class="kv"><span>Ойролцоо түвшин (±$11.5)</span><b id="nmMagnet">—</b></div>
-        <div class="kv"><span>Хэлбэлзэл</span><b id="nmVol">—</b></div>
-        <div class="kv"><span>Momentum Score</span><b id="nmConf">—</b></div>
+
+    <div class="stryx-neural-body">
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(0,0,0,0.35); border:1px solid rgba(0,255,170,0.2); border-radius:14px; padding:10px;">
+        <canvas id="stryxNeuralCanvas" width="210" height="150"></canvas>
+        <div style="font-family:monospace; font-size:10.5px; color:#00FFAA; margin-top:4px;">XAUUSD QUANTUM CORE v4.8</div>
+      </div>
+
+      <div>
+        <div class="stryx-metrics-grid">
+          <div class="stryx-metric-tile">
+            <div class="stryx-metric-label">🏦 Үнийн урсгал (momentum)</div>
+            <div class="stryx-metric-val" id="nmFlow" style="color:#94A3B8;">LOADING...</div>
+          </div>
+          <div class="stryx-metric-tile">
+            <div class="stryx-metric-label">🧲 Ойролцоо түвшин (±$11.5)</div>
+            <div class="stryx-metric-val" id="nmMagnet">—</div>
+          </div>
+          <div class="stryx-metric-tile">
+            <div class="stryx-metric-label">⚡ Богино хугацааны хэлбэлзэл</div>
+            <div class="stryx-metric-val" id="nmVol" style="color:#00FFAA;">—</div>
+          </div>
+          <div class="stryx-metric-tile">
+            <div class="stryx-metric-label">🎯 Momentum Score</div>
+            <div class="stryx-metric-val" id="nmConf">—</div>
+          </div>
+        </div>
+
+        <div id="nmInsight" style="margin-top:12px; padding:11px 14px; border-radius:10px; background:rgba(212,175,55,0.08); border-left:3px solid #D4AF37; font-size:12.5px; color:#E8ECF2; line-height:1.55;">
+          🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.
+        </div>
       </div>
     </div>
-    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.</div>
   `;
 
   const mount = document.getElementById("stryx-neural-mount");
@@ -1163,7 +1560,7 @@ document.querySelectorAll("button, a").forEach(el => {
       if (insEl) {
         insEl.innerHTML = isBull
           ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum, арилжааны дохио биш.`
-          : `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ доошоо чиглэж байна. Ойролцоох доод түвшин <b>$${target}</b>. Sweep + CHoCH батлагдахыг хүлээнэ үү. Энэ нь арилжааны дохио биш.`;
+          : `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ доошоо чиглэж байна. Ойролцоох доод түвшин <b>$${target}</b>. Sweep + CHoCH батлагдахыг хүлээнэ үү.`;
       }
     } catch (e) {}
   }
@@ -1172,6 +1569,181 @@ document.querySelectorAll("button, a").forEach(el => {
   setInterval(() => { if (!window.stryxIsWeekend()) syncNeuralMetrics(); }, 10000);
 })();
 </script>
+
+<!-- ============================================================ -->
+<!-- AI CHART SCANNER CARD UPGRADE -->
+<!-- ============================================================ -->
+<style>
+@keyframes scannerVerticalBeam { 0% { top: -15%; opacity: 0; } 15% { opacity: 0.95; } 85% { opacity: 0.95; } 100% { top: 110%; opacity: 0; } }
+@keyframes holoIconSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes scannerBoxPulse {
+  0%, 100% { box-shadow: 0 0 22px rgba(0, 255, 170, 0.14), inset 0 0 24px rgba(212, 175, 55, 0.08); border-color: rgba(212, 175, 55, 0.55); }
+  50% { box-shadow: 0 0 38px rgba(0, 255, 170, 0.32), inset 0 0 32px rgba(0, 255, 170, 0.14); border-color: #00FFAA; }
+}
+.stryx-scanner-pro-card {
+  position: relative !important; overflow: hidden !important;
+  background: radial-gradient(circle at top right, rgba(0, 255, 170, 0.12), rgba(14, 19, 29, 0.96) 55%, rgba(8, 11, 17, 0.99)) !important;
+  animation: scannerBoxPulse 3.8s infinite ease-in-out !important;
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%) !important;
+}
+.stryx-scanner-pro-card::before {
+  content: ""; position: absolute; left: 0; top: -15%; width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, #00FFAA, #FFF3B0, #00FFAA, transparent);
+  box-shadow: 0 0 22px 4px rgba(0, 255, 170, 0.7); animation: scannerVerticalBeam 3.2s ease-in-out infinite;
+  pointer-events: none; z-index: 2;
+}
+.stryx-scanner-grid-bg {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(0, 255, 170, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 170, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px; pointer-events: none; z-index: 0;
+}
+.stryx-holo-core-icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px dashed #00FFAA; color: #F0CE6E; font-size: 11px; margin-right: 6px;
+  animation: holoIconSpin 8s linear infinite; box-shadow: 0 0 10px rgba(0, 255, 170, 0.5);
+}
+</style>
+
+<script>
+(function () {
+  document.querySelectorAll("div, section").forEach(box => {
+    const txt = box.textContent || "";
+    if (
+      txt.includes("STRYX AI CHART SCANNER") && txt.includes("AI CHART SCANNER НЭЭХ") &&
+      !txt.includes("VIP SIGNAL") && !txt.includes("STANDBY") && !txt.includes("VIP ГИШҮҮДЭД") &&
+      box.offsetHeight > 220 && box.offsetHeight < 550 && box.offsetWidth > 320 &&
+      !box.classList.contains("stryx-scanner-pro-card")
+    ) {
+      box.classList.add("stryx-scanner-pro-card");
+
+      const gridBg = document.createElement("div");
+      gridBg.className = "stryx-scanner-grid-bg";
+      box.prepend(gridBg);
+
+      const actionBtn = box.querySelector("button, a");
+      if (actionBtn && !box.querySelector("#stryxScannerVisionBox")) {
+        const visionWrap = document.createElement("div");
+        visionWrap.id = "stryxScannerVisionBox";
+        visionWrap.style.cssText = "width:100%; margin:12px 0; padding:10px 12px; border-radius:12px; background:rgba(0,0,0,0.45); border:1px solid rgba(0,255,170,0.28); position:relative; z-index:1; box-sizing:border-box;";
+        visionWrap.innerHTML = `
+          <canvas id="stryxScannerVisionCanvas" style="width:100%; height:92px; display:block;"></canvas>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Courier New',monospace; font-size:10.5px; color:#00FFAA; margin-top:4px; letter-spacing:0.5px;">
+            <span>◈ XAUUSD QUANTUM VISION CORE v4.8</span>
+            <span style="color:#F0CE6E;">SMC / FVG / OB SCAN</span>
+          </div>
+        `;
+        actionBtn.parentElement.insertBefore(visionWrap, actionBtn);
+
+        const vCanvas = document.getElementById("stryxScannerVisionCanvas");
+        if (vCanvas) {
+          vCanvas.width = vCanvas.offsetWidth || 440;
+          vCanvas.height = 92;
+          const vCtx = vCanvas.getContext("2d");
+          const vNodes = Array.from({ length: 24 }, () => ({
+            x: Math.random() * vCanvas.width, y: Math.random() * vCanvas.height,
+            vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.7
+          }));
+          let wavePhase = 0;
+
+          (function animateVisionCore() {
+            vCtx.clearRect(0, 0, vCanvas.width, vCanvas.height);
+            vNodes.forEach((n, i) => {
+              n.x += n.vx; n.y += n.vy;
+              if (n.x < 4 || n.x > vCanvas.width - 4) n.vx *= -1;
+              if (n.y < 4 || n.y > vCanvas.height - 4) n.vy *= -1;
+              for (let j = i + 1; j < vNodes.length; j++) {
+                const dx = n.x - vNodes[j].x, dy = n.y - vNodes[j].y;
+                const d = Math.sqrt(dx * dx + dy * dy);
+                if (d < 78) {
+                  vCtx.beginPath(); vCtx.moveTo(n.x, n.y); vCtx.lineTo(vNodes[j].x, vNodes[j].y);
+                  vCtx.strokeStyle = `rgba(0, 255, 170, ${(1 - d / 78) * 0.65})`; vCtx.lineWidth = 0.85; vCtx.stroke();
+                }
+              }
+              vCtx.beginPath(); vCtx.arc(n.x, n.y, 2.3, 0, Math.PI * 2);
+              vCtx.fillStyle = i % 3 === 0 ? "#F0CE6E" : "#00FFAA"; vCtx.fill();
+            });
+
+            vCtx.beginPath();
+            for (let x = 0; x <= vCanvas.width; x += 6) {
+              const y = 46 + Math.sin(x * 0.025 + wavePhase) * 14 + Math.cos(x * 0.06 - wavePhase * 1.4) * 6;
+              if (x === 0) vCtx.moveTo(x, y); else vCtx.lineTo(x, y);
+            }
+            vCtx.strokeStyle = "rgba(240, 206, 110, 0.85)"; vCtx.lineWidth = 1.6; vCtx.stroke();
+            wavePhase += 0.05;
+            requestAnimationFrame(animateVisionCore);
+          })();
+        }
+      }
+
+      box.querySelectorAll("h2, h3, div, span, button, a").forEach(el => {
+        if (el.children.length === 0 && el.textContent.includes("🤖")) {
+          el.innerHTML = el.innerHTML.replace(/🤖/g, '<span class="stryx-holo-core-icon">◈</span>');
+        }
+      });
+    }
+  });
+})();
+</script>
+
+
+<!-- Бодит хэрэглэгчийн тоо (Supabase) -->
+<script>
+(async function () {
+  const setAll = (cls, val) => document.querySelectorAll("." + cls).forEach(e => e.textContent = val);
+
+  // 1. Бүртгэлтэй хэрэглэгч: Supabase дахь get_user_count() функцээс
+  try {
+    const { data, error } = await supabaseClient.rpc("get_user_count");
+    if (!error && data != null) setAll("stat-users", data);
+  } catch (e) {}
+
+  // 1b. AI шинжилгээ хийгдсэн нийт тоо
+  try {
+    const { data, error } = await supabaseClient.rpc("get_analysis_count");
+    if (!error && data != null) setAll("stat-analyses", data);
+  } catch (e) {}
+
+  // 2. Онлайн: Supabase Realtime Presence (одоо хуудас нээлттэй байгаа хүмүүс)
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    const key = session ? session.user.id : "guest-" + Math.random().toString(36).slice(2);
+    const ch = supabaseClient.channel("stryx-online", { config: { presence: { key } } });
+    ch.on("presence", { event: "sync" }, () => {
+      setAll("stat-online", Object.keys(ch.presenceState()).length);
+    }).subscribe(async (status) => {
+      if (status === "SUBSCRIBED") await ch.track({ t: Date.now() });
+    });
+  } catch (e) {}
+})();
+</script>
+
+
+<!-- ============================================================ -->
+<!-- KILLZONE МЭДЭГДЭЛ + CARD LIVE COUNT -->
+<!-- ============================================================ -->
+<style>
+#stryxKzBtn {
+  position: fixed; bottom: 64px; left: 22px; z-index: 9999; padding: 9px 15px; border-radius: 10px;
+  background: rgba(11, 14, 20, 0.92); border: 1px solid rgba(212, 175, 55, 0.55); color: #F0CE6E;
+  font-family: "Courier New", monospace; font-size: 12px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.2); transition: all 0.25s ease;
+}
+#stryxKzBtn:hover { background: rgba(212, 175, 55, 0.15); }
+#stryxKzBtn.off { border-color: rgba(148, 163, 184, 0.5); color: #94A3B8; }
+#stryxToast {
+  position: fixed; top: 18px; left: 50%; transform: translate(-50%, -140%); z-index: 100000;
+  max-width: 92vw; padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+  background: linear-gradient(135deg, rgba(16, 20, 29, 0.98), rgba(30, 36, 20, 0.98));
+  border: 1.5px solid #D4AF37; color: #FFF3B0; box-shadow: 0 8px 32px rgba(212, 175, 55, 0.4);
+  transition: transform 0.45s cubic-bezier(.2, .8, .2, 1);
+}
+#stryxToast.show { transform: translate(-50%, 0); }
+.stryx-live-count {
+  position: relative; z-index: 1; margin-top: 8px; font-family: "Courier New", monospace;
+  font-size: 10.5px; font-weight: 700; color: #00FFAA; letter-spacing: 0.4px;
+}
+</style>
+
 <div id="stryxToast"></div>
 
 <script>
@@ -1309,7 +1881,187 @@ document.querySelectorAll("button, a").forEach(el => {
   });
 })();
 </script>
+
+
+<!-- ============================================================ -->
+<!-- VISUAL UPGRADE: HERO, TICK, SKELETON, MOBILE NAV -->
+<!-- ============================================================ -->
+<style>
+/* ---- Hero ---- */
+.stryx-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 4px 0 22px; position: relative; z-index: 2; }
+.hero-tile {
+  padding: 20px 22px; border-radius: 16px; position: relative; overflow: hidden;
+  background: linear-gradient(150deg, rgba(212,175,55,0.13), rgba(14,19,29,0.96) 55%, rgba(8,11,17,0.99));
+  border: 1px solid rgba(212,175,55,0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 0 30px rgba(212,175,55,0.06);
+}
+.hero-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #D4AF37, transparent); }
+.hero-label { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 1.5px; color: #94A3B8; margin-bottom: 10px; }
+.hero-big { font-family: "Courier New", monospace; font-size: 38px; font-weight: 800; color: #FFF3B0; line-height: 1.1; text-shadow: 0 0 22px rgba(212,175,55,0.35); }
+.hero-big.hero-mid { font-size: 26px; }
+.hero-sub { font-family: "Courier New", monospace; font-size: 12px; color: #94A3B8; margin-top: 8px; min-height: 16px; }
+.hero-sub.up { color: #22C55E; } .hero-sub.down { color: #EF4444; }
+#hero-kz-tile.kz-hot { border-color: #F0CE6E; animation: kzHot 1.4s infinite ease-in-out; }
+#hero-kz-tile.kz-hot .hero-big { color: #22C55E; text-shadow: 0 0 22px rgba(34,197,94,0.5); }
+@keyframes kzHot { 0%,100% { box-shadow: 0 0 14px rgba(212,175,55,0.3); } 50% { box-shadow: 0 0 36px rgba(240,206,110,0.75); } }
+
+/* ---- Үнийн tick flash ---- */
+@keyframes tickUp   { 0% { color: #22C55E; text-shadow: 0 0 22px #22C55E; } 100% { } }
+@keyframes tickDown { 0% { color: #EF4444; text-shadow: 0 0 22px #EF4444; } 100% { } }
+.tick-up   { animation: tickUp 1s ease-out; }
+.tick-down { animation: tickDown 1s ease-out; }
+
+/* ---- Skeleton loading ---- */
+@keyframes skelShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.stryx-skel {
+  display: inline-block; min-width: 3.4em; border-radius: 6px;
+  color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(212,175,55,0.22) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%; animation: skelShimmer 1.4s linear infinite;
+}
+#gold-price.stryx-skel, #hero-price.stryx-skel, #userEmail.stryx-skel { min-width: 150px; }
+
+/* ---- Доод цэс (мобайл) ---- */
+#stryxBottomNav {
+  display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 62px; z-index: 9990;
+  background: rgba(11,14,20,0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(212,175,55,0.45); justify-content: space-around; align-items: stretch;
+}
+#stryxBottomNav a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: #94A3B8; text-decoration: none; font-size: 10px; font-weight: 700; letter-spacing: 0.4px;
+}
+#stryxBottomNav a span:first-child { font-size: 20px; line-height: 1; }
+#stryxBottomNav a.active { color: #F0CE6E; text-shadow: 0 0 10px rgba(240,206,110,0.5); }
+
+@media (max-width: 768px) {
+  body { padding-bottom: 78px !important; }
+  #stryxBottomNav { display: flex; }
+  .stryx-hud-corner { display: none; }
+  .stryx-vip-admin-btn { bottom: 76px !important; right: 12px !important; padding: 9px 14px !important; font-size: 12px !important; }
+  #stryxAudioToggle { bottom: 76px; left: 12px; padding: 7px 10px; font-size: 11px; }
+  #stryxKzBtn { bottom: 114px; left: 12px; padding: 7px 10px; font-size: 11px; }
+  .card { min-height: 118px !important; padding: 14px 12px !important; }
+  .card h2 { font-size: 13px !important; }
+  .card p { font-size: 11px !important; }
+  .stryx-hero { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-tile { padding: 14px; }
+  .hero-tile:last-child { grid-column: 1 / -1; }
+  .hero-big { font-size: 24px; }
+  .hero-big.hero-mid { font-size: 18px; }
+}
+</style>
+
+<nav id="stryxBottomNav">
+  <a href="dashboard.html" data-nav="dashboard"><span>🏠</span><span>НҮҮР</span></a>
+  <a href="analyzer.html" data-nav="analyzer"><span>🤖</span><span>SCANNER</span></a>
+  <a href="mentor.html" data-nav="mentor"><span>🧠</span><span>MENTOR</span></a>
+  <a href="simulator.html" data-nav="simulator"><span>🎮</span><span>SIM</span></a>
+  <a href="https://t.me/Stryx_golzonetrader" target="_blank" data-nav="tg"><span>💬</span><span>АДМИН</span></a>
+</nav>
+
 <script>
+// ---------- Доод цэсийн идэвхтэй товч ----------
+(function () {
+  const p = location.pathname.toLowerCase();
+  const key = p.includes("analyzer") ? "analyzer" : p.includes("mentor") ? "mentor" : p.includes("simulator") ? "simulator" : "dashboard";
+  const a = document.querySelector('#stryxBottomNav a[data-nav="' + key + '"]');
+  if (a) a.classList.add("active");
+})();
+
+// ---------- Hero + Killzone countdown + үнийн tick ----------
+(function () {
+  const title = document.querySelector(".terminal-title");
+  if (!title) return;
+
+  const hero = document.createElement("div");
+  hero.className = "stryx-hero";
+  hero.innerHTML = `
+    <div class="hero-tile">
+      <div class="hero-label">🥇 XAUUSD LIVE</div>
+      <div class="hero-big" id="hero-price">—</div>
+      <div class="hero-sub" id="hero-delta">&nbsp;</div>
+    </div>
+    <div class="hero-tile">
+      <div class="hero-label">🌍 ЗАХ ЗЭЭЛ</div>
+      <div class="hero-big hero-mid" id="hero-market">—</div>
+      <div class="hero-sub" id="hero-market-sub">&nbsp;</div>
+    </div>
+    <div class="hero-tile" id="hero-kz-tile">
+      <div class="hero-label" id="hero-kz-label">⏰ ДАРААГИЙН KILLZONE</div>
+      <div class="hero-big" id="hero-kz">--:--:--</div>
+      <div class="hero-sub" id="hero-kz-sub">&nbsp;</div>
+    </div>`;
+  title.after(hero);
+
+
+  // --- Үнийн tick ---
+  const goldEl = document.getElementById("gold-price");
+  const heroPrice = document.getElementById("hero-price");
+  const heroDelta = document.getElementById("hero-delta");
+  let last = null;
+  function flash(el, cls) { el.classList.remove("tick-up", "tick-down"); void el.offsetWidth; el.classList.add(cls); }
+  function onPrice() {
+    if (!goldEl) return;
+    const txt = goldEl.textContent.trim();
+    const v = parseFloat(txt.replace(/[^0-9.\-]/g, ""));
+    if (isNaN(v)) return;
+    heroPrice.textContent = txt;
+    if (last !== null && v !== last) {
+      const d = v - last, cls = d > 0 ? "tick-up" : "tick-down";
+      flash(goldEl, cls); flash(heroPrice, cls);
+      heroDelta.textContent = (d > 0 ? "▲ +" : "▼ ") + d.toFixed(2);
+      heroDelta.className = "hero-sub " + (d > 0 ? "up" : "down");
+    }
+    last = v;
+  }
+  if (goldEl) {
+    new MutationObserver(onPrice).observe(goldEl, { childList: true, characterData: true, subtree: true });
+    onPrice();
+  }
+
+  // --- Зах зээлийн төлөв ---
+  function updMarket() {
+    const wk = window.stryxIsWeekend();
+    const names = { syd: "SYDNEY", tyo: "TOKYO", ldn: "LONDON", nyc: "NEW YORK" };
+    const open = Object.keys(names).filter(id => window.stryxSessionOpen(id)).map(id => names[id]);
+    document.getElementById("hero-market").textContent = wk ? "⏸ ХААЛТТАЙ" : (open.length ? "🟢 НЭЭЛТТЭЙ" : "⚪ ТОГТОЛТ");
+    document.getElementById("hero-market-sub").textContent = wk ? (window.stryxNextOpenText() || "Удахгүй нээгдэнэ") : (open.join(" · ") || "Идэвхтэй бирж алга");
+  }
+  updMarket();
+  setInterval(updMarket, 30000);
+
+  // --- Дараагийн Killzone (DST-д автоматаар зохицно) ---
+  function nextKz(nowMs) {
+    const k = window.stryxKzList(nowMs).find(x => x.en > nowMs);
+    return k ? { s: { n: k.n, ub: k.ub }, st: k.st, en: k.en, active: k.st <= nowMs } : null;
+  }
+  const pad = n => String(n).padStart(2, "0");
+  function fmt(ms) {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const dd = Math.floor(t / 86400), hh = Math.floor((t % 86400) / 3600), mm = Math.floor((t % 3600) / 60), ss = t % 60;
+    return (dd > 0 ? dd + "ө " : "") + pad(hh) + ":" + pad(mm) + ":" + pad(ss);
+  }
+  function updKz() {
+    const now = Date.now(), k = nextKz(now);
+    const tile = document.getElementById("hero-kz-tile");
+    if (!k) return;
+    const label = document.getElementById("hero-kz-label"), big = document.getElementById("hero-kz"), sub = document.getElementById("hero-kz-sub");
+    if (k.active) {
+      label.textContent = "🔥 " + k.s.n + " KILLZONE ИДЭВХТЭЙ";
+      big.textContent = fmt(k.en - now);
+      sub.textContent = "Дуусахад үлдсэн • " + k.s.ub + " УБ";
+      tile.classList.add("kz-hot");
+    } else {
+      label.textContent = "⏰ " + k.s.n + " KILLZONE ХҮРТЭЛ";
+      big.textContent = fmt(k.st - now);
+      sub.textContent = k.s.ub + " УБ цаг";
+      tile.classList.toggle("kz-hot", k.st - now < 5 * 60000);
+    }
+  }
+  updKz();
+  setInterval(updKz, 1000);
+})();
+
 // ---------- Skeleton loading ----------
 (function () {
   const sel = ["#gold-price", "#gold-status", "#userEmail", "#hero-price", "#hero-market", ".stat-users", ".stat-online", ".stat-analyses", "#nmFlow", "#nmMagnet", "#nmVol", "#nmConf"];
@@ -1321,5 +2073,6 @@ document.querySelectorAll("button, a").forEach(el => {
   });
 })();
 </script>
+
 </body>
 </html>
