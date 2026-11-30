@@ -288,36 +288,35 @@ window.stryxKzList = window.stryxTime.kzList;
       <div id="mom-bar" style="width:50%; height:100%; background:linear-gradient(90deg,#16A34A,#22C55E); transition:width 1s ease;"></div>
     </div>
     <div id="mom-state" style="font-size:12px; font-weight:700; color:#94A3B8; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">⏳ Өгөгдөл цуглуулж байна...</div>
-    <div style="font-size:10px; color:var(--text-dim); margin-top:6px; line-height:1.5;">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, order flow.</div>
+    <div style="font-size:10px; color:var(--text-dim); margin-top:6px; line-height:1.5;">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, жинхэнэ order flow биш.</div>
   </div>
 </div>
 
-<!-- SNIPER RADAR (STRYXZONE) -->
+<!-- SNIPER RADAR (MT5 bias — таны Exness MT5-оос) -->
 <div class="market-card" style="border-color: rgba(212,175,55,0.5);">
   <div class="market-card__label" style="display:flex; justify-content:space-between; align-items:center;">
-    <span>🎯 STRYXZONE SNIPER RADAR <span style="font-size:10px; color:#FBBF24; background:rgba(251,191,36,0.12); padding:2px 6px; border-radius:6px; margin-left:4px;">STRYXZONE</span></span>
-    <span id="radar-pill" style="font-size:10px; color:#22C55E; background:rgba(34,197,94,0.12); padding:2px 8px; border-radius:6px;">● ACTIVE</span>
+    <span>🎯 STRYXZONE SNIPER RADAR</span>
+    <span id="radar-pill" style="font-size:10px; color:#FBBF24; background:rgba(251,191,36,0.12); padding:2px 8px; border-radius:6px;">⏸️ STANDBY</span>
   </div>
 
   <div style="margin-top: 12px; font-family: var(--mono);">
-    <div id="radar-bias-box" style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.4); border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 12px;">
-      <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 3px;">MARKET STRUCTURE BIAS</div>
-      <div id="radar-bias-text" style="font-size: 16px; font-weight: 800; color: #22C55E; letter-spacing: 1px;">🟢 BULLISH / BUY</div>
+    <div id="radar-bias-box" style="background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.35); border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 12px;">
+      <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 3px;">MARKET STRUCTURE BIAS (MT5)</div>
+      <div id="radar-bias-text" style="font-size: 16px; font-weight: 800; color: #94A3B8; letter-spacing: 1px;">⏳ ...</div>
     </div>
 
     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:7px;">
-      <span style="color:var(--text-muted);">Модел итгэлцэл:</span>
-      <b id="ai-conf-val" style="color:var(--gold-bright);">89.4%</b>
+      <span style="color:var(--text-muted);">Bias оноо:</span>
+      <b id="radar-score" style="color:var(--gold-bright);">—</b>
     </div>
-
     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:7px;">
-      <span style="color:var(--text-muted);">MT5 Server Ping:</span>
-      <b id="mt5-ping-val" style="color:#22C55E;">12 ms</b>
+      <span style="color:var(--text-muted);">Шинэчлэгдсэн:</span>
+      <b id="radar-updated" style="color:#94A3B8;">—</b>
     </div>
-
+    <div id="radar-reasons" style="font-size:11px; color:var(--text-muted); line-height:1.65; margin: 8px 0;"></div>
     <div style="display:flex; justify-content:space-between; font-size:12px; padding-top:8px; border-top:1px solid var(--border);">
-      <span style="color:var(--text-muted);">Алгоритм төлөв:</span>
-      <b id="radar-state" style="color:#22C55E;">⚡ SCANNING M15</b>
+      <span style="color:var(--text-muted);">Төлөв:</span>
+      <b id="radar-state" style="color:#94A3B8;">⏸️ ХҮЛЭЭЛТИЙН ГОРИМ</b>
     </div>
   </div>
 </div>
@@ -327,29 +326,64 @@ window.stryxKzList = window.stryxTime.kzList;
 (function () {
   const $ = id => document.getElementById(id);
 
-  // ---------- Radar (DEMO) ----------
-  function updateRadar() {
-    const wk = window.stryxIsWeekend();
+  // ---------- Radar: MT5 bias (Supabase market_bias) ----------
+  const STALE_MS = 10 * 60 * 1000; // 10 минут шинэчлэгдээгүй бол хүлээлтийн горим
+  let biasRow = null;
+
+  async function fetchBias() {
+    try {
+      if (typeof supabaseClient === "undefined") return;
+      const { data, error } = await supabaseClient.from("market_bias").select("*").eq("symbol", "XAUUSD").maybeSingle();
+      if (!error) biasRow = data || null;
+    } catch (e) {}
+    renderRadar();
+  }
+
+  function setRadar(o) {
     const pill = $("radar-pill"), box = $("radar-bias-box"), bias = $("radar-bias-text"),
-          conf = $("ai-conf-val"), ping = $("mt5-ping-val"), state = $("radar-state");
-    if (wk) {
-      if (pill) { pill.textContent = "⏸️ STANDBY"; pill.style.color = "#FBBF24"; pill.style.background = "rgba(251,191,36,0.12)"; }
-      if (box) { box.style.background = "rgba(148,163,184,0.08)"; box.style.borderColor = "rgba(148,163,184,0.35)"; }
-      if (bias) { bias.textContent = "⏸️ MARKET CLOSED (WEEKEND)"; bias.style.color = "#94A3B8"; }
-      if (conf) conf.textContent = "—";
-      if (ping) { ping.textContent = "—"; ping.style.color = "#94A3B8"; }
-      if (state) { state.textContent = "⏸️ PAUSED (WEEKEND)"; state.style.color = "#94A3B8"; }
+          score = $("radar-score"), upd = $("radar-updated"), rs = $("radar-reasons"), st = $("radar-state");
+    pill.textContent = o.pill; pill.style.color = o.color; pill.style.background = o.bg;
+    box.style.background = o.boxBg; box.style.borderColor = o.boxBorder;
+    bias.textContent = o.text; bias.style.color = o.color;
+    score.textContent = o.score; upd.textContent = o.upd;
+    st.textContent = o.state; st.style.color = o.color;
+    rs.textContent = "";
+    (o.reasons || []).forEach(t => { const p = document.createElement("div"); p.textContent = "• " + t; rs.appendChild(p); });
+  }
+
+  function renderRadar() {
+    const GRAY = { color: "#94A3B8", bg: "rgba(148,163,184,0.12)", boxBg: "rgba(148,163,184,0.08)", boxBorder: "rgba(148,163,184,0.35)" };
+    const AMBER = { color: "#FBBF24", bg: "rgba(251,191,36,0.12)", boxBg: "rgba(251,191,36,0.07)", boxBorder: "rgba(251,191,36,0.35)" };
+    const hhmm = ms => new Date(ms).toLocaleTimeString("en-GB", { timeZone: "Asia/Ulaanbaatar", hour: "2-digit", minute: "2-digit" }) + " УБ";
+
+    if (window.stryxIsWeekend()) {
+      setRadar({ ...GRAY, pill: "⏸️ STANDBY", text: "⏸️ ЗАХ ЗЭЭЛ ХААЛТТАЙ", score: "—", upd: biasRow ? hhmm(biasRow.updated_at) : "—", state: "⏸️ WEEKEND" });
       return;
     }
-    if (pill) { pill.textContent = "● ACTIVE"; pill.style.color = "#22C55E"; pill.style.background = "rgba(34,197,94,0.12)"; }
-    if (box) { box.style.background = "rgba(34,197,94,0.1)"; box.style.borderColor = "rgba(34,197,94,0.4)"; }
-    if (bias) { bias.textContent = "🟢 BULLISH / BUY"; bias.style.color = "#22C55E"; }
-    if (conf) conf.textContent = (87.2 + Math.random() * 4.5).toFixed(1) + "%";
-    if (ping) { ping.textContent = (9 + Math.floor(Math.random() * 8)) + " ms"; ping.style.color = "#22C55E"; }
-    if (state) { state.textContent = "⚡ SCANNING M15"; state.style.color = "#22C55E"; }
+    if (!biasRow) {
+      setRadar({ ...AMBER, pill: "⏸️ STANDBY", text: "⏸️ ХҮЛЭЭЛТИЙН ГОРИМ", score: "—", upd: "—", state: "MT5 өгөгдөл хүлээж байна" });
+      return;
+    }
+    const ts = new Date(biasRow.updated_at).getTime();
+    if (Date.now() - ts > STALE_MS) {
+      setRadar({ ...AMBER, pill: "⏸️ STANDBY", text: "⏸️ ХҮЛЭЭЛТИЙН ГОРИМ", score: "—", upd: "Сүүлд " + hhmm(ts), state: "MT5 шинэчлэл хүлээж байна" });
+      return;
+    }
+    const b = biasRow.bias;
+    const c = b === "BUY" ? { color: "#22C55E", bg: "rgba(34,197,94,0.12)", boxBg: "rgba(34,197,94,0.1)", boxBorder: "rgba(34,197,94,0.4)" }
+            : b === "SELL" ? { color: "#EF4444", bg: "rgba(239,68,68,0.12)", boxBg: "rgba(239,68,68,0.1)", boxBorder: "rgba(239,68,68,0.4)" }
+            : { color: "#F0CE6E", bg: "rgba(240,206,110,0.12)", boxBg: "rgba(240,206,110,0.07)", boxBorder: "rgba(240,206,110,0.35)" };
+    setRadar({
+      ...c, pill: "● LIVE",
+      text: b === "BUY" ? "🟢 BULLISH / BUY" : b === "SELL" ? "🔴 BEARISH / SELL" : "⚪ NEUTRAL / WAIT",
+      score: (biasRow.score > 0 ? "+" : "") + biasRow.score + " / 100",
+      upd: hhmm(ts), state: "⚡ MT5 LIVE", reasons: (biasRow.reasons || []).slice(0, 4)
+    });
   }
-  updateRadar();
-  setInterval(updateRadar, 3000);
+
+  fetchBias();
+  setInterval(fetchBias, 30000);
+  setInterval(renderRadar, 15000);
 
   // ---------- Retail sentiment (Myfxbook, /api/sentiment) ----------
   const fmt = n => Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
@@ -550,7 +584,7 @@ window.stryxKzList = window.stryxTime.kzList;
     </div>
 
     <p style="font-size:13.5px; color:#D8DEE9; line-height:1.65; margin-bottom:14px;">
-      TradingView эсвэл MT5 графикийн зургаа оруулаад хиймэл оюун ухаанаар <b style="color:var(--gold-bright);">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:#22C55E;">Entry, SL, TP</b> цэгүүдийн шинжилгээг хэдхэн секундэд аваарай.
+      TradingView эсвэл MT5 графикийн зургаа оруулаад хиймэл оюун ухаанаар <b style="color:var(--gold-bright);">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:#22C55E;">Entry, SL, TP</b> цэгүүдийн шинжилгээг хэдхэн секундэд аваарай. AI-ийн шинжилгээ нь санхүүгийн зөвлөгөө биш.
     </p>
 
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; font-family:var(--mono); font-size:11px;">
@@ -1413,7 +1447,7 @@ document.querySelectorAll("button, a").forEach(el => {
         <span style="font-size:20px;">🧠</span>
         <div>
           <div style="color:#F0CE6E; font-weight:900; font-size:15px; letter-spacing:1px;">STRYX QUANTUM ORDERFLOW & NEURAL MATRIX</div>
-          <div style="color:#64748B; font-size:11.5px;">Live XAUUSD үнийн хөдөлгөөнд суурилсан тооцоо (STRYXZONE)</div>
+          <div style="color:#64748B; font-size:11.5px;">Live XAUUSD үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div>
         </div>
       </div>
       <span id="neuralStatusPill" style="background:rgba(0,255,170,0.12); border:1px solid rgba(0,255,170,0.45); color:#00FFAA; padding:4px 12px; border-radius:20px; font-size:11.5px; font-weight:800; font-family:monospace;">● PRICE FEED SYNCED</span>
@@ -1525,8 +1559,8 @@ document.querySelectorAll("button, a").forEach(el => {
       if (confEl) confEl.textContent = `${score} / 100`;
       if (insEl) {
         insEl.innerHTML = isBull
-          ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum.`
-          : `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ доошоо чиглэж байна. Ойролцоох доод түвшин <b>$${target}</b>. Sweep + CHoCH батлагдахыг хүлээнэ үү.`;
+          ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum, арилжааны дохио биш.`
+          : `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ доошоо чиглэж байна. Ойролцоох доод түвшин <b>$${target}</b>. Sweep + CHoCH батлагдахыг хүлээнэ үү. Энэ нь арилжааны дохио биш.`;
       }
     } catch (e) {}
   }
