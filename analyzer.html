@@ -240,7 +240,7 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
   // ---------- Бодит ханш ----------
   async function getPrice() {
     try {
-      if (asset === "XAUUSD") return Number((await (await fetch("https://api.gold-api.com/price/XAU")).json()).price);
+      if (asset === "XAUUSD") return Number((await (await fetch("/api/price")).json()).price);
       if (asset === "BTCUSDT") return Number((await (await fetch("https://api.gold-api.com/price/BTC")).json()).price);
       const d = await (await fetch("https://open.er-api.com/v6/latest/EUR")).json();
       return Number(d.rates && d.rates.USD);
