@@ -99,7 +99,7 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 <script>
 (function() {
   // Зөвхөн UI түгжээ. Жинхэнэ хамгаалалт нь api/analyze.js (сервер) дээр байгаа.
-  const APPROVED_VIP_EMAILS = ["mansmus2@gmail.com "B.odmaa1981@gmail.com", "shineedavaa@yahoo.com""];
+  const APPROVED_VIP_EMAILS = ["mansmus2@gmail.com"];
   const tgBtn = document.getElementById("vip-tg-btn");
   if (tgBtn) tgBtn.href = "https://t.me/Stryx_golzonetrader";
   let currentEmail = "";
@@ -300,6 +300,7 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
       });
       const j = await r.json();
       out = r.ok ? j : { error: j.error || "Алдаа " + r.status };
+      if (r.ok && j && j.logged === false) console.warn("AI тоолуур бүртгэгдсэнгүй:", j.logError);
     } catch (e) { out = { error: "Хариу удаан ирлээ эсвэл холболт тасарлаа, дахин оролдоно уу" }; }
 
     clearInterval(timer); pctEl.textContent = "100%";
