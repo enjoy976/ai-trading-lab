@@ -170,11 +170,11 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 .stryx-live-count{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--cy2);margin-top:auto}
 
 /* ---------- Intelligence ---------- */
-.intel{display:grid;grid-template-columns:1.75fr 1fr;gap:14px;align-items:start}
+.intel{display:grid;grid-template-columns:1.75fr 1fr;gap:14px;align-items:stretch}
 .stack{display:flex;flex-direction:column;gap:14px}
-.chart{padding:0}
+.chart{padding:0;display:flex;flex-direction:column}
 .chart .panel__head{padding:14px 16px 0}
-.chart iframe{width:100%;height:540px;border:0;display:block}
+.chart iframe{width:100%;flex:1 1 auto;min-height:430px;height:auto;border:0;display:block}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:7px 0;border-bottom:1px solid var(--line)}
 .kv:last-child{border-bottom:0}.kv span{color:var(--muted)}.kv b{font-family:var(--mono);color:var(--cy2)}
 .bar-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;font-weight:700;margin:8px 0 6px}
@@ -317,7 +317,7 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
   .price{font-size:30px}.kpi-big{font-size:18px}.kpi-big.mid{font-size:15px}
   .cards.tools{grid-template-columns:repeat(2,1fr)}
   .four{grid-template-columns:1fr}
-  .chart iframe{height:380px}
+  .chart iframe{min-height:380px}
   .nm__body{flex-direction:column;align-items:stretch}.nm canvas{width:100%}
   .admin-fab{bottom:74px;right:12px;padding:8px 12px}
   #stryxAudioToggle{bottom:74px;left:12px}#stryxKzBtn{bottom:110px;left:12px}
