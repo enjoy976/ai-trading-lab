@@ -92,6 +92,8 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 
 /* ---------- Hero ---------- */
 .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;padding:22px 26px;min-height:270px}
+#heroFx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 100%)}
+.hero>*:not(#heroFx){position:relative;z-index:1}
 .hero__eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cy2);display:flex;align-items:center;gap:8px}
 .hero__eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s infinite}
 .hero__title{font-family:var(--fut);font-weight:900;font-size:44px;line-height:1.08;letter-spacing:3px;margin:10px 0 6px;background:linear-gradient(100deg,#fff 0%,var(--cy2) 35%,var(--gold2) 65%,#fff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 14s linear infinite}
@@ -258,19 +260,25 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 /* ---------- Featured картын дүүргэлт ---------- */
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
 .chips span{font-family:var(--mono);font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);letter-spacing:.4px}
-.mini-chat{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.mini-chat{display:flex;flex-direction:column;justify-content:center;gap:8px;margin-top:8px;flex:1}
 .bub{max-width:94%;padding:7px 10px;border-radius:10px;font-size:11.5px;line-height:1.4}
 .bub--u{align-self:flex-end;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3);color:var(--gold2);transition:opacity .35s}
-.bub--ai{align-self:flex-start;background:rgba(25,227,197,.07);border:1px solid rgba(25,227,197,.25)}
+.bub--ai{align-self:flex-start;background:rgba(25,227,197,.07);border:1px solid rgba(25,227,197,.25);color:var(--cy2);transition:opacity .35s;min-height:32px}
 .typing i{display:inline-block;width:5px;height:5px;margin:0 2px;border-radius:50%;background:var(--cy2);animation:typ 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes typ{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.simcv{display:block;width:100%;height:54px;margin-top:8px;border-radius:8px;background:rgba(4,6,11,.55);border:1px solid var(--line)}
+.simwrap{position:relative;flex:1 1 54px;min-height:54px;margin-top:8px}
+.simcv{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;background:rgba(4,6,11,.55);border:1px solid var(--line)}
+.sim-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.sim-stats div{border:1px solid var(--line);background:rgba(4,6,11,.5);border-radius:8px;padding:6px 8px}
+.sim-stats small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.8px;color:var(--dim)}
+.sim-stats b{font-family:var(--fut);font-size:12px;color:var(--gold2)}
 .sim-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--muted)}
 .tg{font-weight:800;padding:2px 7px;border-radius:5px}
 .tg--buy{color:var(--green);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35)}
 .tg--sell{color:var(--red);background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35)}
-.ladder{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.ladder{display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;margin-top:8px;flex:1}
+.hm-near{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold2);margin-top:6px;min-height:15px}
 .lv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;padding:5px 9px;border-radius:7px;border:1px solid var(--line);border-left-width:3px;background:rgba(4,6,11,.5)}
 .lv span{color:var(--dim);font-weight:700;min-width:62px}.lv b{color:var(--text)}.lv em{font-style:normal;font-size:10px;color:var(--dim);min-width:58px;text-align:right}
 .lv.hi{border-left-color:var(--red)}.lv.lo{border-left-color:var(--green)}.lv.op{border-left-color:var(--gold)}
@@ -483,6 +491,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
 
   <!-- ========================= HERO ========================= -->
   <section class="panel hero glow">
+    <canvas id="heroFx" aria-hidden="true"></canvas>
     <div>
       <div class="hero__eyebrow"><i></i><span>SYSTEM ONLINE · OANDA FEED · MT5 LINK</span></div>
       <h1 class="hero__title">STRYX ZONE<span>GOLD SNIPER</span></h1>
@@ -547,7 +556,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar bar--gold"><div id="kz-bar" style="width:0%"></div></div>
       </div>
       <div id="kzList"></div>
-      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орох</div>
+      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орно</div>
     </article>
 
     <article class="tile" id="radar-tile">
@@ -573,19 +582,28 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
   <section class="cards featured">
     <a href="heatmap.html" class="card"><div class="icon"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.15"/><rect x="16" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.3"/><rect x="26" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.55"/><rect x="36" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.2"/><rect x="6" y="16" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.3"/><rect x="16" y="16" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.7"/><rect x="26" y="16" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.9"/><rect x="36" y="16" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.4"/><rect x="6" y="26" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.2"/><rect x="16" y="26" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.5"/><rect x="26" y="26" width="8" height="8" rx="1.6" fill="#EF4444" opacity="1"/><rect x="36" y="26" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.6"/><rect x="6" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.1"/><rect x="16" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.25"/><rect x="26" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.4"/><rect x="36" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.15"/></svg></div><h2>LIQUIDITY HEATMAP</h2><p>Том банкуудын стоп бөөгнөрөл ба AI Magnet бүс илрүүлэгч</p>
       <div class="ladder" id="hmLadder"></div>
+      <div class="hm-near" id="hmNear"></div>
       <div class="hm-note" id="hmNote">MT5 түвшин хүлээж байна...</div>
       <div class="chips"><span>BSL / SSL</span><span>STOP CLUSTER</span><span>MAGNET</span></div>
     </a>
-    <a href="mentor.html" class="card"><div class="icon">🧠</div><h2>AI TRADING MENTOR</h2><p>SMC зөвлөх, сэтгэл зүй ба амьд XAUUSD багш чат</p>
+    <a href="mentor.html" class="card"><div class="icon"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="url(#icoG)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="6" width="38" height="28" rx="7"/><path d="M15 34v8l9-8"/>
+        <circle cx="16" cy="20" r="2.2"/><circle cx="24" cy="13.5" r="2.2"/><circle cx="32" cy="20" r="2.2"/><circle cx="24" cy="26.5" r="2.2"/>
+        <path d="M17.8 18.6l4.4-3.7M25.8 14.9l4.4 3.7M30.2 21.8l-4.4 3.4M22.2 25.2l-4.4-3.4" opacity=".8"/>
+      </svg></div><h2>AI TRADING MENTOR</h2><p>SMC зөвлөх, сэтгэл зүй ба амьд XAUUSD багш чат</p>
       <div class="mini-chat">
         <div class="bub bub--u" id="mentorPrompt">Өнөөдөр алтанд BUY уу SELL уу?</div>
-        <div class="bub bub--ai"><span class="typing"><i></i><i></i><i></i></span></div>
+        <div class="bub bub--ai" id="mentorAiBub"><span class="typing"><i></i><i></i><i></i></span></div>
       </div>
       <div class="chips"><span>SMC</span><span>СЭТГЭЛ ЗҮЙ</span><span>RISK</span><span>24/7</span></div>
     </a>
-    <a href="simulator.html" class="card"><div class="icon">🎮</div><h2>SNIPER SIMULATOR</h2><p>$1,000 дансаар амьд лаан дээр BUY/SELL бэлтгэл хийх</p>
-      <canvas class="simcv" id="simSpark"></canvas>
-      <div class="sim-row"><span>$1,000 ДАНС · XAUUSD LIVE</span><span><span class="tg tg--buy">BUY</span> <span class="tg tg--sell">SELL</span></span></div>
+    <a href="simulator.html" class="card"><div class="icon"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="url(#icoG)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9" stroke-dasharray="3 3"/>
+        <path d="M24 3v9M24 36v9M3 24h9M36 24h9"/><circle cx="24" cy="24" r="2.4" fill="#F0CE6E" stroke="none"/>
+      </svg></div><h2>SNIPER SIMULATOR</h2><p>$1,000 дансаар амьд лаан дээр BUY/SELL бэлтгэл хийх</p>
+      <div class="sim-stats"><div><small>БАЛАНС</small><b>$1,000</b></div><div><small>ЭРСДЭЛ</small><b>1%</b></div><div><small>ЗОРИЛТОТ RR</small><b>1:2</b></div></div>
+      <div class="simwrap"><canvas class="simcv" id="simSpark"></canvas></div>
+      <div class="sim-row"><span>XAUUSD LIVE <b id="simPx" style="color:var(--text)">—</b></span><span><span class="tg tg--buy">BUY</span> <span class="tg tg--sell">SELL</span></span></div>
       <div class="chips"><span>БЭЛТГЭЛ</span><span>0 ЭРСДЭЛ</span><span>LIVE ЛААН</span></div>
     </a>
     <a href="analyzer.html" class="card card--scanner">
@@ -597,7 +615,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <path d="M9 24h30" stroke-dasharray="2 3" opacity=".6"/>
       </svg></div>
       <h2>STRYX AI CHART SCANNER</h2>
-      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай.</p>
+      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай. Санхүүгийн зөвлөгөө биш.</p>
       <div class="scan-meta"><span class="scan-tag on">● AI ONLINE</span><span class="scan-tag">⚡ ~10–30 СЕК</span><span class="scan-tag">SMC VISION</span></div>
       <div class="visioncore">
         <canvas id="visionCanvas"></canvas>
@@ -632,7 +650,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar-labels"><span style="color:#22C55E">BUY: <span id="mom-buy">—</span></span><span style="color:#EF4444">SELL: <span id="mom-sell">—</span></span></div>
         <div class="bar"><div id="mom-bar"></div></div>
         <div id="mom-state" style="font-size:12px;font-weight:700;color:#94A3B8;margin-top:10px">⏳ Өгөгдөл цуглуулж байна...</div>
-        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага.</div>
+        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, жинхэнэ order flow биш.</div>
       </div>
 
       <div id="stryx-neural-mount"></div>
@@ -904,12 +922,28 @@ updateGlobalClocks();
   const $ = id => document.getElementById(id);
   const setAll = (cls, v) => document.querySelectorAll("." + cls).forEach(e => { e.textContent = v; });
 
-  // ---- Mentor: асуултууд солигдоно ----
-  const mp = $("mentorPrompt");
-  if (mp) {
-    const q = ["Өнөөдөр алтанд BUY уу SELL уу?", "Liquidity sweep гэж юу вэ?", "Эрсдэлээ хэрхэн тооцох вэ?", "Order Block хаанаас олох вэ?", "CHoCH ба BOS ялгаа?"];
-    let i = 0;
-    setInterval(() => { mp.style.opacity = 0; setTimeout(() => { i = (i + 1) % q.length; mp.textContent = q[i]; mp.style.opacity = 1; }, 350); }, 4500);
+  // ---- Mentor: асуулт, хариулт солигдоно ----
+  const mp = $("mentorPrompt"), mb = $("mentorAiBub");
+  if (mp && mb) {
+    const QA = [
+      ["Өнөөдөр алтанд BUY уу SELL уу?", "Эхлээд дээд цагийн чиг, дараа нь sweep + CHoCH батлагдсан эсэхийг шалга."],
+      ["Liquidity sweep гэж юу вэ?", "Өмнөх high/low дээрх стопуудыг цэвэрлээд буцах хөдөлгөөн."],
+      ["Эрсдэлээ хэрхэн тооцох вэ?", "Нэг арилжаанд дансны 1–2%. SL-ээсээ lot-оо тооцоол."],
+      ["Order Block хаанаас олох вэ?", "Хүчтэй impulse хөдөлгөөний өмнөх сүүлийн эсрэг лаа."],
+      ["CHoCH ба BOS ялгаа?", "CHoCH чиг эргэх, BOS чиг үргэлжлэх баталгаа."]
+    ];
+    const typingHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    let qi = 0;
+    function showQA() {
+      mp.style.opacity = 0; mb.style.opacity = 0;
+      setTimeout(() => {
+        mp.textContent = QA[qi][0]; mp.style.opacity = 1;
+        mb.innerHTML = typingHTML; mb.style.opacity = 1;
+        setTimeout(() => { mb.textContent = QA[qi][1]; qi = (qi + 1) % QA.length; }, 1300);
+      }, 350);
+    }
+    setTimeout(showQA, 700);
+    setInterval(showQA, 6500);
   }
 
   // ---- Simulator: XAUUSD бодит үнийн мини график ----
@@ -939,12 +973,15 @@ updateGlobalClocks();
     ctx.fillStyle = gr; ctx.fill();
   }
   let lastT = 0;
+  const simPx = $("simPx");
   if (g) new MutationObserver(() => {
     const v = parseFloat(g.textContent.replace(/[^0-9.\-]/g, "")), now = Date.now();
+    if (isFinite(v) && simPx) simPx.textContent = "$" + v.toFixed(2);
     if (!isFinite(v) || now - lastT < 3000) return;
     lastT = now; pts.push(v); if (pts.length > 240) pts.shift(); drawSim();
   }).observe(g, { childList: true, characterData: true, subtree: true });
   addEventListener("resize", drawSim);
+  if (window.ResizeObserver && cv) new ResizeObserver(drawSim).observe(cv.parentElement);
   drawSim();
 
   // ---- Heatmap: MT5-ийн бодит PDH / PDL / өдрийн нээлт ба одоогийн үнэ ----
@@ -956,7 +993,7 @@ updateGlobalClocks();
       const { data } = await supabaseClient.from("market_bias").select("price,levels,updated_at").eq("symbol", "XAUUSD").maybeSingle();
       const fresh = data && data.levels && data.price && (Date.now() - new Date(data.updated_at).getTime() < 15 * 60000);
       if (!fresh || window.stryxIsWeekend()) {
-        box.textContent = "";
+        box.textContent = ""; if ($("hmNear")) $("hmNear").textContent = "";
         note.textContent = window.stryxIsWeekend() ? "⏸ Зах зээл хаалттай — Даваа гарагт шинэчлэгдэнэ" : "⏸ MT5 хүлээлтийн горимд (түвшин шинэчлэгдээгүй)";
         if (data && data.levels && !window.stryxIsWeekend()) renderLadder(box, data);
         return;
@@ -967,6 +1004,15 @@ updateGlobalClocks();
   }
   function renderLadder(box, d) {
     const L = d.levels, px = Number(d.price);
+    const near = $("hmNear");
+    if (near) {
+      const c = [["PDH", Number(L.pdh)], ["PDL", Number(L.pdl)], ["ӨДРИЙН НЭЭЛТ", Number(L.day_open)]].filter(x => isFinite(x[1]));
+      if (c.length && isFinite(px)) {
+        c.sort((a, b) => Math.abs(a[1] - px) - Math.abs(b[1] - px));
+        const dd = c[0][1] - px;
+        near.textContent = "🎯 Хамгийн ойр: " + c[0][0] + " · $" + Math.abs(dd).toFixed(1) + (dd >= 0 ? " дээш" : " доош");
+      }
+    }
     const rows = [{ k: "hi", n: "PDH · BSL", v: Number(L.pdh) }, { k: "op", n: "ӨДРИЙН НЭЭЛТ", v: Number(L.day_open) }, { k: "px", n: "ҮНЭ", v: px }, { k: "lo", n: "PDL · SSL", v: Number(L.pdl) }]
       .filter(r => isFinite(r.v)).sort((a, b) => b.v - a.v);
     box.textContent = "";
@@ -1058,6 +1104,161 @@ updateGlobalClocks();
     }
     ctx.strokeStyle = "rgba(240,206,110,.85)"; ctx.lineWidth = 1.6; ctx.stroke();
     phase += .05;
+  })(0);
+})();
+</script>
+
+<!-- ===== Hero арын хөдөлгөөнт SMC шинжилгээний дэлгэц ===== -->
+<script>
+(function () {
+  const cv = document.getElementById("heroFx");
+  if (!cv) return;
+  if ((window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || innerWidth < 700) { cv.remove(); return; }
+  const ctx = cv.getContext("2d");
+  const CW = 15;                       // лаа хоорондын зай (px)
+  let W = 0, H = 0, dpr = 1, candles = [], nextId = 0, offset = 0;
+  let yMin = 0, yMax = 1, marks = [], sweepX = -50, visible = true, last = 0, codeY = 0;
+  const UP = "25,227,197", DN = "239,68,68", GOLD = "240,206,110";
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function newCandle(prev) {
+    const o = prev ? prev.c : 100, vol = 1.6;
+    const drift = Math.sin(nextId * 0.045) * 0.35;        // удаан долгион (тренд солигдох мэт)
+    const c = o + rnd(-vol, vol) + drift;
+    return { id: nextId++, o, c, h: Math.max(o, c) + rnd(0.1, vol * .8), l: Math.min(o, c) - rnd(0.1, vol * .8) };
+  }
+  function init() {
+    candles = []; marks = []; offset = 0; nextId = 0;
+    const n = Math.ceil(W / CW) + 3;
+    for (let i = 0; i < n; i++) candles.push(newCandle(candles[candles.length - 1]));
+    fitY(true);
+  }
+  function resize() {
+    const r = cv.getBoundingClientRect();
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = Math.max(50, r.width); H = Math.max(50, r.height);
+    cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    init();
+  }
+  function fitY(snap) {
+    let mn = Infinity, mx = -Infinity;
+    candles.forEach(c => { if (c.l < mn) mn = c.l; if (c.h > mx) mx = c.h; });
+    const pad = (mx - mn) * 0.18 + 0.5; mn -= pad; mx += pad;
+    if (snap) { yMin = mn; yMax = mx; } else { yMin += (mn - yMin) * 0.06; yMax += (mx - yMax) * 0.06; }
+  }
+  const Y = v => H - ((v - yMin) / (yMax - yMin)) * H;
+  const X = id => (id - candles[0].id) * CW - offset;
+
+  function addMark() {
+    const k = candles.length - 8; if (k < 2) return;
+    const c = candles[k], p = candles[k - 1], q = candles[k + 1];
+    const types = ["OB", "FVG", "BOS", "SWEEP"], t = types[Math.floor(Math.random() * types.length)];
+    const m = { t, id: c.id, born: performance.now() };
+    if (t === "OB") { m.y1 = c.h; m.y2 = c.l; m.len = 14; }
+    else if (t === "FVG") { m.y1 = Math.max(p.h, q.l) + 0.6; m.y2 = Math.min(p.h, q.l) - 0.6; m.len = 12; }
+    else if (t === "BOS") { m.y1 = m.y2 = Math.max(p.h, c.h, q.h); m.len = 16; }
+    else { m.y1 = m.y2 = c.l; m.len = 3; }
+    marks.push(m);
+    if (marks.length > 7) marks.shift();
+  }
+
+  const CODE = [
+    "def bias(d1, h4, m15, price):",
+    "    sweep = low < pdl and price > pdl",
+    "    choch = structure_break(m15)",
+    "    score = d1*2 + h4*2 + sweep*3",
+    "    if sweep and choch: arm('SNIPER')",
+    "feed = oanda('XAUUSD')   # live",
+    "levels = {pdh, pdl, day_open}",
+    "risk = balance * 0.01",
+    "lot = risk / (sl_pips * pip_value)",
+    "assert rr >= 2.0",
+    "mt5.copy_rates_from_pos(sym, H4, 0, 200)",
+    "supabase.upsert('market_bias', row)"
+  ];
+
+  function drawCode() {
+    ctx.font = "11px 'JetBrains Mono', monospace";
+    ctx.textBaseline = "top";
+    const lh = 17, total = CODE.length * lh;
+    codeY = (codeY + 0.18) % total;
+    [[18, 0.10], [W * 0.30, 0.07]].forEach(([x, a], col) => {
+      ctx.fillStyle = "rgba(124,245,227," + a + ")";
+      for (let rep = -1; rep < Math.ceil(H / total) + 1; rep++) {
+        for (let i = 0; i < CODE.length; i++) {
+          const y = rep * total + i * lh - codeY + (col ? 24 : 0);
+          if (y > -lh && y < H) ctx.fillText(CODE[(i + (col ? 5 : 0)) % CODE.length], x, y);
+        }
+      }
+    });
+  }
+
+  function drawCandles() {
+    candles.forEach(c => {
+      const x = candles.length ? (c.id - candles[0].id) * CW - offset : 0;
+      if (x < -CW || x > W + CW) return;
+      const up = c.c >= c.o, col = up ? UP : DN;
+      const yo = Y(c.o), yc = Y(c.c), yh = Y(c.h), yl = Y(c.l), cx = x + CW / 2;
+      ctx.strokeStyle = "rgba(" + col + ",.55)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, yh); ctx.lineTo(cx, yl); ctx.stroke();
+      ctx.fillStyle = "rgba(" + col + (up ? ",.28)" : ",.32)");
+      ctx.fillRect(x + 3, Math.min(yo, yc), CW - 6, Math.max(2, Math.abs(yo - yc)));
+      ctx.strokeStyle = "rgba(" + col + ",.7)";
+      ctx.strokeRect(x + 3.5, Math.min(yo, yc) + .5, CW - 7, Math.max(2, Math.abs(yo - yc)) - 1);
+    });
+  }
+
+  function drawMarks(now) {
+    ctx.font = "bold 10px 'JetBrains Mono', monospace";
+    marks = marks.filter(m => candles[0] && m.id >= candles[0].id - 2);
+    marks.forEach(m => {
+      const x = X(m.id) + CW / 2, age = Math.min(1, (now - m.born) / 600), a = age;
+      const w = m.len * CW;
+      if (m.t === "OB" || m.t === "FVG") {
+        const col = m.t === "OB" ? GOLD : "139,92,246", y1 = Y(m.y1), y2 = Y(m.y2);
+        ctx.fillStyle = "rgba(" + col + "," + (.10 * a) + ")"; ctx.fillRect(x, y1, w, y2 - y1);
+        ctx.setLineDash([4, 3]); ctx.strokeStyle = "rgba(" + col + "," + (.65 * a) + ")"; ctx.strokeRect(x, y1, w, y2 - y1); ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(" + col + "," + (.9 * a) + ")"; ctx.fillText(m.t, x + 4, Math.min(y1, y2) + 3);
+      } else if (m.t === "BOS") {
+        const y = Y(m.y1);
+        ctx.setLineDash([6, 4]); ctx.strokeStyle = "rgba(25,227,197," + (.7 * a) + ")";
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(25,227,197," + (.9 * a) + ")"; ctx.fillText("BOS", x + w - 26, y - 13);
+      } else {
+        const y = Y(m.y1) + 8;
+        ctx.fillStyle = "rgba(239,68,68," + (.85 * a) + ")";
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 9); ctx.lineTo(x + 5, y + 9); ctx.closePath(); ctx.fill();
+        ctx.fillText("SWEEP", x - 16, y + 12);
+      }
+    });
+  }
+
+  function drawSweepLine() {
+    sweepX += 2.2; if (sweepX > W + 80) sweepX = -80;
+    const g = ctx.createLinearGradient(sweepX - 60, 0, sweepX, 0);
+    g.addColorStop(0, "rgba(25,227,197,0)"); g.addColorStop(1, "rgba(25,227,197,.16)");
+    ctx.fillStyle = g; ctx.fillRect(sweepX - 60, 0, 60, H);
+    ctx.fillStyle = "rgba(124,245,227,.55)"; ctx.fillRect(sweepX, 0, 1.5, H);
+  }
+
+  resize();
+  addEventListener("resize", resize);
+  if ("IntersectionObserver" in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(cv);
+
+  let markTimer = 0;
+  (function frame(t) {
+    requestAnimationFrame(frame);
+    if (document.hidden || !visible || t - last < 33) return;
+    last = t;
+    ctx.clearRect(0, 0, W, H);
+    offset += 0.9;
+    if (offset >= CW) { offset -= CW; candles.shift(); candles.push(newCandle(candles[candles.length - 1])); if (++markTimer % 11 === 0) addMark(); }
+    fitY(false);
+    drawCode();
+    drawCandles();
+    drawMarks(performance.now());
+    drawSweepLine();
   })(0);
 })();
 </script>
@@ -1269,7 +1470,7 @@ updateGlobalClocks();
 })();
 </script>
 
-<!-- Radar (STRYX) + Sentiment (Myfxbook) + Momentum (OANDA үнэ) -->
+<!-- Radar (DEMO) + Sentiment (Myfxbook) + Momentum (OANDA үнэ) -->
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -1325,7 +1526,7 @@ updateGlobalClocks();
       ...c, pill: "● LIVE",
       text: b === "BUY" ? "🟢 BULLISH / BUY" : b === "SELL" ? "🔴 BEARISH / SELL" : "⚪ NEUTRAL / WAIT",
       score: (biasRow.score > 0 ? "+" : "") + biasRow.score + " / 100",
-      upd: hhmm(ts), state: "⚡ MATRYX LIVE", reasons: (biasRow.reasons || []).slice(0, 4)
+      upd: hhmm(ts), state: "⚡ MT5 LIVE", reasons: (biasRow.reasons || []).slice(0, 4)
     });
   }
 
@@ -1688,7 +1889,7 @@ document.querySelectorAll("button, a").forEach(el => {
   neuralWrapper.className = "panel nm";
   neuralWrapper.innerHTML = `
     <div class="panel__head">
-      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (STRYXZONE)</div></div>
+      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div></div>
       <span id="neuralStatusPill" class="pill ok">● FEED SYNCED</span>
     </div>
     <div class="nm__body">
@@ -1700,7 +1901,7 @@ document.querySelectorAll("button, a").forEach(el => {
         <div class="kv"><span>Momentum Score</span><b id="nmConf">—</b></div>
       </div>
     </div>
-    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт.</div>
+    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.</div>
   `;
 
   const mount = document.getElementById("stryx-neural-mount");
