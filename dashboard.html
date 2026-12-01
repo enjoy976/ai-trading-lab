@@ -579,7 +579,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar-labels"><span style="color:#22C55E">BUY: <span id="mom-buy">—</span></span><span style="color:#EF4444">SELL: <span id="mom-sell">—</span></span></div>
         <div class="bar"><div id="mom-bar"></div></div>
         <div id="mom-state" style="font-size:12px;font-weight:700;color:#94A3B8;margin-top:10px">⏳ Өгөгдөл цуглуулж байна...</div>
-        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, жинхэнэ order flow биш.</div>
+        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, Order flow.</div>
       </div>
 
       <div id="stryx-neural-mount"></div>
@@ -1051,7 +1051,7 @@ updateGlobalClocks();
 })();
 </script>
 
-<!-- Radar (DEMO) + Sentiment (Myfxbook) + Momentum (OANDA үнэ) -->
+<!-- Radar (STRYX) + Sentiment (Myfxbook) + Momentum (OANDA үнэ) -->
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -1470,7 +1470,7 @@ document.querySelectorAll("button, a").forEach(el => {
   neuralWrapper.className = "panel nm";
   neuralWrapper.innerHTML = `
     <div class="panel__head">
-      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div></div>
+      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (STRYXZONE)</div></div>
       <span id="neuralStatusPill" class="pill ok">● FEED SYNCED</span>
     </div>
     <div class="nm__body">
@@ -1482,7 +1482,7 @@ document.querySelectorAll("button, a").forEach(el => {
         <div class="kv"><span>Momentum Score</span><b id="nmConf">—</b></div>
       </div>
     </div>
-    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.</div>
+    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт.</div>
   `;
 
   const mount = document.getElementById("stryx-neural-mount");
