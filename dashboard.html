@@ -141,7 +141,7 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 
 /* ---------- Cards ---------- */
 .cards{display:grid;gap:14px}
-.cards.featured{grid-template-columns:2fr 1fr 1fr 1fr}
+.cards.featured{grid-template-columns:1fr 1fr 1fr 2fr}
 .cards.tools{grid-template-columns:repeat(6,1fr);gap:10px}
 .card{display:flex;flex-direction:column;gap:6px}
 .card:hover{transform:translateY(-3px);border-color:rgba(25,227,197,.55);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 22px rgba(25,227,197,.12)}
@@ -152,6 +152,7 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 .card:hover::after{color:var(--cy2);transform:translate(2px,-2px)}
 .cards.featured .card{min-height:158px}
 .cards.featured .card .icon{font-size:32px}
+.card .icon .ico{width:38px;height:38px;display:block}
 .cards.featured .card h2{color:var(--gold2);font-size:18px}
 .card--scanner{background:linear-gradient(#0A101B,#0A101B) padding-box,conic-gradient(from var(--ang),rgba(25,227,197,0),rgba(25,227,197,.9),rgba(212,175,55,.9),rgba(139,92,246,.6),rgba(25,227,197,0) 70%) border-box!important;border:1px solid transparent!important;animation:spin 7s linear infinite}
 .card--scanner .scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy),transparent);box-shadow:0 0 14px var(--cy);top:0;animation:scanv 3.6s ease-in-out infinite;opacity:.8;pointer-events:none}
@@ -268,7 +269,7 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
   .kpis{grid-template-columns:1fr 1fr}
-  .cards.featured{grid-template-columns:1fr 1fr}.cards.featured .card--scanner{grid-column:1/-1}
+  .cards.featured{grid-template-columns:1fr 1fr}.cards.featured .card--scanner{grid-column:1/-1;order:-1}
   .cards.tools{grid-template-columns:repeat(3,1fr)}
   .intel{grid-template-columns:1fr}
   .four{grid-template-columns:1fr 1fr}.four>:first-child{grid-column:1/-1}
@@ -303,6 +304,7 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 <script>
 try { if (sessionStorage.getItem("stryxBooted") === "1") document.documentElement.classList.add("stryx-booted"); } catch (e) {}
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF5E3"/><stop offset="1" stop-color="#F0CE6E"/></linearGradient></defs></svg>
 <div class="aurora"></div><div class="gridfx"></div><canvas id="bgfx"></canvas>
 
 <script>
@@ -517,7 +519,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar bar--gold"><div id="kz-bar" style="width:0%"></div></div>
       </div>
       <div id="kzList"></div>
-      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед орох</div>
+      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орно</div>
     </article>
 
     <article class="tile" id="radar-tile">
@@ -541,17 +543,22 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
   <!-- ========================= FEATURED ========================= -->
   <div class="sec-title">AI ХЭРЭГСЛҮҮД</div>
   <section class="cards featured">
+    <a href="heatmap.html" class="card"><div class="icon"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.15"/><rect x="16" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.3"/><rect x="26" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.55"/><rect x="36" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.2"/><rect x="6" y="16" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.3"/><rect x="16" y="16" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.7"/><rect x="26" y="16" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.9"/><rect x="36" y="16" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.4"/><rect x="6" y="26" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.2"/><rect x="16" y="26" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.5"/><rect x="26" y="26" width="8" height="8" rx="1.6" fill="#EF4444" opacity="1"/><rect x="36" y="26" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.6"/><rect x="6" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.1"/><rect x="16" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.25"/><rect x="26" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.4"/><rect x="36" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.15"/></svg></div><h2>LIQUIDITY HEATMAP</h2><p>Том банкуудын стоп бөөгнөрөл ба AI Magnet бүс илрүүлэгч</p></a>
+    <a href="mentor.html" class="card"><div class="icon">🧠</div><h2>AI TRADING MENTOR</h2><p>SMC зөвлөх, сэтгэл зүй ба амьд XAUUSD багш чат</p></a>
+    <a href="simulator.html" class="card"><div class="icon">🎮</div><h2>SNIPER SIMULATOR</h2><p>$1,000 дансаар амьд лаан дээр BUY/SELL бэлтгэл хийх</p></a>
     <a href="analyzer.html" class="card card--scanner">
       <span class="scanline"></span>
-      <div class="icon">🤖</div>
+      <div class="icon"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="url(#icoG)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/>
+        <path d="M17 17v14M24 13v20M31 19v12"/>
+        <rect x="14.5" y="21" width="5" height="7" rx="1"/><rect x="21.5" y="18" width="5" height="10" rx="1"/><rect x="28.5" y="23" width="5" height="5" rx="1"/>
+        <path d="M9 24h30" stroke-dasharray="2 3" opacity=".6"/>
+      </svg></div>
       <h2>STRYX AI CHART SCANNER</h2>
-      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай.</p>
+      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай. Санхүүгийн зөвлөгөө биш.</p>
       <div class="scan-meta"><span class="scan-tag on">● AI ONLINE</span><span class="scan-tag">⚡ ~10–30 СЕК</span><span class="scan-tag">SMC VISION</span></div>
       <span class="scan-cta">AI CHART SCANNER НЭЭХ →</span>
     </a>
-    <a href="mentor.html" class="card"><div class="icon">🧠</div><h2>AI TRADING MENTOR</h2><p>SMC зөвлөх, сэтгэл зүй ба амьд XAUUSD багш чат</p></a>
-    <a href="simulator.html" class="card"><div class="icon">🎮</div><h2>SNIPER SIMULATOR</h2><p>$1,000 дансаар амьд лаан дээр BUY/SELL бэлтгэл хийх</p></a>
-    <a href="heatmap.html" class="card"><div class="icon">🔥</div><h2>LIQUIDITY HEATMAP</h2><p>Том банкуудын стоп бөөгнөрөл ба AI Magnet бүс илрүүлэгч</p></a>
   </section>
 
   <!-- ========================= INTELLIGENCE ========================= -->
@@ -579,7 +586,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar-labels"><span style="color:#22C55E">BUY: <span id="mom-buy">—</span></span><span style="color:#EF4444">SELL: <span id="mom-sell">—</span></span></div>
         <div class="bar"><div id="mom-bar"></div></div>
         <div id="mom-state" style="font-size:12px;font-weight:700;color:#94A3B8;margin-top:10px">⏳ Өгөгдөл цуглуулж байна...</div>
-        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, Order flow.</div>
+        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, жинхэнэ order flow биш.</div>
       </div>
 
       <div id="stryx-neural-mount"></div>
@@ -1051,7 +1058,7 @@ updateGlobalClocks();
 })();
 </script>
 
-<!-- Radar (STRYX) + Sentiment (Myfxbook) + Momentum (OANDA үнэ) -->
+<!-- Radar (DEMO) + Sentiment (Myfxbook) + Momentum (OANDA үнэ) -->
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -1470,7 +1477,7 @@ document.querySelectorAll("button, a").forEach(el => {
   neuralWrapper.className = "panel nm";
   neuralWrapper.innerHTML = `
     <div class="panel__head">
-      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (STRYXZONE)</div></div>
+      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div></div>
       <span id="neuralStatusPill" class="pill ok">● FEED SYNCED</span>
     </div>
     <div class="nm__body">
@@ -1482,7 +1489,7 @@ document.querySelectorAll("button, a").forEach(el => {
         <div class="kv"><span>Momentum Score</span><b id="nmConf">—</b></div>
       </div>
     </div>
-    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт.</div>
+    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.</div>
   `;
 
   const mount = document.getElementById("stryx-neural-mount");
