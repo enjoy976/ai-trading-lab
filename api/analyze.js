@@ -42,6 +42,31 @@ async function verifyVip(req) {
   return "";
 }
 
+async function logAnalysis(req, asset) {
+  // Амжилттай шинжилгээг хэрэглэгчийн өөрийн token-оор (RLS) бүртгэнэ. Алдаа гарвал шинжилгээний үр дүнд нөлөөлөхгүй.
+  // Үр дүнг { logged, logError } хэлбэрээр буцаана (оношилгоонд).
+  try {
+    const token = (req.headers.authorization || "").replace("Bearer ", "").trim();
+    const r = await fetch(new URL(process.env.SUPABASE_URL.trim()).origin + "/rest/v1/analysis_log", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: process.env.SUPABASE_ANON_KEY,
+        Authorization: "Bearer " + token,
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({ asset }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (r.ok) return { logged: true };
+    let body = "";
+    try { body = (await r.text()).slice(0, 200); } catch (e) {}
+    return { logged: false, logError: "analysis_log " + r.status + " " + body };
+  } catch (e) {
+    return { logged: false, logError: "analysis_log fetch: " + String(e && e.message || e) };
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
@@ -102,7 +127,7 @@ export default async function handler(req, res) {
     // Серверийн талын баталгаажуулалт
     const n = k => Number(r[k]);
     const dir = String(r.direction).toUpperCase();
-    if (dir === "NO_TRADE") return res.status(200).json({ ok: true, result: { direction: "NO_TRADE", confidence: Math.round(n("confidence")) || 0, tags: r.tags || [], check1_title: r.check1_title, check1_desc: r.check1_desc, check2_title: r.check2_title, check2_desc: r.check2_desc } });
+    if (dir === "NO_TRADE") { const lg = await logAnalysis(req, asset); return res.status(200).json({ ok: true, ...lg, result: { direction: "NO_TRADE", confidence: Math.round(n("confidence")) || 0, tags: r.tags || [], check1_title: r.check1_title, check1_desc: r.check1_desc, check2_title: r.check2_title, check2_desc: r.check2_desc } }); }
 
     const [entry, sl, tp1, tp2] = ["entry", "sl", "tp1", "tp2"].map(n);
     if ([entry, sl, tp1, tp2].some(v => !isFinite(v) || v <= 0))
@@ -112,8 +137,10 @@ export default async function handler(req, res) {
     if (!okBuy && !okSell) return res.status(200).json({ ok: false, reason: "AI-ийн түвшин логикгүй байна, дахин оролдоно уу" });
 
     const rr = (Math.abs(tp1 - entry) / Math.abs(entry - sl)).toFixed(2);
+    const lg = await logAnalysis(req, asset);
     return res.status(200).json({
       ok: true,
+      ...lg,
       result: {
         direction: dir,
         confidence: Math.max(0, Math.min(100, Math.round(n("confidence")))),
