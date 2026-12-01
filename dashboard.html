@@ -248,6 +248,23 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 #stryxBottomNav a span:first-child{font-size:19px;line-height:1}
 #stryxBottomNav a.active{color:var(--cy2)}
 
+/* ---------- KPI tile дүүргэлт ---------- */
+.kpis .tile{display:flex;flex-direction:column}
+.tile__push{margin-top:auto!important;padding-top:10px}
+.sessdots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.sessdots span{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 0;border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--dim);background:rgba(4,6,11,.5);transition:.3s}
+.sessdots span i{width:6px;height:6px;border-radius:50%;background:#475569}
+.sessdots span.on{color:var(--green);border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.07)}
+.sessdots span.on i{background:var(--green);box-shadow:0 0 8px var(--green)}
+.wk{margin-top:14px}
+.wk__row{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:6px 0}
+.wk__row b{color:var(--gold2)}
+.bar.bar--gold{background:rgba(255,255,255,.07);box-shadow:none}
+.bar--gold>div{background:linear-gradient(90deg,var(--cy),var(--gold2))!important;box-shadow:0 0 10px rgba(25,227,197,.4)!important}
+.kzrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(4,6,11,.5);font-family:var(--mono);font-size:11px;margin-top:6px}
+.kzrow b{color:var(--text)}.kzrow span{color:var(--dim)}.kzrow em{font-style:normal;font-weight:700;color:var(--amber)}
+.kzrow.on{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.06)}.kzrow.on em{color:var(--green)}
+
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
   .kpis{grid-template-columns:1fr 1fr}
@@ -294,8 +311,9 @@ window.stryxTime = (function () {
   const WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   const MN = { Sun: "Ням", Mon: "Даваа", Tue: "Мягмар", Wed: "Лхагва", Thu: "Пүрэв", Fri: "Баасан", Sat: "Бямба" };
 
+  const FMT = {};
   function parts(ms, tz) {
-    const f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const f = FMT[tz] || (FMT[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }));
     const o = {};
     f.formatToParts(new Date(ms)).forEach(p => { o[p.type] = p.value; });
     return o;
@@ -364,13 +382,35 @@ window.stryxTime = (function () {
     }
     return out.sort((a, b) => a.st - b.st);
   }
-  return { isClosed, nextOpenText, sessionOpen, sessionRangeUB, kzList };
+  // Долоо хоногийн нээлттэй үе (кэштэй)
+  let _wk = { t: 0, r: null };
+  function weekInfo(nowMs) {
+    nowMs = nowMs || Date.now();
+    const r0 = _wk.r;
+    if (r0 && Math.abs(nowMs - _wk.t) < 60000 && (r0.open ? nowMs < r0.end : nowMs < r0.nextOpen)) return r0;
+    const step = 900000; let r;
+    if (isClosed(nowMs)) {
+      let t = Math.ceil(nowMs / step) * step;
+      for (let i = 0; i < 700 && isClosed(t); i++) t += step;
+      r = { open: false, nextOpen: t };
+    } else {
+      let st = Math.floor(nowMs / step) * step;
+      for (let i = 0; i < 700 && !isClosed(st - step); i++) st -= step;
+      let en = Math.ceil(nowMs / step) * step;
+      for (let i = 0; i < 700 && !isClosed(en); i++) en += step;
+      r = { open: true, start: st, end: en };
+    }
+    _wk = { t: nowMs, r };
+    return r;
+  }
+  return { isClosed, nextOpenText, sessionOpen, sessionRangeUB, kzList, weekInfo };
 })();
 window.stryxIsWeekend = window.stryxTime.isClosed;
 window.stryxNextOpenText = window.stryxTime.nextOpenText;
 window.stryxSessionOpen = window.stryxTime.sessionOpen;
 window.stryxSessionRangeUB = window.stryxTime.sessionRangeUB;
 window.stryxKzList = window.stryxTime.kzList;
+window.stryxWeekInfo = window.stryxTime.weekInfo;
 </script>
 
 <!-- ========================= TOP BAR ========================= -->
@@ -454,16 +494,30 @@ window.stryxKzList = window.stryxTime.kzList;
     </article>
 
     <article class="tile">
-      <div class="tile__label">🌍 ЗАХ ЗЭЭЛ</div>
+      <div class="tile__label"><span>🌍 ЗАХ ЗЭЭЛ</span><span id="liq-pill" class="pill">—</span></div>
       <div class="kpi-big mid" id="hero-market">—</div>
       <div class="tile__note" id="hero-market-sub">&nbsp;</div>
-      <div class="tile__note" data-i18n="live_gold_price">Алтны зах зээлийн бодит үнэ</div>
+      <div class="sessdots" id="sessDots">
+        <span data-s="syd"><i></i>SYD</span><span data-s="tyo"><i></i>TYO</span><span data-s="ldn"><i></i>LDN</span><span data-s="nyc"><i></i>NYC</span>
+      </div>
+      <div class="wk">
+        <div class="wk__row"><span>ДОЛОО ХОНОГИЙН ЯВЦ</span><b id="wk-pct">—</b></div>
+        <div class="bar bar--gold"><div id="wk-bar" style="width:0%"></div></div>
+        <div class="wk__row"><span id="wk-label">Хаалт хүртэл</span><b id="wk-count">—</b></div>
+      </div>
+      <div class="tile__note tile__push" data-i18n="live_gold_price">Алтны зах зээлийн бодит үнэ</div>
     </article>
 
     <article class="tile" id="hero-kz-tile">
       <div class="tile__label"><span id="hero-kz-label">⏰ ДАРААГИЙН KILLZONE</span></div>
       <div class="kpi-big" id="hero-kz">--:--:--</div>
       <div class="tile__note" id="hero-kz-sub">&nbsp;</div>
+      <div class="wk">
+        <div class="wk__row"><span id="kz-bar-label">—</span><b></b></div>
+        <div class="bar bar--gold"><div id="kz-bar" style="width:0%"></div></div>
+      </div>
+      <div id="kzList"></div>
+      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орно</div>
     </article>
 
     <article class="tile" id="radar-tile">
@@ -543,13 +597,8 @@ window.stryxKzList = window.stryxTime.kzList;
     </div>
 
     <div class="panel">
-      <div class="panel__head"><div class="panel__title" data-i18n="vip_title">🔒 VIP SIGNAL</div></div>
-      <div class="mini"><span data-i18n="vip_active_signal">ACTIVE XAUUSD VIP SIGNAL</span></div>
-      <div class="vip-prev">
-        <div class="vip-blur">🥇 XAUUSD <b>BUY</b><br>📌 Entry: 2,3XX.XX<br>🎯 TP: 2,4XX.XX<br>🛑 SL: 2,3XX.XX<br>📊 Confidence: 92%</div>
-        <div class="vip-lock"><span>🔒</span><span data-i18n="vip_locked">VIP ГИШҮҮДЭД НЭЭЛТТЭЙ</span></div>
-      </div>
-      <a href="vip.html" class="btn btn--gold" style="width:100%;margin-top:12px" data-i18n="vip_join">🔒 VIP ГИШҮҮДЭД НЭГДЭХ</a>
+      <div class="panel__head"><div class="panel__title">⌁ SYSTEM LOG</div><span class="pill ok">● LIVE</span></div>
+      <div id="sysLog"></div>
     </div>
 
     <div class="panel">
@@ -566,8 +615,13 @@ window.stryxKzList = window.stryxTime.kzList;
     </div>
 
     <div class="panel">
-      <div class="panel__head"><div class="panel__title">⌁ SYSTEM LOG</div><span class="pill ok">● LIVE</span></div>
-      <div id="sysLog"></div>
+      <div class="panel__head"><div class="panel__title" data-i18n="vip_title">🔒 VIP SIGNAL</div></div>
+      <div class="mini"><span data-i18n="vip_active_signal">ACTIVE XAUUSD VIP SIGNAL</span></div>
+      <div class="vip-prev">
+        <div class="vip-blur">🥇 XAUUSD <b>BUY</b><br>📌 Entry: 2,3XX.XX<br>🎯 TP: 2,4XX.XX<br>🛑 SL: 2,3XX.XX<br>📊 Confidence: 92%</div>
+        <div class="vip-lock"><span>🔒</span><span data-i18n="vip_locked">VIP ГИШҮҮДЭД НЭЭЛТТЭЙ</span></div>
+      </div>
+      <a href="vip.html" class="btn btn--gold" style="width:100%;margin-top:12px" data-i18n="vip_join">🔒 VIP ГИШҮҮДЭД НЭГДЭХ</a>
     </div>
   </section>
 
@@ -712,6 +766,81 @@ updateGlobalClocks();
   }
   updKz();
   setInterval(updKz, 1000);
+})();
+</script>
+
+
+<!-- ===== KPI tile дүүргэлт: зах зээлийн явц + Killzone хуваарь ===== -->
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  function fmtFull(ms) {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(t / 86400), h = Math.floor((t % 86400) / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+    return (d > 0 ? d + "ө " : "") + pad(h) + ":" + pad(m) + ":" + pad(sec);
+  }
+  function fmtShort(ms) {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(t / 86400), h = Math.floor((t % 86400) / 3600), m = Math.floor((t % 3600) / 60);
+    return (d > 0 ? d + "ө " : "") + h + "ц " + pad(m) + "м";
+  }
+
+  // ---- Зах зээлийн tile ----
+  const ids = ["syd", "tyo", "ldn", "nyc"];
+  function updMarketExtra() {
+    const now = Date.now(), wk = window.stryxIsWeekend();
+    const open = ids.filter(id => window.stryxSessionOpen(id));
+    ids.forEach(id => { const el = document.querySelector('#sessDots [data-s="' + id + '"]'); if (el) el.classList.toggle("on", open.includes(id)); });
+
+    const pill = $("liq-pill");
+    if (pill) {
+      const ldn = open.includes("ldn"), nyc = open.includes("nyc");
+      let txt, ok = true;
+      if (wk) { txt = "⏸ CLOSED"; ok = false; }
+      else if (ldn && nyc) txt = "🔥 HIGH LIQUIDITY";
+      else if (ldn || nyc) txt = "● ACTIVE";
+      else if (open.length) { txt = "◔ LOW LIQUIDITY"; ok = false; }
+      else { txt = "○ QUIET"; ok = false; }
+      pill.textContent = txt; pill.className = "pill" + (ok ? " ok" : "");
+    }
+
+    const w = window.stryxWeekInfo(now);
+    const pct = w.open ? Math.max(0, Math.min(100, (now - w.start) / (w.end - w.start) * 100)) : 0;
+    $("wk-bar").style.width = pct.toFixed(1) + "%";
+    $("wk-pct").textContent = w.open ? pct.toFixed(0) + "%" : "—";
+    $("wk-label").textContent = w.open ? "Долоо хоногийн хаалт хүртэл" : "Зах зээл нээгдэх хүртэл";
+    $("wk-count").textContent = fmtFull((w.open ? w.end : w.nextOpen) - now);
+  }
+  updMarketExtra();
+  setInterval(updMarketExtra, 1000);
+
+  // ---- Killzone tile ----
+  function updKzExtra() {
+    const now = Date.now();
+    const all = window.stryxKzList(now).filter(k => k.en > now);
+    const list = $("kzList"); if (!list) return;
+    const picks = ["LONDON", "NEW YORK"].map(n => all.find(k => k.n === n)).filter(Boolean).sort((a, b) => a.st - b.st);
+    list.textContent = "";
+    picks.forEach(k => {
+      const active = k.st <= now;
+      const row = document.createElement("div"); row.className = "kzrow" + (active ? " on" : "");
+      const b = document.createElement("b"); b.textContent = k.n === "LONDON" ? "London" : "New York";
+      const sp = document.createElement("span"); sp.textContent = k.ub + " УБ";
+      const em = document.createElement("em"); em.textContent = active ? "● ИДЭВХТЭЙ" : fmtShort(k.st - now);
+      row.appendChild(b); row.appendChild(sp); row.appendChild(em); list.appendChild(row);
+    });
+    const nxt = all[0];
+    if (nxt) {
+      let pct, label;
+      if (nxt.st <= now) { pct = (now - nxt.st) / (nxt.en - nxt.st) * 100; label = "KILLZONE ЯВЦ"; }
+      else { pct = 100 - Math.min(100, (nxt.st - now) / (6 * 3600e3) * 100); label = "ЭХЛЭХ ХҮРТЭЛ (6ц-ээс)"; }
+      $("kz-bar").style.width = pct.toFixed(1) + "%";
+      $("kz-bar-label").textContent = label + " · " + Math.round(pct) + "%";
+    }
+  }
+  updKzExtra();
+  setInterval(updKzExtra, 5000);
 })();
 </script>
 
