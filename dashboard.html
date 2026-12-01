@@ -25,14 +25,14 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#1c2a3f;border-radius:4px}
 
 /* ---------- Background ---------- */
-.aurora{position:fixed;inset:-25%;z-index:-3;pointer-events:none;
+.aurora{position:fixed;inset:-10%;z-index:-3;pointer-events:none;
   background:radial-gradient(40% 35% at 25% 20%,rgba(25,227,197,.13),transparent 70%),radial-gradient(35% 30% at 78% 30%,rgba(139,92,246,.12),transparent 70%),radial-gradient(40% 35% at 55% 85%,rgba(212,175,55,.10),transparent 70%);
-  animation:drift 38s ease-in-out infinite alternate;will-change:transform}
+  animation:drift 60s ease-in-out infinite alternate;will-change:transform}
 @keyframes drift{0%{transform:translate3d(-3%,-2%,0) rotate(0)}100%{transform:translate3d(4%,3%,0) rotate(6deg)}}
 .gridfx{position:fixed;inset:0;z-index:-2;pointer-events:none;
   background-image:linear-gradient(rgba(120,165,210,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,165,210,.05) 1px,transparent 1px);background-size:48px 48px;
   -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 25%,#000,transparent 85%);mask-image:radial-gradient(ellipse 90% 70% at 50% 25%,#000,transparent 85%)}
-#bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
+#bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5}
 
 /* ---------- Top bar ---------- */
 .topbar{position:sticky;top:0;z-index:200;background:rgba(4,6,11,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
@@ -74,7 +74,7 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 .sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
 
 /* Glass surfaces */
-.tile,.panel,.card{position:relative;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r);padding:16px;transition:border-color .25s,transform .25s,box-shadow .25s;overflow:hidden}
+.tile,.panel,.card{position:relative;background:rgba(10,16,27,.84);border:1px solid var(--line);border-radius:var(--r);padding:16px;transition:border-color .25s,transform .25s,box-shadow .25s;overflow:hidden}
 .tile:hover,.panel:hover{border-color:var(--line2)}
 .tile::after,.panel::after,.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(25,227,197,.12),transparent 65%)}
 .tile:hover::after,.panel:hover::after,.card:hover::before{opacity:1}
@@ -87,14 +87,14 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 .pill.ok{color:var(--green);background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3)}
 
 /* Rotating gradient border (featured) */
-.glow{border:1px solid transparent;background:linear-gradient(#0A101B,#0A101B) padding-box,conic-gradient(from var(--ang),rgba(25,227,197,0),rgba(25,227,197,.9),rgba(212,175,55,.9),rgba(139,92,246,.6),rgba(25,227,197,0) 70%) border-box;animation:spin 7s linear infinite}
+.glow{border:1px solid transparent;background:linear-gradient(#0A101B,#0A101B) padding-box,conic-gradient(from 200deg,rgba(25,227,197,.05),rgba(25,227,197,.8),rgba(212,175,55,.8),rgba(139,92,246,.5),rgba(25,227,197,.05) 70%) border-box}
 @keyframes spin{to{--ang:360deg}}
 
 /* ---------- Hero ---------- */
 .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;padding:22px 26px;min-height:270px}
 .hero__eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cy2);display:flex;align-items:center;gap:8px}
 .hero__eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s infinite}
-.hero__title{font-family:var(--fut);font-weight:900;font-size:44px;line-height:1.08;letter-spacing:3px;margin:10px 0 6px;background:linear-gradient(100deg,#fff 0%,var(--cy2) 35%,var(--gold2) 65%,#fff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+.hero__title{font-family:var(--fut);font-weight:900;font-size:44px;line-height:1.08;letter-spacing:3px;margin:10px 0 6px;background:linear-gradient(100deg,#fff 0%,var(--cy2) 35%,var(--gold2) 65%,#fff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 14s linear infinite}
 .hero__title span{display:block;font-size:.62em;letter-spacing:8px;font-weight:600}
 @keyframes shine{to{background-position:220% center}}
 .hero__type{font-family:var(--mono);font-size:13px;color:var(--muted);min-height:20px}
@@ -846,20 +846,23 @@ updateGlobalClocks();
 <!-- ===== Амьд визуал: тоо тоолох, mini radar өнгө, spotlight, typing, particles ===== -->
 <script>
 (function () {
-  // Count-up
+  // Count-up (өөрийн бичилтийг observer-аас салгаж, давталт үүсгэхгүй)
   document.querySelectorAll(".stat-users,.stat-online,.stat-analyses").forEach(el => {
-    el._shown = null;
-    new MutationObserver(() => {
+    let shown = null, raf = 0;
+    const obs = new MutationObserver(() => {
       const n = parseInt(el.textContent.replace(/[^0-9]/g, ""), 10);
-      if (isNaN(n) || n === el._shown) return;
-      const from = el._shown == null ? 0 : el._shown, t0 = performance.now(), dur = 900;
-      el._shown = n;
+      if (isNaN(n) || n === shown) return;
+      const from = shown == null ? 0 : shown, t0 = performance.now(), dur = 800;
+      shown = n;
+      cancelAnimationFrame(raf);
       (function step(t) {
         const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(from + (n - from) * e);
-        if (k < 1) requestAnimationFrame(step);
+        el.textContent = String(Math.round(from + (n - from) * e));
+        obs.takeRecords();            // өөрийн өөрчлөлтийг устгана -> дахин идэвхжихгүй
+        if (k < 1) raf = requestAnimationFrame(step);
       })(t0);
-    }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+    obs.observe(el, { childList: true, characterData: true, subtree: true });
   });
 
   // Mini radar өнгө = bias өнгө
@@ -897,13 +900,13 @@ updateGlobalClocks();
     const ctx = cv.getContext("2d"); let W, H, P = [];
     function rs() {
       W = cv.width = innerWidth; H = cv.height = innerHeight;
-      P = Array.from({ length: 48 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, g: Math.random() < .22 }));
+      P = Array.from({ length: 32 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, g: Math.random() < .22 }));
     }
     rs(); addEventListener("resize", rs);
     let last = 0;
     (function f(t) {
       requestAnimationFrame(f);
-      if (document.hidden || t - last < 34) return; last = t;
+      if (document.hidden || t - last < 42) return; last = t;
       ctx.clearRect(0, 0, W, H);
       for (let i = 0; i < P.length; i++) {
         const a = P[i]; a.x += a.vx; a.y += a.vy;
