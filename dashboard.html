@@ -248,61 +248,16 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 #stryxBootLog{width:90%;max-width:520px;border:1px solid rgba(25,227,197,.35);border-radius:12px;padding:22px;font-size:13px;line-height:1.9;background:rgba(25,227,197,.04);box-shadow:0 0 50px rgba(25,227,197,.18)}
 
 /* Bottom nav */
-#stryxBottomNav{display:none;position:fixed;left:0;right:0;bottom:0;height:60px;z-index:9500;background:rgba(4,6,11,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line2);justify-content:space-around}
-#stryxBottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:10px;font-weight:700}
-#stryxBottomNav a span:first-child{font-size:19px;line-height:1}
+#stryxBottomNav{display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:66px;z-index:9500;background:rgba(8,12,20,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:22px;box-shadow:0 12px 32px rgba(0,0,0,.6),0 0 26px rgba(25,227,197,.10);padding:0 6px;justify-content:space-around;align-items:stretch}
+#stryxBottomNav::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--cy),var(--gold),transparent);opacity:.6}
+#stryxBottomNav a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--dim);font-size:9.5px;font-weight:700;letter-spacing:.7px;transition:color .25s,transform .2s;-webkit-tap-highlight-color:transparent}
+#stryxBottomNav a svg{width:24px;height:24px;transition:transform .25s,filter .25s}
+#stryxBottomNav a:active{transform:scale(.92)}
+#stryxBottomNav a.admin{color:var(--gold2)}
 #stryxBottomNav a.active{color:var(--cy2)}
-
-/* ---------- AI Scanner: Quantum Vision Core ---------- */
-.visioncore{position:relative;z-index:1;width:100%;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(25,227,197,.28)}
-.visioncore canvas{display:block;width:100%;height:84px}
-.visioncore__cap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--cy2);margin-top:4px;letter-spacing:.4px}
-.visioncore__cap span:last-child{color:var(--gold2)}
-
-/* ---------- Featured картын дүүргэлт ---------- */
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
-.chips span{font-family:var(--mono);font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);letter-spacing:.4px}
-.mini-chat{display:flex;flex-direction:column;justify-content:center;gap:8px;margin-top:8px;flex:1}
-.bub{max-width:94%;padding:7px 10px;border-radius:10px;font-size:11.5px;line-height:1.4}
-.bub--u{align-self:flex-end;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3);color:var(--gold2);transition:opacity .35s}
-.bub--ai{align-self:flex-start;background:rgba(25,227,197,.07);border:1px solid rgba(25,227,197,.25);color:var(--cy2);transition:opacity .35s;min-height:32px}
-.typing i{display:inline-block;width:5px;height:5px;margin:0 2px;border-radius:50%;background:var(--cy2);animation:typ 1.2s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes typ{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.simwrap{position:relative;flex:1 1 54px;min-height:54px;margin-top:8px}
-.simcv{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;background:rgba(4,6,11,.55);border:1px solid var(--line)}
-.sim-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.sim-stats div{border:1px solid var(--line);background:rgba(4,6,11,.5);border-radius:8px;padding:6px 8px}
-.sim-stats small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.8px;color:var(--dim)}
-.sim-stats b{font-family:var(--fut);font-size:12px;color:var(--gold2)}
-.sim-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--muted)}
-.tg{font-weight:800;padding:2px 7px;border-radius:5px}
-.tg--buy{color:var(--green);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35)}
-.tg--sell{color:var(--red);background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35)}
-.ladder{display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;margin-top:8px;flex:1}
-.hm-near{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold2);margin-top:6px;min-height:15px}
-.lv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;padding:5px 9px;border-radius:7px;border:1px solid var(--line);border-left-width:3px;background:rgba(4,6,11,.5)}
-.lv span{color:var(--dim);font-weight:700;min-width:62px}.lv b{color:var(--text)}.lv em{font-style:normal;font-size:10px;color:var(--dim);min-width:58px;text-align:right}
-.lv.hi{border-left-color:var(--red)}.lv.lo{border-left-color:var(--green)}.lv.op{border-left-color:var(--gold)}
-.lv.px{border-color:rgba(25,227,197,.55);background:rgba(25,227,197,.09)}.lv.px b{color:var(--cy2)}
-.hm-note{font-size:10px;color:var(--dim);margin-top:6px;font-family:var(--mono)}
-
-/* ---------- KPI tile дүүргэлт ---------- */
-.kpis .tile{display:flex;flex-direction:column}
-.tile__push{margin-top:auto!important;padding-top:10px}
-.sessdots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
-.sessdots span{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 0;border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--dim);background:rgba(4,6,11,.5);transition:.3s}
-.sessdots span i{width:6px;height:6px;border-radius:50%;background:#475569}
-.sessdots span.on{color:var(--green);border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.07)}
-.sessdots span.on i{background:var(--green);box-shadow:0 0 8px var(--green)}
-.wk{margin-top:14px}
-.wk__row{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:6px 0}
-.wk__row b{color:var(--gold2)}
-.bar.bar--gold{background:rgba(255,255,255,.07);box-shadow:none}
-.bar--gold>div{background:linear-gradient(90deg,var(--cy),var(--gold2))!important;box-shadow:0 0 10px rgba(25,227,197,.4)!important}
-.kzrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(4,6,11,.5);font-family:var(--mono);font-size:11px;margin-top:6px}
-.kzrow b{color:var(--text)}.kzrow span{color:var(--dim)}.kzrow em{font-style:normal;font-weight:700;color:var(--amber)}
-.kzrow.on{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.06)}.kzrow.on em{color:var(--green)}
+#stryxBottomNav a.active svg{transform:translateY(-2px);filter:drop-shadow(0 0 7px rgba(25,227,197,.75))}
+#stryxBottomNav a.active::before{content:"";position:absolute;top:0;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 5px 5px;background:linear-gradient(90deg,var(--cy),var(--gold2));box-shadow:0 0 12px var(--cy)}
+#stryxBottomNav a.active::after{content:"";position:absolute;inset:6px 4px;border-radius:14px;background:radial-gradient(circle at 50% 0%,rgba(25,227,197,.16),transparent 70%);pointer-events:none}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
@@ -315,7 +270,7 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
   .hero{grid-template-columns:1fr}.orb{display:none}
 }
 @media (max-width:700px){
-  body{padding-bottom:70px}
+  body{padding-bottom:92px}
   #stryxBottomNav{display:flex}
   .topbar__inner{padding:9px 12px;gap:10px}
   .brand__text small{display:none}.user{display:none}
@@ -329,8 +284,8 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
   .four{grid-template-columns:1fr}
   .chart iframe{min-height:380px}
   .nm__body{flex-direction:column;align-items:stretch}.nm canvas{width:100%}
-  .admin-fab{bottom:74px;right:12px;padding:8px 12px}
-  #stryxAudioToggle{bottom:74px;left:12px}#stryxKzBtn{bottom:110px;left:12px}
+  .admin-fab{bottom:92px;right:12px;padding:8px 12px}
+  #stryxAudioToggle{bottom:92px;left:12px}#stryxKzBtn{bottom:128px;left:12px}
   #bgfx{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aurora,#bgfx{display:none}}
@@ -558,11 +513,11 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar bar--gold"><div id="kz-bar" style="width:0%"></div></div>
       </div>
       <div id="kzList"></div>
-      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орох</div>
+      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орно</div>
     </article>
 
     <article class="tile" id="radar-tile">
-      <div class="tile__label"><span>🎯 SNIPER RADAR (STRYX)</span><span id="radar-pill" class="pill">⏸️ STANDBY</span></div>
+      <div class="tile__label"><span>🎯 SNIPER RADAR (MT5)</span><span id="radar-pill" class="pill">⏸️ STANDBY</span></div>
       <div class="biasrow">
         <svg id="miniRadar" viewBox="0 0 58 58" aria-hidden="true">
           <circle cx="29" cy="29" r="26" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
@@ -585,7 +540,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
     <a href="heatmap.html" class="card"><div class="icon"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.15"/><rect x="16" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.3"/><rect x="26" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.55"/><rect x="36" y="6" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.2"/><rect x="6" y="16" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.3"/><rect x="16" y="16" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.7"/><rect x="26" y="16" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.9"/><rect x="36" y="16" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.4"/><rect x="6" y="26" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.2"/><rect x="16" y="26" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.5"/><rect x="26" y="26" width="8" height="8" rx="1.6" fill="#EF4444" opacity="1"/><rect x="36" y="26" width="8" height="8" rx="1.6" fill="#F0CE6E" opacity="0.6"/><rect x="6" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.1"/><rect x="16" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.25"/><rect x="26" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.4"/><rect x="36" y="36" width="8" height="8" rx="1.6" fill="#19E3C5" opacity="0.15"/></svg></div><h2>LIQUIDITY HEATMAP</h2><p>Том банкуудын стоп бөөгнөрөл ба AI Magnet бүс илрүүлэгч</p>
       <div class="ladder" id="hmLadder"></div>
       <div class="hm-near" id="hmNear"></div>
-      <div class="hm-note" id="hmNote">STRYXZONE түвшин хүлээж байна...</div>
+      <div class="hm-note" id="hmNote">MT5 түвшин хүлээж байна...</div>
       <div class="chips"><span>BSL / SSL</span><span>STOP CLUSTER</span><span>MAGNET</span></div>
     </a>
     <a href="mentor.html" class="card"><div class="icon"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="url(#icoG)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -617,7 +572,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <path d="M9 24h30" stroke-dasharray="2 3" opacity=".6"/>
       </svg></div>
       <h2>STRYX AI CHART SCANNER</h2>
-      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай.</p>
+      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай. Санхүүгийн зөвлөгөө биш.</p>
       <div class="scan-meta"><span class="scan-tag on">● AI ONLINE</span><span class="scan-tag">⚡ ~10–30 СЕК</span><span class="scan-tag">SMC VISION</span></div>
       <div class="visioncore">
         <canvas id="visionCanvas"></canvas>
@@ -652,7 +607,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar-labels"><span style="color:#22C55E">BUY: <span id="mom-buy">—</span></span><span style="color:#EF4444">SELL: <span id="mom-sell">—</span></span></div>
         <div class="bar"><div id="mom-bar"></div></div>
         <div id="mom-state" style="font-size:12px;font-weight:700;color:#94A3B8;margin-top:10px">⏳ Өгөгдөл цуглуулж байна...</div>
-        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, Order flow.</div>
+        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, жинхэнэ order flow биш.</div>
       </div>
 
       <div id="stryx-neural-mount"></div>
@@ -734,11 +689,11 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
 <a class="admin-fab" href="https://t.me/Stryx_golzonetrader" target="_blank" data-i18n="contact_admin">📱 Админтай холбогдох</a>
 
 <nav id="stryxBottomNav">
-  <a href="dashboard.html" data-nav="dashboard"><span>🏠</span><span>НҮҮР</span></a>
-  <a href="analyzer.html" data-nav="analyzer"><span>🤖</span><span>SCANNER</span></a>
-  <a href="mentor.html" data-nav="mentor"><span>🧠</span><span>MENTOR</span></a>
-  <a href="simulator.html" data-nav="simulator"><span>🎮</span><span>SIM</span></a>
-  <a href="https://t.me/Stryx_golzonetrader" target="_blank"><span>💬</span><span>АДМИН</span></a>
+  <a href="dashboard.html" data-nav="dashboard"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="9" rx="3"/><rect x="27" y="21" width="15" height="21" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/></svg><span>НҮҮР</span></a>
+  <a href="analyzer.html" data-nav="analyzer"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><path d="M17 17v14M24 13v20M31 19v12"/><rect x="14.5" y="21" width="5" height="7" rx="1"/><rect x="21.5" y="18" width="5" height="10" rx="1"/><rect x="28.5" y="23" width="5" height="5" rx="1"/></svg><span>SCANNER</span></a>
+  <a href="mentor.html" data-nav="mentor"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="38" height="28" rx="7"/><path d="M15 34v8l9-8"/><circle cx="16" cy="20" r="2.4"/><circle cx="24" cy="13.5" r="2.4"/><circle cx="32" cy="20" r="2.4"/><circle cx="24" cy="26.5" r="2.4"/><path d="M17.8 18.6l4.4-3.7M25.8 14.9l4.4 3.7M30.2 21.8l-4.4 3.4M22.2 25.2l-4.4-3.4"/></svg><span>MENTOR</span></a>
+  <a href="simulator.html" data-nav="simulator"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="8" stroke-dasharray="3 3"/><path d="M24 3v9M24 36v9M3 24h9M36 24h9"/><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"/></svg><span>SIM</span></a>
+  <a href="https://t.me/Stryx_golzonetrader" target="_blank" class="admin"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M43 6L5 21l14 6 6 15z"/><path d="M19 27L43 6"/></svg><span>АДМИН</span></a>
 </nav>
 
 <div id="stryxBootOverlay"><div id="stryxBootLog"></div></div>
@@ -1431,7 +1386,7 @@ updateGlobalClocks();
   // Typing
   const tEl = document.getElementById("heroType");
   if (tEl) {
-    const msgs = ["Smart Money Concepts • Liquidity • Order Blocks", "OANDA бодит ханш • STRYXZONE bias • Myfxbook sentiment", "AI Chart Scanner: Entry / SL / TP хэдхэн секундэд", "Эрсдэлээ удирд — нэг арилжаанд 1%"];
+    const msgs = ["Smart Money Concepts • Liquidity • Order Blocks", "OANDA бодит ханш • MT5 bias • Myfxbook sentiment", "AI Chart Scanner: Entry / SL / TP хэдхэн секундэд", "Эрсдэлээ удирд — нэг арилжаанд 1%"];
     let mi = 0, ci = 0, del = false;
     (function tick() {
       const m = msgs[mi];
@@ -1472,7 +1427,7 @@ updateGlobalClocks();
 })();
 </script>
 
-<!-- Radar (DEMO) + Sentiment (Myfxbook) + Momentum (OANDA үнэ) -->
+<!-- Radar (STRYX) + Sentiment (Myfxbook) + Momentum (OANDA үнэ) -->
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -1528,7 +1483,7 @@ updateGlobalClocks();
       ...c, pill: "● LIVE",
       text: b === "BUY" ? "🟢 BULLISH / BUY" : b === "SELL" ? "🔴 BEARISH / SELL" : "⚪ NEUTRAL / WAIT",
       score: (biasRow.score > 0 ? "+" : "") + biasRow.score + " / 100",
-      upd: hhmm(ts), state: "⚡ STRYXZONE LIVE", reasons: (biasRow.reasons || []).slice(0, 4)
+      upd: hhmm(ts), state: "⚡ MT5 LIVE", reasons: (biasRow.reasons || []).slice(0, 4)
     });
   }
 
@@ -1903,7 +1858,7 @@ document.querySelectorAll("button, a").forEach(el => {
         <div class="kv"><span>Momentum Score</span><b id="nmConf">—</b></div>
       </div>
     </div>
-    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт.</div>
+    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.</div>
   `;
 
   const mount = document.getElementById("stryx-neural-mount");
@@ -1979,7 +1934,7 @@ document.querySelectorAll("button, a").forEach(el => {
       if (confEl) confEl.textContent = `${score} / 100`;
       if (insEl) {
         insEl.innerHTML = isBull
-          ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum.`
+          ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum, арилжааны дохио биш.`
           : `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ доошоо чиглэж байна. Ойролцоох доод түвшин <b>$${target}</b>. Sweep + CHoCH батлагдахыг хүлээнэ үү. Энэ нь арилжааны дохио биш.`;
       }
     } catch (e) {}
