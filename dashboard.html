@@ -580,7 +580,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
     </article>
 
     <article class="tile" id="hero-kz-tile">
-      <div class="tile__label"><span id="hero-kz-label">⏰ ДАРААГИЙН KILLZONE</span></div>
+      <div class="tile__label"><span id="hero-kz-label">⌬ ДАРААГИЙН KILLZONE</span></div>
       <div class="kpi-big" id="hero-kz">--:--:--</div>
       <div class="tile__note" id="hero-kz-sub">&nbsp;</div>
       <div class="wk">
@@ -862,7 +862,7 @@ updateGlobalClocks();
       sub.textContent = "Дуусахад үлдсэн • " + k.s.ub + " УБ";
       tile.classList.add("kz-hot", "glow");
     } else {
-      label.textContent = "⏰ " + k.s.n + " KILLZONE ХҮРТЭЛ";
+      label.textContent = "⌬ " + k.s.n + " KILLZONE ХҮРТЭЛ";
       big.textContent = fmt(k.st - now);
       sub.textContent = k.s.ub + " УБ цаг";
       const hot = k.st - now < 5 * 60000;
