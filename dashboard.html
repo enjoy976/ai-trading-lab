@@ -610,7 +610,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar bar--gold"><div id="kz-bar" style="width:0%"></div></div>
       </div>
       <div id="kzList"></div>
-      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орно</div>
+      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орох</div>
     </article>
 
     <article class="tile" id="radar-tile">
@@ -669,7 +669,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <path d="M9 24h30" stroke-dasharray="2 3" opacity=".6"/>
       </svg></div>
       <h2>STRYX AI CHART SCANNER</h2>
-      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай. Санхүүгийн зөвлөгөө биш.</p>
+      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай.</p>
       <div class="scan-meta"><span class="scan-tag on">● AI ONLINE</span><span class="scan-tag">⚡ ~10–30 СЕК</span><span class="scan-tag">SMC VISION</span></div>
       <div class="visioncore">
         <canvas id="visionCanvas"></canvas>
@@ -706,7 +706,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar-labels"><span style="color:#22C55E">BUY: <span id="mom-buy">—</span></span><span style="color:#EF4444">SELL: <span id="mom-sell">—</span></span></div>
         <div class="bar"><div id="mom-bar"></div></div>
         <div id="mom-state" style="font-size:12px;font-weight:700;color:#94A3B8;margin-top:10px">⏳ Өгөгдөл цуглуулж байна...</div>
-        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, жинхэнэ order flow биш.</div>
+        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, Order flow.</div>
       </div>
 
       <div id="stryx-neural-mount"></div>
@@ -1995,7 +1995,7 @@ document.querySelectorAll("button, a").forEach(el => {
   neuralWrapper.className = "panel nm";
   neuralWrapper.innerHTML = `
     <div class="panel__head">
-      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div></div>
+      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (STRYX)</div></div>
       <span id="neuralStatusPill" class="pill ok">● FEED SYNCED</span>
     </div>
     <div class="nm__body">
@@ -2007,7 +2007,7 @@ document.querySelectorAll("button, a").forEach(el => {
         <div class="kv"><span>Momentum Score</span><b id="nmConf">—</b></div>
       </div>
     </div>
-    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.</div>
+    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт.</div>
   `;
 
   const mount = document.getElementById("stryx-neural-mount");
@@ -2086,7 +2086,7 @@ document.querySelectorAll("button, a").forEach(el => {
       if (confEl) confEl.textContent = `${score} / 100`;
       if (insEl) {
         insEl.innerHTML = isBull
-          ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum, арилжааны дохио биш.`
+          ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum.`
           : `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ доошоо чиглэж байна. Ойролцоох доод түвшин <b>$${target}</b>. Sweep + CHoCH батлагдахыг хүлээнэ үү. Энэ нь арилжааны дохио биш.`;
       }
     } catch (e) {}
