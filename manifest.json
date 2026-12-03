@@ -1,0 +1,23 @@
+{
+  "name": "STRYX ZONE Gold Sniper",
+  "short_name": "Gold Sniper",
+  "description": "XAUUSD SMC терминал: OANDA ханш, MT5 bias, AI Chart Scanner",
+  "id": "/dashboard.html",
+  "start_url": "/dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04060B",
+  "theme_color": "#04060B",
+  "lang": "mn",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "AI Chart Scanner", "short_name": "Scanner", "url": "/analyzer.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "AI Mentor", "short_name": "Mentor", "url": "/mentor.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Simulator", "short_name": "Simulator", "url": "/simulator.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
