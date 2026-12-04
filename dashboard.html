@@ -318,6 +318,17 @@ a{color:inherit;text-decoration:none}b{font-weight:700}
 .kzrow b{color:var(--text)}.kzrow span{color:var(--dim)}.kzrow em{font-style:normal;font-weight:700;color:var(--amber)}
 .kzrow.on{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.06)}.kzrow.on em{color:var(--green)}
 
+/* ---------- Radar: timeframe chip ---------- */
+.tfrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.tfchip{border:1px solid var(--line);border-radius:9px;padding:6px 4px;text-align:center;background:rgba(4,6,11,.5);font-family:var(--mono);transition:.3s}
+.tfchip small{display:block;font-size:9px;color:var(--dim);letter-spacing:1.2px}
+.tfchip b{display:block;font-size:12px;color:var(--dim)}
+.tfchip i{display:block;font-style:normal;font-size:9.5px;color:var(--muted)}
+.tfchip.buy{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.07)}.tfchip.buy b{color:var(--green)}
+.tfchip.sell{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.07)}.tfchip.sell b{color:var(--red)}
+.tfchip.neu b{color:var(--gold2)}
+.tfalign{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px;min-height:15px;text-align:center}
+
 /* ---------- Апп суулгах зурвас ---------- */
 .installbar[hidden],.installhelp[hidden]{display:none}
 .installbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:linear-gradient(90deg,rgba(25,227,197,.14),rgba(212,175,55,.14));border-bottom:1px solid var(--line2);font-size:12px;color:var(--text)}
@@ -610,7 +621,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar bar--gold"><div id="kz-bar" style="width:0%"></div></div>
       </div>
       <div id="kzList"></div>
-      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орох</div>
+      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орно</div>
     </article>
 
     <article class="tile" id="radar-tile">
@@ -625,6 +636,8 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         </svg>
         <div id="radar-bias-box" class="biasbox"><div id="radar-bias-text" class="biasbox__text">⏳ ...</div></div>
       </div>
+      <div class="tfrow" id="radarTf"></div>
+      <div class="tfalign" id="radarAlign"></div>
       <div class="rows"><span>Оноо <b id="radar-score">—</b></span><span>Шинэ <b id="radar-updated">—</b></span></div>
       <details class="why"><summary>ШАЛТГААН</summary><div id="radar-reasons"></div></details>
       <div class="tile__foot"><span>Төлөв</span><span id="radar-state">⏸️ ХҮЛЭЭЛТИЙН ГОРИМ</span></div>
@@ -669,7 +682,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <path d="M9 24h30" stroke-dasharray="2 3" opacity=".6"/>
       </svg></div>
       <h2>STRYX AI CHART SCANNER</h2>
-      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай.</p>
+      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай. Санхүүгийн зөвлөгөө биш.</p>
       <div class="scan-meta"><span class="scan-tag on">● AI ONLINE</span><span class="scan-tag">⚡ ~10–30 СЕК</span><span class="scan-tag">SMC VISION</span></div>
       <div class="visioncore">
         <canvas id="visionCanvas"></canvas>
@@ -706,7 +719,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar-labels"><span style="color:#22C55E">BUY: <span id="mom-buy">—</span></span><span style="color:#EF4444">SELL: <span id="mom-sell">—</span></span></div>
         <div class="bar"><div id="mom-bar"></div></div>
         <div id="mom-state" style="font-size:12px;font-weight:700;color:#94A3B8;margin-top:10px">⏳ Өгөгдөл цуглуулж байна...</div>
-        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, Order flow.</div>
+        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, жинхэнэ order flow биш.</div>
       </div>
 
       <div id="stryx-neural-mount"></div>
@@ -1606,7 +1619,33 @@ updateGlobalClocks();
     (o.reasons || []).forEach(t => { const p = document.createElement("div"); p.textContent = "• " + t; rs.appendChild(p); });
   }
 
-  function renderRadar() {
+  function renderTf() {
+    const box = $("radarTf"), al = $("radarAlign");
+    if (!box) return;
+    const lv = biasRow && biasRow.levels;
+    const fresh = lv && lv.tf && !window.stryxIsWeekend() && (Date.now() - new Date(biasRow.updated_at).getTime() <= STALE_MS);
+    box.textContent = "";
+    const keys = ["H4", "H1", "M15"], cnt = { BUY: 0, SELL: 0 };
+    keys.forEach(k => {
+      const t = fresh ? lv.tf[k] : null;
+      if (t && cnt[t.bias] != null) cnt[t.bias]++;
+      const el = document.createElement("div");
+      el.className = "tfchip " + (t ? (t.bias === "BUY" ? "buy" : t.bias === "SELL" ? "sell" : "neu") : "off");
+      const sm = document.createElement("small"); sm.textContent = k;
+      const b = document.createElement("b"); b.textContent = t ? (t.bias === "BUY" ? "▲ BUY" : t.bias === "SELL" ? "▼ SELL" : "▬ WAIT") : "—";
+      const i = document.createElement("i"); i.textContent = t ? ((t.score > 0 ? "+" : "") + t.score + "%") : "";
+      el.appendChild(sm); el.appendChild(b); el.appendChild(i); box.appendChild(el);
+    });
+    if (!al) return;
+    if (!fresh) { al.textContent = ""; return; }
+    const top = cnt.BUY > cnt.SELL ? ["BUY", cnt.BUY] : cnt.SELL > cnt.BUY ? ["SELL", cnt.SELL] : null;
+    if (!top) al.textContent = "⚠ Timeframe-үүд зөрүүтэй — чиглэл тодорхойгүй";
+    else if (top[1] === 3) al.textContent = "✔ 3/3 нэг чиглэл: " + (top[0] === "BUY" ? "ӨСӨХ ▲" : "БУУРАХ ▼");
+    else al.textContent = top[1] + "/3 " + (top[0] === "BUY" ? "өсөх ▲" : "буурах ▼") + " хандлага";
+  }
+  function renderRadar() { renderRadarCore(); renderTf(); }
+
+  function renderRadarCore() {
     const GRAY = { color: "#94A3B8", bg: "rgba(148,163,184,0.12)", boxBg: "rgba(148,163,184,0.08)", boxBorder: "rgba(148,163,184,0.35)" };
     const AMBER = { color: "#FBBF24", bg: "rgba(251,191,36,0.12)", boxBg: "rgba(251,191,36,0.07)", boxBorder: "rgba(251,191,36,0.35)" };
     const hhmm = ms => new Date(ms).toLocaleTimeString("en-GB", { timeZone: "Asia/Ulaanbaatar", hour: "2-digit", minute: "2-digit" }) + " УБ";
@@ -1995,7 +2034,7 @@ document.querySelectorAll("button, a").forEach(el => {
   neuralWrapper.className = "panel nm";
   neuralWrapper.innerHTML = `
     <div class="panel__head">
-      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (STRYX)</div></div>
+      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div></div>
       <span id="neuralStatusPill" class="pill ok">● FEED SYNCED</span>
     </div>
     <div class="nm__body">
@@ -2007,7 +2046,7 @@ document.querySelectorAll("button, a").forEach(el => {
         <div class="kv"><span>Momentum Score</span><b id="nmConf">—</b></div>
       </div>
     </div>
-    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт.</div>
+    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.</div>
   `;
 
   const mount = document.getElementById("stryx-neural-mount");
@@ -2086,7 +2125,7 @@ document.querySelectorAll("button, a").forEach(el => {
       if (confEl) confEl.textContent = `${score} / 100`;
       if (insEl) {
         insEl.innerHTML = isBull
-          ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum.`
+          ? `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ дээшээ чиглэж байна. Ойролцоох дээд түвшин <b>$${target}</b>. Энэ нь зөвхөн үнийн momentum, арилжааны дохио биш.`
           : `🤖 <b>LIVE ($${price.toFixed(2)}):</b> Сүүлийн хөдөлгөөнөөр үнэ доошоо чиглэж байна. Ойролцоох доод түвшин <b>$${target}</b>. Sweep + CHoCH батлагдахыг хүлээнэ үү. Энэ нь арилжааны дохио биш.`;
       }
     } catch (e) {}
