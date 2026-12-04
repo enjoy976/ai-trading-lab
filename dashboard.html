@@ -622,7 +622,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar bar--gold"><div id="kz-bar" style="width:0%"></div></div>
       </div>
       <div id="kzList"></div>
-      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орно</div>
+      <div class="tile__note tile__push">🎯 Sweep + CHoCH батлагдсан үед л орох</div>
     </article>
 
     <article class="tile" id="radar-tile">
@@ -668,7 +668,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
     <a href="simulator.html" class="card"><div class="icon"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="url(#icoG)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9" stroke-dasharray="3 3"/>
         <path d="M24 3v9M24 36v9M3 24h9M36 24h9"/><circle cx="24" cy="24" r="2.4" fill="#F0CE6E" stroke="none"/>
-      </svg></div><h2>SNIPER SIMULATOR</h2><p>$1,000 дансаар амьд лаан дээр BUY/SELL бэлтгэл хийх</p>
+      </svg></div><h2>SNIPER SIMULATOR</h2><p>$1,000 ДЕМО дансаар амьд лаан дээр BUY/SELL бэлтгэл хийх</p>
       <div class="sim-stats"><div><small>БАЛАНС</small><b>$1,000</b></div><div><small>ЭРСДЭЛ</small><b>1%</b></div><div><small>ЗОРИЛТОТ RR</small><b>1:2</b></div></div>
       <div class="simwrap"><canvas class="simcv" id="simSpark"></canvas></div>
       <div class="sim-row"><span>XAUUSD LIVE <b id="simPx" style="color:var(--text)">—</b></span><span><span class="tg tg--buy">BUY</span> <span class="tg tg--sell">SELL</span></span></div>
@@ -683,7 +683,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <path d="M9 24h30" stroke-dasharray="2 3" opacity=".6"/>
       </svg></div>
       <h2>STRYX AI CHART SCANNER</h2>
-      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай. Санхүүгийн зөвлөгөө биш.</p>
+      <p>TradingView эсвэл MT5 чартын зургаа оруулаад <b style="color:var(--gold2)">BOS, Liquidity Sweep, Order Block</b> болон <b style="color:var(--green)">Entry / SL / TP</b>-ийн шинжилгээг хэдхэн секундэд аваарай.</p>
       <div class="scan-meta"><span class="scan-tag on">● AI ONLINE</span><span class="scan-tag">⚡ ~10–30 СЕК</span><span class="scan-tag">SMC VISION</span></div>
       <div class="visioncore">
         <canvas id="visionCanvas"></canvas>
@@ -720,7 +720,7 @@ window.stryxWeekInfo = window.stryxTime.weekInfo;
         <div class="bar-labels"><span style="color:#22C55E">BUY: <span id="mom-buy">—</span></span><span style="color:#EF4444">SELL: <span id="mom-sell">—</span></span></div>
         <div class="bar"><div id="mom-bar"></div></div>
         <div id="mom-state" style="font-size:12px;font-weight:700;color:#94A3B8;margin-top:10px">⏳ Өгөгдөл цуглуулж байна...</div>
-        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, жинхэнэ order flow биш.</div>
+        <div class="hint">Retail = Myfxbook-ийн трейдерүүдийн байрлал (бүх зах зээл биш). Momentum = үнийн хандлага, Oder flow.</div>
       </div>
 
       <div id="stryx-neural-mount"></div>
@@ -2035,7 +2035,7 @@ document.querySelectorAll("button, a").forEach(el => {
   neuralWrapper.className = "panel nm";
   neuralWrapper.innerHTML = `
     <div class="panel__head">
-      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (DEMO)</div></div>
+      <div><div class="panel__title">🧠 PRICE MOMENTUM MODEL</div><div class="panel__sub">OANDA үнийн хөдөлгөөнд суурилсан тооцоо (STRYXZONE)</div></div>
       <span id="neuralStatusPill" class="pill ok">● FEED SYNCED</span>
     </div>
     <div class="nm__body">
@@ -2047,7 +2047,7 @@ document.querySelectorAll("button, a").forEach(el => {
         <div class="kv"><span>Momentum Score</span><b id="nmConf">—</b></div>
       </div>
     </div>
-    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт. Санхүүгийн зөвлөгөө биш.</div>
+    <div id="nmInsight" class="nm__insight">🤖 <b>ТАЙЛБАР:</b> Сүүлийн хэдэн минутын бодит XAUUSD үнийн өөрчлөлтөөс тооцсон энгийн үзүүлэлт.</div>
   `;
 
   const mount = document.getElementById("stryx-neural-mount");
